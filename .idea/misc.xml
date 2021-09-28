@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="DesignSurface">
+    <option name="filePathToZoomLevelMap">
+      <map>
+        <entry key="..\:/Kotlin/Curso/Modulo_2/Clase_3/ShopBedu/app/src/main/res/drawable/email.xml" value="0.3472222222222222" />
+        <entry key="..\:/Kotlin/Curso/Modulo_2/Clase_3/ShopBedu/app/src/main/res/layout/activity_main.xml" value="0.2957427536231884" />
+        <entry key="..\:/Kotlin/Curso/Modulo_2/Clase_3/ShopBedu/app/src/main/res/layout/activity_menu_principal.xml" value="0.2957427536231884" />
+        <entry key="..\:/Kotlin/Curso/Modulo_2/Clase_3/ShopBedu/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml" value="0.3472222222222222" />
+        <entry key="..\:/Kotlin/Curso/Modulo_2/Clase_3/ShopBedu/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml" value="0.3472222222222222" />
+        <entry key="..\:/Kotlin/Lau/bedu-shop/app/src/main/res/layout/activity_main.xml" value="0.1707193515704154" />
+        <entry key="..\:/Kotlin/Lau/bedu-shop/app/src/main/res/layout/activity_menu_principal.xml" value="0.36666666666666664" />
+        <entry key="..\:/Kotlin/Lau/bedu-shop/app/src/main/res/layout/activity_registro.xml" value="0.36666666666666664" />
+        <entry key="..\:/Kotlin/juaco/bedu-shop/app/src/main/res/layout/activity_detail.xml" value="0.20520833333333333" />
+        <entry key="..\:/Kotlin/juaco/bedu-shop/app/src/main/res/layout/activity_registro.xml" value="0.20520833333333333" />
+        <entry key="..\:/Kotlin/juaco/bedu-shop/app/src/main/res/layout/fragment_detail.xml" value="0.20520833333333333" />
+        <entry key="..\:/Kotlin/juaco/bedu-shop/app/src/main/res/layout/fragment_list.xml" value="0.20520833333333333" />
+        <entry key="..\:/Kotlin/juaco/bedu-shop/app/src/main/res/layout/item_contact.xml" value="0.5" />
+        <entry key="..\:/Users/feder/AndroidStudioProjects/Proyecto_compartido/bedu-shop/app/src/main/res/drawable/product_entrega.xml" value="0.23425925925925925" />
+        <entry key="..\:/Users/feder/AndroidStudioProjects/Proyecto_compartido/bedu-shop/app/src/main/res/drawable/product_location.xml" value="0.23425925925925925" />
+        <entry key="..\:/Users/feder/AndroidStudioProjects/Proyecto_compartido/bedu-shop/app/src/main/res/layout/activity_detail.xml" value="0.264" />
+        <entry key="..\:/Users/feder/AndroidStudioProjects/Proyecto_compartido/bedu-shop/app/src/main/res/layout/activity_menu_principal.xml" value="0.13020833333333334" />
+        <entry key="..\:/Users/feder/AndroidStudioProjects/Proyecto_compartido/bedu-shop/app/src/main/res/layout/fragment_detail.xml" value="0.176" />
+        <entry key="..\:/Users/feder/AndroidStudioProjects/Proyecto_compartido/bedu-shop/app/src/main/res/layout/fragment_list.xml" value="0.13020833333333334" />
+        <entry key="..\:/Users/feder/AndroidStudioProjects/Proyecto_compartido/bedu-shop/app/src/main/res/layout/item_contact.xml" value="0.536" />
+        <entry key="..\:/Users/feder/Downloads/bedu-shop/bedu-shop/app/src/main/res/drawable/email.xml" value="0.26979166666666665" />
+        <entry key="..\:/Users/feder/Downloads/bedu-shop/bedu-shop/app/src/main/res/drawable/emailEnvelope.xml" value="0.26979166666666665" />
+        <entry key="..\:/Users/feder/Downloads/bedu-shop/bedu-shop/app/src/main/res/drawable/ic_baseline_person_24.xml" value="0.26979166666666665" />
+        <entry key="..\:/Users/feder/Downloads/bedu-shop/bedu-shop/app/src/main/res/drawable/ic_launcher_background.xml" value="0.14635416666666667" />
+        <entry key="..\:/Users/feder/Downloads/bedu-shop/bedu-shop/app/src/main/res/drawable/signo.xml" value="0.14635416666666667" />
+        <entry key="..\:/Users/feder/Downloads/bedu-shop/bedu-shop/app/src/main/res/layout-v26/fragment_detail.xml" value="0.25416666666666665" />
+        <entry key="..\:/Users/feder/Downloads/bedu-shop/bedu-shop/app/src/main/res/layout/activity_detail.xml" value="0.4" />
+        <entry key="..\:/Users/feder/Downloads/bedu-shop/bedu-shop/app/src/main/res/layout/activity_main.xml" value="0.1" />
+        <entry key="..\:/Users/feder/Downloads/bedu-shop/bedu-shop/app/src/main/res/layout/activity_menu_principal.xml" value="0.36194563662374823" />
+        <entry key="..\:/Users/feder/Downloads/bedu-shop/bedu-shop/app/src/main/res/layout/activity_registro.xml" value="0.655952380952381" />
+        <entry key="..\:/Users/feder/Downloads/bedu-shop/bedu-shop/app/src/main/res/layout/fragment_detail.xml" value="0.4" />
+        <entry key="..\:/Users/feder/Downloads/bedu-shop/bedu-shop/app/src/main/res/layout/fragment_list.xml" value="0.13177083333333334" />
+        <entry key="..\:/Users/feder/Downloads/bedu-shop/bedu-shop/app/src/main/res/layout/item_contact.xml" value="0.5377720870678617" />
+        <entry key="..\:/Users/feder/Downloads/bedu-shop/bedu-shop/app/src/main/res/menu/bottom_nav_menu.xml" value="0.25364583333333335" />
+        <entry key="..\:/Users/feder/Downloads/bedu-shop/bedu-shop/app/src/main/res/menu/toolbar_menu.xml" value="0.13020833333333334" />
+      </map>
+    </option>
+  </component>
+  <component name="ProjectRootManager" version="2" languageLevel="JDK_11" default="true" project-jdk-name="Android Studio default JDK" project-jdk-type="JavaSDK">
+    <output url="file://$PROJECT_DIR$/build/classes" />
+  </component>
+  <component name="ProjectType">
+    <option name="id" value="Android" />
+  </component>
+</project>

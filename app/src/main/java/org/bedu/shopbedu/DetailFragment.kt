@@ -1,0 +1,71 @@
+package org.bedu.shopbedu
+
+
+import android.os.Bundle
+import android.util.TypedValue
+import androidx.fragment.app.Fragment
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.*
+import com.squareup.picasso.Picasso
+import java.math.RoundingMode
+import java.text.DecimalFormat
+
+class DetailFragment : Fragment() {
+
+    private lateinit var productName: TextView
+    private lateinit var productDescription: TextView
+    private lateinit var rbRate: RatingBar
+    private lateinit var imgProduct: ImageView
+    private lateinit var productPrice: TextView
+    private lateinit var useCondition : TextView
+    private lateinit var quotaPrice : TextView
+    private lateinit var ratingVal:TextView
+    private lateinit var btnCart : Button
+
+    override fun onCreateView(
+        inflater: LayoutInflater, container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
+        //Inflamos el fragmento
+        val view = inflater.inflate(R.layout.fragment_detail, container, false)
+
+        //Obtenemos los diferentes elementos desde el layout
+        productName = view.findViewById(R.id.nombre_producto)
+        productDescription = view.findViewById(R.id.product_description)
+        rbRate = view.findViewById(R.id.ratingBar_detalle)
+        imgProduct = view.findViewById(R.id.imgProduct)
+        productPrice = view.findViewById(R.id.product_price)
+        useCondition = view.findViewById(R.id.condicion_Uso)
+        quotaPrice = view.findViewById(R.id.valor_cuota)
+        ratingVal = view.findViewById(R.id.rtb_Detail)
+        btnCart = view.findViewById(R.id.btn_agregar)
+
+        //Modifico el tamaño de fuente del Boton
+        btnCart.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15F)
+
+        // Aquí deberemos establecer la funcionalidad de agregar a carrito 🛒, de momento sólo mostrará un Toast.
+        btnCart.setOnClickListener {
+            Toast.makeText(view.context,R.string.addProduct,Toast.LENGTH_LONG).show()
+        }
+        return view
+    }
+
+    // Define como mostrar el producto en el fragment_detail.xm !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+    fun showProduct(product: Product){
+        //Formato para truncado a dos números decimales
+        val df = DecimalFormat("####.##")
+        df.roundingMode = RoundingMode.CEILING
+
+        //Asignamos valores a elementos del Layout
+        useCondition?.text="Nuevo"
+        productName?.text = product.title
+        rbRate?.rating = (3..25).random().toFloat() / 5
+        ratingVal?.text = (0..1000).random().toString()
+        Picasso.get().load(product.image).into(imgProduct)
+        productPrice.text = "$ " +product.price.toString()
+        quotaPrice?.text = "$ " + (df.format(product.price / 6)).toString()
+        productDescription?.text = product.description
+    }
+}

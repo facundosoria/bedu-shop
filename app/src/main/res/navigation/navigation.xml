@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/navigation"
+    app:startDestination="@id/listFragment">
+
+    <fragment
+        android:id="@+id/listFragment"
+        android:name="org.bedu.shopbedu.ListFragment"
+        android:label="fragment_list"
+        tools:layout="@layout/fragment_list" />
+    <fragment
+        android:id="@+id/carritoFragment"
+        android:name="org.bedu.shopbedu.CarritoFragment"
+        android:label="carrito"
+        tools:layout="@layout/carrito" />
+    <fragment
+        android:id="@+id/perfilFragment"
+        android:name="org.bedu.shopbedu.PerfilFragment"
+        android:label="perfil"
+        tools:layout="@layout/perfil" />
+    <fragment
+        android:id="@+id/detailFragment"
+        android:name="org.bedu.shopbedu.DetailFragment"
+        android:label="DetailFragment" />
+</navigation>

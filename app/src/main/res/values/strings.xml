@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">Bedu Shop</string>
+    <string name="Bedu_Shop">Bedu Shop</string>
+    <string name="welcome">Bienvenido</string>
+    <string name="email"> Correo Electrónico</string>
+    <string name="password"> Contraseña</string>
+    <string name="login"> Iniciar Sesión</string>
+    <string name="register"> Regístrate aquí</string>
+    <string name="phoneNumber"> Teléfono</string>
+    <string name="personName"> Nombre</string>
+    <string name="missingInput">Por favor ingrese datos válidos</string>
+    <string name="missingPassword">Por favor ingrese una contraseña válida</string>
+    <string name="home">Home</string>
+    <string name="profile">Perfil</string>
+    <string name="shoppingCart">Carrito</string>
+    <string name="addProduct">El producto ha sido añadido a su Carrito</string>
+    <string name="search_not_available">La Busqueda Esta Desabilitada</string>
+</resources>
