@@ -10,6 +10,9 @@ import android.widget.*
 
 class MainActivity : AppCompatActivity() {
 
+
+    val user  = "JuanCarlos@gmail.com"
+    val pass  = "HolaBedu"
     private lateinit var inputEmail: TextView      //Campo para correo electrónico de Usuario
     private lateinit var inputPassword: TextView   //Campo para Contraseña de Usuario
     private lateinit var btnLogin : Button         //Boton para ingreso de Usuario
@@ -22,6 +25,7 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
+
 
         //Obtenemos los diferentes elementos desde el layout
         inputEmail = findViewById(R.id.inputEmail)
@@ -40,12 +44,12 @@ class MainActivity : AppCompatActivity() {
 
         //Listener que permite al usuario ingresar a la tienda
         btnLogin.setOnClickListener {
-            if(inputEmail.text.isNotEmpty()){
-                if (inputPassword.text.isNotEmpty()) {
+            if(inputEmail.text.isNotEmpty() &&  inputEmail.text.toString() == user){
+                if (inputPassword.text.isNotEmpty() && inputPassword.text.toString() == pass) {
                         val intent = Intent(this, MenuPrincipal::class.java)
                         startActivity(intent)
                 }else Toast.makeText(applicationContext, R.string.missingInput, Toast.LENGTH_LONG).show()
-            }else Toast.makeText(applicationContext, R.string.missingPassword, Toast.LENGTH_LONG).show()
+            }else Toast.makeText(applicationContext, R.string.missingInput, Toast.LENGTH_LONG).show()
         }
 
         shoppingBag.setOnClickListener {

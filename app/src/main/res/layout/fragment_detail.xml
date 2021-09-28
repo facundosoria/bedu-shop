@@ -155,7 +155,7 @@
         app:layout_constraintStart_toEndOf="@+id/imageView3"
         app:layout_constraintTop_toBottomOf="@+id/product_entrega" />
 
-    <Button
+    <com.google.android.material.button.MaterialButton
         android:id="@+id/btn_agregar"
         android:layout_width="223dp"
         android:layout_height="wrap_content"
