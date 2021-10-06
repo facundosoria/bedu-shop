@@ -39,10 +39,10 @@ class MenuPrincipal : AppCompatActivity(), DetailListener, CarritoListener {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_menu_principal)
+        setContentView(R.layout.menu_principal_activity)
 
         // Instanciamos nuestro NavHostFragment y nuestro navController que nos permitirá realizar la navigation entre fragments.
-        val navHostFragment = supportFragmentManager.findFragmentById(R.id.my_nav_host_fragment) as NavHostFragment
+        val navHostFragment = supportFragmentManager.findFragmentById(R.id.navigation_fragment) as NavHostFragment
         val navController = navHostFragment.navController
 
         val bottomMenu = findViewById<BottomNavigationView>(R.id.bottomMenu)
@@ -113,9 +113,15 @@ class MenuPrincipal : AppCompatActivity(), DetailListener, CarritoListener {
     }
 
     override fun onProductClicked(product: Product) {
-        val intent = Intent(this, DetailActivity::class.java)
-        intent.putExtra(DetailActivity.PRODUCT, product)
-        startActivity(intent)
+//        val intent = Intent(this, DetailActivity::class.java)
+//        intent.putExtra(DetailActivity.PRODUCT, product)
+//        startActivity(intent)
+
+        val detailFragment = supportFragmentManager.findFragmentById(R.id.fragmentDetail) as? DetailFragment
+        if (product != null) {
+            detailFragment?.showProduct(product)
+            Toast.makeText(applicationContext, "asdas", Toast.LENGTH_SHORT).show()
+        }
     }
 
     override fun onToCarrito(product: Product) {

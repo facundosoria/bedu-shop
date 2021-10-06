@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/login"
+    app:startDestination="@id/loginFragment">
+
+
+    <activity
+        android:id="@+id/MenuPrincipal"
+        android:name="org.bedu.shopbedu.MenuPrincipal"
+        android:label="MenuPrincipal"
+        tools:layout="@layout/menu_principal_activity"/>
+    <fragment
+        android:id="@+id/register"
+        android:name="org.bedu.shopbedu.Registro"
+        android:label="Registro"
+        tools:layout="@layout/register_fragment"/>
+    <fragment
+        android:id="@+id/loginFragment"
+        android:name="org.bedu.shopbedu.LoginFragment"
+        android:label="loginFragment"
+        tools:layout="@layout/login_fragment"
+        />
+</navigation>

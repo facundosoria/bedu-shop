@@ -15,4 +15,6 @@
     <string name="shoppingCart">Carrito</string>
     <string name="addProduct">El producto ha sido añadido a su Carrito</string>
     <string name="search_not_available">La Busqueda Esta Desabilitada</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
 </resources>

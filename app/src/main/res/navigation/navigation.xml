@@ -9,17 +9,17 @@
         android:id="@+id/listFragment"
         android:name="org.bedu.shopbedu.ListFragment"
         android:label="fragment_list"
-        tools:layout="@layout/fragment_list" />
+        tools:layout="@layout/list_fragment" />
     <fragment
         android:id="@+id/carritoFragment"
         android:name="org.bedu.shopbedu.CarritoFragment"
         android:label="carrito"
-        tools:layout="@layout/carrito" />
+        tools:layout="@layout/carrito_fragment" />
     <fragment
         android:id="@+id/perfilFragment"
         android:name="org.bedu.shopbedu.PerfilFragment"
         android:label="perfil"
-        tools:layout="@layout/perfil" />
+        tools:layout="@layout/perfil_fragment" />
     <fragment
         android:id="@+id/detailFragment"
         android:name="org.bedu.shopbedu.DetailFragment"

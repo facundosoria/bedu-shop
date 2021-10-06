@@ -28,7 +28,7 @@ class RecyclerAdapter(
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         val layoutInflater = LayoutInflater.from(parent.context)
-        return ViewHolder(layoutInflater.inflate(R.layout.item_contact, parent, false))
+        return ViewHolder(layoutInflater.inflate(R.layout.item_product, parent, false))
     }
 
     override fun getItemCount(): Int {

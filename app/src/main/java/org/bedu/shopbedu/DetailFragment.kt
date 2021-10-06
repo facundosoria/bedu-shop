@@ -29,7 +29,7 @@ class DetailFragment : Fragment() {
         savedInstanceState: Bundle?
     ): View? {
         //Inflamos el fragmento
-        val view = inflater.inflate(R.layout.fragment_detail, container, false)
+        val view = inflater.inflate(R.layout.detail_fragment, container, false)
 
         //Obtenemos los diferentes elementos desde el layout
         productName = view.findViewById(R.id.nombre_producto)
