@@ -13,7 +13,7 @@ import com.google.android.gms.common.SignInButton
 
 const val USER_EMAIL = "org.bedu.activities.USER_EMAIL"
 
-class Registro :  Fragment() {
+class RegisterFragment : Fragment() {
 
     private lateinit var textNombre : TextView
     private lateinit var textCorreo : TextView
@@ -48,7 +48,6 @@ class Registro :  Fragment() {
         }
         buttonGoogle.setOnClickListener {
             findNavController().navigate(R.id.MenuPrincipal, null)
-
         }
     }
 }

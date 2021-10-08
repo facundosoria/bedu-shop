@@ -15,7 +15,7 @@ import com.squareup.picasso.Picasso
 class RecyclerAdapter(
     private val context:Context,
     private val products: MutableList<Product>,
-    private val clickListener:  DetailListener): RecyclerView.Adapter<RecyclerAdapter.ViewHolder>() {
+    private val clickListener: (Product) -> Unit) : RecyclerView.Adapter<RecyclerAdapter.ViewHolder>() {
 
 
 
@@ -23,7 +23,7 @@ class RecyclerAdapter(
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         val product = products.get(position)
         holder.bind(product, context)
-        holder.view.setOnClickListener{clickListener.onProductClicked(product)}
+        holder.view.setOnClickListener { clickListener(product) }
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
@@ -44,10 +44,13 @@ class RecyclerAdapter(
         val image = view.findViewById(R.id.imgProduct) as? ImageView
         val starRating = view.findViewById(R.id.ratingBar_detalle) as? RatingBar
         val ratingVal = view.findViewById(R.id.rtVal) as? TextView
+        /*
         val cond_uso_detalle = view.findViewById(R.id.condicion_Uso) as? TextView
         val nombre_prod_detalle = view.findViewById(R.id.nombre_producto) as? TextView
         val cuota = view.findViewById(R.id.valor_cuota) as? TextView
         val descripcion = view.findViewById(R.id.product_description) as? TextView
+
+         */
 
 
         fun bind(product: Product, context: Context) {

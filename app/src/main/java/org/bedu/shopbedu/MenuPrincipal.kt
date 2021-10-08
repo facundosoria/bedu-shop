@@ -14,7 +14,7 @@ import com.google.android.material.bottomnavigation.BottomNavigationView
 
 
 
-class MenuPrincipal : AppCompatActivity(), DetailListener, CarritoListener {
+class MenuPrincipal : AppCompatActivity() {
 
     //private lateinit var carrito : MutableList<Product>
 
@@ -48,6 +48,7 @@ class MenuPrincipal : AppCompatActivity(), DetailListener, CarritoListener {
         val bottomMenu = findViewById<BottomNavigationView>(R.id.bottomMenu)
 
         // Navegamos entre nuestros fragments según el itemId seleccionado estableciendo las animaciones para la transición previamente definidas (options, options2, options3)
+        /*
         when (intent.getStringExtra(detail)){
             "1"-> {
                 bottomMenu.menu.findItem(R.id.home_dest).setChecked(true)
@@ -64,6 +65,8 @@ class MenuPrincipal : AppCompatActivity(), DetailListener, CarritoListener {
             else -> {
             }
         }
+
+         */
         bottomMenu.setOnItemSelectedListener() { item ->
             when (item.itemId) {
                 R.id.home_dest -> {
@@ -112,21 +115,6 @@ class MenuPrincipal : AppCompatActivity(), DetailListener, CarritoListener {
         return super.onCreateOptionsMenu(menu)
     }
 
-    override fun onProductClicked(product: Product) {
-//        val intent = Intent(this, DetailActivity::class.java)
-//        intent.putExtra(DetailActivity.PRODUCT, product)
-//        startActivity(intent)
-
-        val detailFragment = supportFragmentManager.findFragmentById(R.id.fragmentDetail) as? DetailFragment
-        if (product != null) {
-            detailFragment?.showProduct(product)
-            Toast.makeText(applicationContext, "asdas", Toast.LENGTH_SHORT).show()
-        }
-    }
-
-    override fun onToCarrito(product: Product) {
-        TODO("Not yet implemented")
-    }
 
 
 }

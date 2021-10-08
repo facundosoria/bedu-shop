@@ -8,6 +8,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.*
+import androidx.navigation.fragment.navArgs
 import com.squareup.picasso.Picasso
 import java.math.RoundingMode
 import java.text.DecimalFormat
@@ -23,7 +24,8 @@ class DetailFragment : Fragment() {
     private lateinit var quotaPrice : TextView
     private lateinit var ratingVal:TextView
     private lateinit var btnCart : Button
-
+    //Instanciamos y recibimos el producto utilizando safeargs.
+    private val args: DetailFragmentArgs by navArgs()
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
@@ -68,4 +70,9 @@ class DetailFragment : Fragment() {
         quotaPrice?.text = "$ " + (df.format(product.price / 6)).toString()
         productDescription?.text = product.description
     }
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        showProduct(args.product)
+    }
+
 }

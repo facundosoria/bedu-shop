@@ -16,9 +16,6 @@ class LoginFragment : Fragment() {
     val user  = "JuanCarlos@gmail.com"
     val pass  = "HolaBedu"
 
-
-
-
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -44,31 +41,25 @@ class LoginFragment : Fragment() {
         //to the navController
         linkRegistro.setOnClickListener {
             findNavController().navigate(R.id.register, null)
-
         }
         btnLogin.setOnClickListener {
-            if(inputEmail.text.isNotEmpty() ){ //&& inputEmail.text.toString() == user
-                if (inputPassword.text.isNotEmpty()) { //&& inputPassword.text.toString() == pass
+            if(inputEmail.text.isNotEmpty()&&inputPassword.text.isNotEmpty()){
                     findNavController().navigate(R.id.MenuPrincipal, null)
-                }else Toast.makeText(context, R.string.missingInput, Toast.LENGTH_LONG).show()
-            }else Toast.makeText(context, R.string.missingInput, Toast.LENGTH_LONG).show()
+                } else Toast.makeText(context, R.string.missingInput, Toast.LENGTH_LONG).show()
         }
 
-
-        //Click Listener first data input is validated and then if every
-        //field is full it goes to HomeActivity
         shoppingBag.setOnClickListener {
             Toast.makeText(context, "Cambar Tema", Toast.LENGTH_LONG).show()
         }
 
         //Listener que permite variar la Visibilidad de la Contraseña ingresada
         passwVisibility.setOnClickListener {
-            if(passwMode==false){
+            if(!passwMode){
                 passwVisibility.setImageResource(R.drawable.eye_closed)
                 inputPassword.transformationMethod = HideReturnsTransformationMethod.getInstance()
                 passwMode = true
             }
-            else if (passwMode==true){
+            else {
                 passwVisibility.setImageResource(R.drawable.eye_open)
                 inputPassword.transformationMethod = PasswordTransformationMethod.getInstance()
                 passwMode = false
