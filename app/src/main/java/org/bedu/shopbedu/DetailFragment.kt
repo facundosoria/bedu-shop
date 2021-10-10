@@ -69,7 +69,7 @@ class DetailFragment : Fragment() {
         //Asignamos valores a elementos del Layout
         useCondition?.text="Nuevo"
         productName?.text = product.title
-        rbRate?.rating = (3..25).random().toFloat() / 5
+        rbRate?.rating = (1..25).random().toFloat() / 5
         ratingVal?.text = (0..1000).random().toString()
         Picasso.get().load(product.image).into(imgProduct)
         productPrice.text = "$ " +product.price.toString()
