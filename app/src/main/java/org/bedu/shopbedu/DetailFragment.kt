@@ -8,7 +8,9 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.*
+import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
+import androidx.transition.TransitionInflater
 import com.squareup.picasso.Picasso
 import java.math.RoundingMode
 import java.text.DecimalFormat
@@ -31,6 +33,9 @@ class DetailFragment : Fragment() {
         savedInstanceState: Bundle?
     ): View? {
         //Inflamos el fragmento
+
+
+
         val view = inflater.inflate(R.layout.detail_fragment, container, false)
 
         //Obtenemos los diferentes elementos desde el layout
@@ -49,6 +54,7 @@ class DetailFragment : Fragment() {
 
         // Aquí deberemos establecer la funcionalidad de agregar a carrito 🛒, de momento sólo mostrará un Toast.
         btnCart.setOnClickListener {
+            findNavController().navigate(R.id.action_detailFragment_to_carritoFragment)
             Toast.makeText(view.context,R.string.addProduct,Toast.LENGTH_LONG).show()
         }
         return view
@@ -73,6 +79,12 @@ class DetailFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         showProduct(args.product)
+    }
+
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        sharedElementEnterTransition = TransitionInflater.from(context).inflateTransition(android.R.transition.move)
     }
 
 }

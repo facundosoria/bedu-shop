@@ -8,7 +8,9 @@
     <string name="register"> Regístrate aquí</string>
     <string name="phoneNumber"> Teléfono</string>
     <string name="personName"> Nombre</string>
-    <string name="missingInput">Por favor ingrese datos válidos</string>
+    <string name="missingInput">Te falta llenar algún campo</string>
+    <string name="wrongUser">Usuario no encontrado</string>
+    <string name="understood">ENTENDIDO</string>
     <string name="missingPassword">Por favor ingrese una contraseña válida</string>
     <string name="home">Home</string>
     <string name="profile">Perfil</string>

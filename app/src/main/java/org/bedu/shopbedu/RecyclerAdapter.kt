@@ -7,6 +7,7 @@ import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.RatingBar
 import android.widget.TextView
+import androidx.core.view.ViewCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.squareup.picasso.Picasso
 
@@ -22,6 +23,7 @@ class RecyclerAdapter(
     //Aquí atamos el ViewHolder
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         val product = products.get(position)
+        ViewCompat.setTransitionName(holder.view, product.id.toString())
         holder.bind(product, context)
         holder.view.setOnClickListener { clickListener(product) }
     }
@@ -52,13 +54,15 @@ class RecyclerAdapter(
 
          */
 
-
         fun bind(product: Product, context: Context) {
             productName?.text = product.title
             price?.text = "$ " + product.price.toString()
             ratingVal?.text = (0..1000).random().toString()
             starRating?.rating = (0..25).random().toFloat() / 5
             Picasso.get().load(product.image).into(image)
+            if (image != null) {
+                ViewCompat.setTransitionName(image,"header_transition")
+            }
         }
     }
 }

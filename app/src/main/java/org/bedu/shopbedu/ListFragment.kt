@@ -6,12 +6,16 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.navigation.fragment.FragmentNavigatorExtras
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.gson.Gson
 import java.io.IOException
 import com.google.gson.reflect.TypeToken
+import kotlinx.android.synthetic.main.detail_fragment.*
+import kotlinx.android.synthetic.main.item_product.*
+import kotlinx.android.synthetic.main.item_product.imgProduct
 import kotlinx.android.synthetic.main.list_fragment.*
 
 class ListFragment : Fragment() {
@@ -33,8 +37,9 @@ class ListFragment : Fragment() {
         //Setting the listener that will be executed any time a product is clicked
         //then navigates to Detail Fragment passing the product information by safeArgs
         listener = {
+            val extras = FragmentNavigatorExtras(imgProduct to imgProduct.transitionName)
             val direction = ListFragmentDirections.actionListFragmentToDetailFragment(it)
-            findNavController().navigate(direction)
+            findNavController().navigate(direction,extras)
         }
         setUpRecyclerView()
     }

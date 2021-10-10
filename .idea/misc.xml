@@ -42,6 +42,7 @@
         <entry key="..\:/Users/feder/AndroidStudioProjects/Proyecto_compartido/bedu-shop/app/src/main/res/layout/fragment_detail.xml" value="0.176" />
         <entry key="..\:/Users/feder/AndroidStudioProjects/Proyecto_compartido/bedu-shop/app/src/main/res/layout/fragment_list.xml" value="0.13020833333333334" />
         <entry key="..\:/Users/feder/AndroidStudioProjects/Proyecto_compartido/bedu-shop/app/src/main/res/layout/item_contact.xml" value="0.536" />
+        <entry key="..\:/Users/feder/AndroidStudioProjects/bedu_shop/facu/app/src/main/res/layout/login_fragment.xml" value="0.25416666666666665" />
         <entry key="..\:/Users/feder/Downloads/bedu-shop/bedu-shop/app/src/main/res/drawable/email.xml" value="0.26979166666666665" />
         <entry key="..\:/Users/feder/Downloads/bedu-shop/bedu-shop/app/src/main/res/drawable/emailEnvelope.xml" value="0.26979166666666665" />
         <entry key="..\:/Users/feder/Downloads/bedu-shop/bedu-shop/app/src/main/res/drawable/ic_baseline_person_24.xml" value="0.26979166666666665" />
@@ -78,6 +79,17 @@
         <entry key="..\:/Users/rodrigo/Desktop/bedu_shop/app/src/main/res/layout/menu_principal_activity.xml" value="0.20520833333333333" />
         <entry key="..\:/Users/rodrigo/Desktop/bedu_shop/app/src/main/res/menu/bottom_nav_menu.xml" value="0.20520833333333333" />
         <entry key="..\:/Users/rodrigo/Desktop/bedu_shop/app/src/main/res/menu/toolbar_menu.xml" value="0.20520833333333333" />
+        <entry key="..\:/Users/rodrigo/Downloads/bedushopLau/app/src/main/res/drawable/bottom_nav_selector.xml" value="0.3769230769230769" />
+        <entry key="..\:/Users/rodrigo/Downloads/bedushopLau/app/src/main/res/layout/activity_main.xml" value="0.28442028985507245" />
+        <entry key="..\:/Users/rodrigo/Downloads/bedushopLau/app/src/main/res/layout/carrito_fragment.xml" value="0.28442028985507245" />
+        <entry key="..\:/Users/rodrigo/Downloads/bedushopLau/app/src/main/res/layout/detail_fragment.xml" value="0.28442028985507245" />
+        <entry key="..\:/Users/rodrigo/Downloads/bedushopLau/app/src/main/res/layout/item_product.xml" value="0.28442028985507245" />
+        <entry key="..\:/Users/rodrigo/Downloads/bedushopLau/app/src/main/res/layout/list_fragment.xml" value="0.28442028985507245" />
+        <entry key="..\:/Users/rodrigo/Downloads/bedushopLau/app/src/main/res/layout/login_fragment.xml" value="0.25" />
+        <entry key="..\:/Users/rodrigo/Downloads/bedushopLau/app/src/main/res/layout/menu_principal_activity.xml" value="0.28442028985507245" />
+        <entry key="..\:/Users/rodrigo/Downloads/bedushopLau/app/src/main/res/layout/register_fragment.xml" value="0.33" />
+        <entry key="..\:/Users/rodrigo/Downloads/bedushopLau/app/src/main/res/menu/bottom_nav_menu.xml" value="0.36666666666666664" />
+        <entry key="..\:/Users/rodrigo/Downloads/bedushopLau/app/src/main/res/menu/toolbar_menu.xml" value="0.20520833333333333" />
       </map>
     </option>
   </component>

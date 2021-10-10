@@ -5,20 +5,21 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
-import android.widget.TextView
 import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import com.google.android.gms.common.SignInButton
+import com.google.android.material.textfield.TextInputLayout
+import kotlinx.android.synthetic.main.register_fragment.view.*
 
 const val USER_EMAIL = "org.bedu.activities.USER_EMAIL"
 
 class RegisterFragment : Fragment() {
 
-    private lateinit var textNombre : TextView
-    private lateinit var textCorreo : TextView
-    private lateinit var textTelefono : TextView
-    private lateinit var textConstraseña : TextView
+    private lateinit var textNombre : TextInputLayout
+    private lateinit var textCorreo : TextInputLayout
+    private lateinit var textTelefono : TextInputLayout
+    private lateinit var textConstraseña : TextInputLayout
     private lateinit var buttonRegistro : Button
     private lateinit var buttonGoogle: SignInButton
 
@@ -42,8 +43,8 @@ class RegisterFragment : Fragment() {
         buttonRegistro = view.findViewById(R.id.btn_iniciarSesion)
 
         buttonRegistro.setOnClickListener {
-            if(textNombre.text.isNotEmpty() && textCorreo.text.isNotEmpty() && textTelefono.text.isNotEmpty() &&  textConstraseña.text.isNotEmpty()) {
-                findNavController().navigate(R.id.loginFragment, null)
+            if(textNombre.editText?.text.toString().isNotEmpty() && textCorreo.editText?.text.toString().isNotEmpty() && textTelefono.editText?.text.toString().isNotEmpty() &&  textConstraseña.editText?.text.toString().isNotEmpty()) {
+                findNavController().navigate(R.id.action_register_to_loginFragment)
             } else Toast.makeText(context, aviso_faltaInput, duration).show()
         }
         buttonGoogle.setOnClickListener {

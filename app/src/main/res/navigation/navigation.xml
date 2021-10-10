@@ -4,16 +4,15 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/navigation"
     app:startDestination="@id/listFragment">
-
     <fragment
         android:id="@+id/listFragment"
         android:name="org.bedu.shopbedu.ListFragment"
         android:label="fragment_list"
         tools:layout="@layout/list_fragment"
         >
-    <action
-        android:id="@+id/action_listFragment_to_detailFragment"
-        app:destination="@id/detailFragment" />
+        <action
+            android:id="@+id/action_listFragment_to_detailFragment"
+            app:destination="@id/detailFragment" />
     </fragment>
     <fragment
         android:id="@+id/carritoFragment"
@@ -34,6 +33,9 @@
         <argument
             android:name="product"
             app:argType="org.bedu.shopbedu.Product" />
+        <action
+            android:id="@+id/action_detailFragment_to_carritoFragment"
+            app:destination="@id/carritoFragment" />
     </fragment>
 
 </navigation>
