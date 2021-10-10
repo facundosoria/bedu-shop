@@ -1,5 +1,10 @@
 package org.bedu.shopbedu
+import android.annotation.SuppressLint
+import android.content.Context
+import android.graphics.Color
 import android.os.Bundle
+import android.text.method.HideReturnsTransformationMethod
+import android.text.method.PasswordTransformationMethod
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
@@ -7,18 +12,22 @@ import android.view.ViewGroup
 import android.widget.*
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
-import com.google.android.material.textfield.TextInputLayout
+import com.google.android.material.snackbar.Snackbar
 import okhttp3.FormBody
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.RequestBody
 import org.json.JSONObject
+import java.net.URL
 
 
 class LoginFragment : Fragment() {
 
-    private val Url = "https://reqres.in/api/login/"
-    private var Check = false
+    val user  = "JuanCarlos@gmail.com"
+    val pass  = "HolaBedu"
+
+
+
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -31,17 +40,17 @@ class LoginFragment : Fragment() {
 
     }
 
+    @SuppressLint("ResourceAsColor")
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         //variables tratar de cambiar declaracion!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
         val linkRegistro = view.findViewById<TextView>(R.id.linkRegister)
         val btnLogin = view.findViewById<Button>(R.id.btnLogin)
-        val inputEmail = view.findViewById<TextInputLayout>(R.id.inputEmail)
-        val inputPassword = view.findViewById<TextInputLayout>(R.id.inputPassword)
-        //var passwMode  = false
+        val inputEmail = view.findViewById<EditText>(R.id.inputEmail)
+        val inputPassword = view.findViewById<EditText>(R.id.inputPassword)
+        var passwMode  = false
         val shoppingBag= view.findViewById<ImageView>(R.id.img_shoppingBag)
-        //val passwVisibility= view.findViewById<ImageView>(R.id.passwordEye)
-
+        val passwVisibility= view.findViewById<ImageView>(R.id.passwordEye)
 
 
 
@@ -49,22 +58,13 @@ class LoginFragment : Fragment() {
         //Click listener to open the register fragment by passing the action id
         //to the navController
         linkRegistro.setOnClickListener {
-            findNavController().navigate(R.id.action_loginFragment_to_register)
+            findNavController().navigate(R.id.register, null)
         }
 
+
         btnLogin.setOnClickListener {
-            if (inputEmail.editText.toString().isNotEmpty() && inputPassword.editText.toString().isNotEmpty()) {
-                Thread {
-                    if (LoginCheck(inputEmail.editText.toString(), inputPassword.editText.toString())) {
-                        findNavController().navigate(R.id.MenuPrincipal, null)
-                    } //Toast.makeText(context, R.string.usernofound, Toast.LENGTH_LONG).show()
-                }.start()
-            } else Toast.makeText(context, R.string.missingInput, Toast.LENGTH_LONG).show()
-        }
-        /*
-        btnLogin.setOnClickListener {
-            if(inputEmail.editText.toString().isNotEmpty() && inputPassword.editText.toString().isNotEmpty() ){ //&& inputEmail.text.toString() == user
-                if(inputEmail.editText.toString() == "123") {
+            if(inputEmail.text.isNotEmpty() && inputPassword.text.isNotEmpty() ){ //&& inputEmail.text.toString() == user
+                if(inputEmail.text.toString() == "123") {
                     //verifico que el mail sea correcto
                     findNavController().navigate(R.id.MenuPrincipal, null)
 
@@ -89,12 +89,6 @@ class LoginFragment : Fragment() {
         }
 
 
-         */
-
-
-
-
-
         //Click Listener first data input is validated and then if every
         //field is full it goes to HomeActivity
         shoppingBag.setOnClickListener {
@@ -102,7 +96,6 @@ class LoginFragment : Fragment() {
         }
 
         //Listener que permite variar la Visibilidad de la Contraseña ingresada
-        /*
         passwVisibility.setOnClickListener {
             if(passwMode==false){
                 passwVisibility.setImageResource(R.drawable.eye_closed)
@@ -114,44 +107,11 @@ class LoginFragment : Fragment() {
                 inputPassword.transformationMethod = PasswordTransformationMethod.getInstance()
                 passwMode = false
             }
-
-
         }
-
-         */
     }
 
-    private fun LoginCheck(Email: String, Password: String) :Boolean {
-        val client = OkHttpClient()
 
-        val formBody: RequestBody = FormBody.Builder()
-            .add("email", Email)
-            .add("password", Password)
-            .build()
 
-        val request = Request.Builder()
-            .url(Url)
-            .post(formBody)
-            .build()
-
-        try {
-            val response = client.newCall(request).execute()
-            val body = response.body?.string()
-
-            Log.d("Response: ", body.toString())
-            val json = JSONObject(body)
-
-            if (json.has("error")) {
-
-                Check = false
-            }else if (json.getString("token") == "QpwL5tke4Pnpja7X4"){
-                Check = true
-            }
-        } catch (e: Error){
-            Log.e("Error",e.toString())
-        }
-        return  Check
-    }
 
 
 }
