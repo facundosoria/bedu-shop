@@ -23,17 +23,6 @@
         app:layout_constraintTop_toBottomOf="@+id/img_shoppingBag" />
 
 
-    <ImageView
-        android:id="@+id/passwordEye"
-        android:layout_width="30dp"
-        android:layout_height="wrap_content"
-        android:clickable="true"
-        android:minWidth="48dp"
-        android:minHeight="48dp"
-        app:layout_constraintStart_toEndOf="@+id/inputPassword"
-        app:layout_constraintTop_toBottomOf="@+id/inputEmail"
-        app:srcCompat="@drawable/eye_open"
-        tools:ignore="SpeakableTextPresentCheck,TouchTargetSizeCheck" />
 
     <ImageView
         android:id="@+id/img_shoppingBag"
@@ -51,41 +40,46 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <EditText
-        android:id="@+id/inputEmail"
-        android:layout_width="280dp"
-        android:layout_height="0dp"
-        android:layout_marginTop="40dp"
-        android:drawableLeft="@drawable/person"
-        android:drawablePadding="12dp"
-        android:hint="@string/email"
-        android:importantForAutofill="no"
-        android:inputType="textEmailAddress"
-        android:minHeight="48dp"
-        android:textColor="@color/white"
-        android:textColorHint="@color/white"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.5"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/beduShop" />
 
-    <EditText
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/inputEmail"
+        style="@style/Bedu.TextInputLayout"
+        android:layout_marginTop="20dp"
+        android:hint="@string/email"
+        app:startIconDrawable="@drawable/person"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/beduShop"
+        app:layout_constraintEnd_toEndOf="parent"
+       >
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="textEmailAddress"
+            android:maxLines="1"
+            android:textColor="@color/white" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+
+    <com.google.android.material.textfield.TextInputLayout
         android:id="@+id/inputPassword"
-        android:layout_width="280dp"
-        android:layout_height="wrap_content"
-        android:layout_marginHorizontal="24dp"
-        android:drawableLeft="@drawable/padlock"
-        android:drawablePadding="12dp"
+        style="@style/Bedu.TextInputLayout"
+        android:layout_marginTop="20dp"
         android:hint="@string/password"
-        android:inputType="textPassword"
-        android:maxLength="10"
-        android:minHeight="48dp"
-        android:textColor="@color/white"
-        android:textColorHint="@color/white"
+        app:startIconDrawable="@drawable/padlock"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.496"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/inputEmail" />
+        app:layout_constraintTop_toBottomOf="@+id/inputEmail"
+        >
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="textEmailAddress"
+            android:maxLines="1"
+            android:textColor="@color/white" />
+    </com.google.android.material.textfield.TextInputLayout>
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnLogin"

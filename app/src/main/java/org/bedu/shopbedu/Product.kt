@@ -11,6 +11,7 @@ class Product (
     val image: String,
     val price: Float,
     val cuotas: Float,
+
 ): Parcelable {
     constructor(parcel: Parcel) : this(
         parcel.readInt(),

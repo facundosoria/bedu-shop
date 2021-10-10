@@ -8,11 +8,10 @@
         <item name="colorAccent">@color/mandarina</item>
     </style>
     <style name="Bedu.RegisterTextInputLayout" parent="Bedu.TextInputLayout">
-        android:layout_height="45dp"
-        android:layout_marginTop="40dp"
+        <item name="android:layout_marginTop">40dp</item>
     </style>
     <style name="Bedu.TextInputLayout" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox">
-        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_width">320dp</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="backgroundColor">@color/grisTopo</item>
         <item name="hintTextColor">@color/white</item>

@@ -22,7 +22,6 @@ class ListFragment : Fragment() {
 
     private lateinit var mAdapter : RecyclerAdapter
     private lateinit var listener : (Product) -> Unit
-    //private lateinit var recyclerProducts : RecyclerView
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
