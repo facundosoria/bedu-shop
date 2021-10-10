@@ -14,7 +14,7 @@ import com.google.android.material.bottomnavigation.BottomNavigationView
 
 
 
-class MenuPrincipal : AppCompatActivity(), DetailListener, CarritoListener {
+class MenuPrincipal : AppCompatActivity() {
 
     //private lateinit var carrito : MutableList<Product>
 
@@ -39,15 +39,16 @@ class MenuPrincipal : AppCompatActivity(), DetailListener, CarritoListener {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_menu_principal)
+        setContentView(R.layout.menu_principal_activity)
 
         // Instanciamos nuestro NavHostFragment y nuestro navController que nos permitirá realizar la navigation entre fragments.
-        val navHostFragment = supportFragmentManager.findFragmentById(R.id.my_nav_host_fragment) as NavHostFragment
+        val navHostFragment = supportFragmentManager.findFragmentById(R.id.navigation_fragment) as NavHostFragment
         val navController = navHostFragment.navController
 
         val bottomMenu = findViewById<BottomNavigationView>(R.id.bottomMenu)
 
         // Navegamos entre nuestros fragments según el itemId seleccionado estableciendo las animaciones para la transición previamente definidas (options, options2, options3)
+        /*
         when (intent.getStringExtra(detail)){
             "1"-> {
                 bottomMenu.menu.findItem(R.id.home_dest).setChecked(true)
@@ -64,6 +65,8 @@ class MenuPrincipal : AppCompatActivity(), DetailListener, CarritoListener {
             else -> {
             }
         }
+
+         */
         bottomMenu.setOnItemSelectedListener() { item ->
             when (item.itemId) {
                 R.id.home_dest -> {
@@ -112,15 +115,6 @@ class MenuPrincipal : AppCompatActivity(), DetailListener, CarritoListener {
         return super.onCreateOptionsMenu(menu)
     }
 
-    override fun onProductClicked(product: Product) {
-        val intent = Intent(this, DetailActivity::class.java)
-        intent.putExtra(DetailActivity.PRODUCT, product)
-        startActivity(intent)
-    }
-
-    override fun onToCarrito(product: Product) {
-        TODO("Not yet implemented")
-    }
 
 
 }

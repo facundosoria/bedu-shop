@@ -8,11 +8,15 @@
     <string name="register"> Regístrate aquí</string>
     <string name="phoneNumber"> Teléfono</string>
     <string name="personName"> Nombre</string>
-    <string name="missingInput">Por favor ingrese datos válidos</string>
+    <string name="missingInput">Te falta llenar algún campo</string>
+    <string name="wrongUser">Usuario no encontrado</string>
+    <string name="understood">ENTENDIDO</string>
     <string name="missingPassword">Por favor ingrese una contraseña válida</string>
     <string name="home">Home</string>
     <string name="profile">Perfil</string>
     <string name="shoppingCart">Carrito</string>
     <string name="addProduct">El producto ha sido añadido a su Carrito</string>
     <string name="search_not_available">La Busqueda Esta Desabilitada</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
 </resources>

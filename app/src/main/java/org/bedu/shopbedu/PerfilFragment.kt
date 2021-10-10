@@ -11,7 +11,7 @@ class PerfilFragment: Fragment() {
         fun newInstance(): CarritoFragment = CarritoFragment()
     }
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? =
-        inflater.inflate(R.layout.perfil, container, false)
+        inflater.inflate(R.layout.perfil_fragment, container, false)
     override fun onActivityCreated(savedInstanceState: Bundle?) {
         super.onActivityCreated(savedInstanceState)
     }

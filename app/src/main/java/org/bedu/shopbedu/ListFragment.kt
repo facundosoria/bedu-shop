@@ -1,44 +1,48 @@
 package org.bedu.shopbedu
 
-
-
 import android.content.Context
 import android.os.Bundle
-
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.navigation.fragment.FragmentNavigatorExtras
+import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import com.google.gson.Gson
-import kotlinx.android.synthetic.main.fragment_list.*
 import java.io.IOException
 import com.google.gson.reflect.TypeToken
+import kotlinx.android.synthetic.main.detail_fragment.*
+import kotlinx.android.synthetic.main.item_product.*
+import kotlinx.android.synthetic.main.item_product.imgProduct
+import kotlinx.android.synthetic.main.list_fragment.*
 
 class ListFragment : Fragment() {
 
     private lateinit var mAdapter : RecyclerAdapter
-    private lateinit var listener : DetailListener
+    private lateinit var listener : (Product) -> Unit
+    //private lateinit var recyclerProducts : RecyclerView
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
         // Inflamos el layout para este fragmento
-        return inflater.inflate(R.layout.fragment_list, container, false)
+        return inflater.inflate(R.layout.list_fragment, container, false)
     }
-
-    override fun onAttach(context: Context) {
-        super.onAttach(context)
-        listener = context as DetailListener
-    }
-
-    override fun onActivityCreated(savedInstanceState: Bundle?) {
-        super.onActivityCreated(savedInstanceState)
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        //recyclerProducts = view.findViewById(R.id.recyclerProducts)
+        //Setting the listener that will be executed any time a product is clicked
+        //then navigates to Detail Fragment passing the product information by safeArgs
+        listener = {
+            val extras = FragmentNavigatorExtras(imgProduct to imgProduct.transitionName)
+            val direction = ListFragmentDirections.actionListFragmentToDetailFragment(it)
+            findNavController().navigate(direction,extras)
+        }
         setUpRecyclerView()
     }
-
-
 
     // Configuramos lo necesario para desplegar el RecyclerView
     private fun setUpRecyclerView(){

@@ -8,6 +8,9 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.*
+import androidx.navigation.fragment.findNavController
+import androidx.navigation.fragment.navArgs
+import androidx.transition.TransitionInflater
 import com.squareup.picasso.Picasso
 import java.math.RoundingMode
 import java.text.DecimalFormat
@@ -23,13 +26,17 @@ class DetailFragment : Fragment() {
     private lateinit var quotaPrice : TextView
     private lateinit var ratingVal:TextView
     private lateinit var btnCart : Button
-
+    //Instanciamos y recibimos el producto utilizando safeargs.
+    private val args: DetailFragmentArgs by navArgs()
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
         //Inflamos el fragmento
-        val view = inflater.inflate(R.layout.fragment_detail, container, false)
+
+
+
+        val view = inflater.inflate(R.layout.detail_fragment, container, false)
 
         //Obtenemos los diferentes elementos desde el layout
         productName = view.findViewById(R.id.nombre_producto)
@@ -47,6 +54,7 @@ class DetailFragment : Fragment() {
 
         // Aquí deberemos establecer la funcionalidad de agregar a carrito 🛒, de momento sólo mostrará un Toast.
         btnCart.setOnClickListener {
+            findNavController().navigate(R.id.action_detailFragment_to_carritoFragment)
             Toast.makeText(view.context,R.string.addProduct,Toast.LENGTH_LONG).show()
         }
         return view
@@ -68,4 +76,15 @@ class DetailFragment : Fragment() {
         quotaPrice?.text = "$ " + (df.format(product.price / 6)).toString()
         productDescription?.text = product.description
     }
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        showProduct(args.product)
+    }
+
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        sharedElementEnterTransition = TransitionInflater.from(context).inflateTransition(android.R.transition.move)
+    }
+
 }
