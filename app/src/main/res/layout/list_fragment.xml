@@ -7,6 +7,8 @@
     android:scrollbars="vertical"
     tools:context=".ListFragment"
     android:paddingBottom="55dp">
+
+
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerProducts"
         android:scrollbars="vertical"

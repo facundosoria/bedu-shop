@@ -7,7 +7,7 @@ import android.view.ViewGroup
 import android.widget.*
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
-import com.google.android.material.textfield.TextInputLayout
+import com.google.android.material.snackbar.Snackbar
 import okhttp3.FormBody
 import okhttp3.OkHttpClient
 import okhttp3.Request
@@ -114,13 +114,6 @@ class LoginFragment : Fragment() {
                 inputPassword.transformationMethod = PasswordTransformationMethod.getInstance()
                 passwMode = false
             }
-
-
-
-
-
-
-
 
 
         }
