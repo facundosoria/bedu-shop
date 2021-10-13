@@ -20,17 +20,18 @@ class RecyclerAdapter(
 
 
 
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
+        val layoutInflater = LayoutInflater.from(parent.context)
+        return ViewHolder(layoutInflater.inflate(R.layout.item_product, parent, false))
+    }
+
     //Aquí atamos el ViewHolder
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         val product = products.get(position)
         ViewCompat.setTransitionName(holder.view, product.id.toString())
         holder.bind(product, context)
         holder.view.setOnClickListener { clickListener(product) }
-    }
-
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
-        val layoutInflater = LayoutInflater.from(parent.context)
-        return ViewHolder(layoutInflater.inflate(R.layout.item_product, parent, false))
     }
 
     override fun getItemCount(): Int {
@@ -46,13 +47,7 @@ class RecyclerAdapter(
         val image = view.findViewById(R.id.imgProduct) as? ImageView
         val starRating = view.findViewById(R.id.ratingBar_detalle) as? RatingBar
         val ratingVal = view.findViewById(R.id.rtVal) as? TextView
-        /*
-        val cond_uso_detalle = view.findViewById(R.id.condicion_Uso) as? TextView
-        val nombre_prod_detalle = view.findViewById(R.id.nombre_producto) as? TextView
-        val cuota = view.findViewById(R.id.valor_cuota) as? TextView
-        val descripcion = view.findViewById(R.id.product_description) as? TextView
 
-         */
 
         fun bind(product: Product, context: Context) {
             productName?.text = product.title

@@ -1,24 +1,31 @@
 package org.bedu.shopbedu
 
+import android.content.Context
 import android.content.Intent
+import android.content.SharedPreferences
 import android.net.Uri
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
+import android.util.Log
 import android.view.Menu
 import android.view.MenuItem
 import android.widget.Toast
+import androidx.navigation.findNavController
 import androidx.navigation.fragment.NavHostFragment
+import androidx.navigation.fragment.findNavController
 import androidx.navigation.navOptions
 
 import com.google.android.material.bottomnavigation.BottomNavigationView
-
+import okhttp3.*
+import org.json.JSONObject
+import java.io.IOException
 
 
 class MenuPrincipal : AppCompatActivity() {
 
-    //private lateinit var carrito : MutableList<Product>
 
-    // Permiten animaciones en las transiciones entre fragments de nuestro BottomNavigationView
+    lateinit var preferences: SharedPreferences
+
     val options = navOptions {
         anim {
             enter = R.anim.slide_in_right
@@ -38,33 +45,17 @@ class MenuPrincipal : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.menu_principal_activity)
-
         // Instanciamos nuestro NavHostFragment y nuestro navController que nos permitirá realizar la navigation entre fragments.
         val navHostFragment = supportFragmentManager.findFragmentById(R.id.navigation_fragment) as NavHostFragment
         val navController = navHostFragment.navController
-
         val bottomMenu = findViewById<BottomNavigationView>(R.id.bottomMenu)
 
-        // Navegamos entre nuestros fragments según el itemId seleccionado estableciendo las animaciones para la transición previamente definidas (options, options2, options3)
-        /*
-        when (intent.getStringExtra(detail)){
-            "1"-> {
-                bottomMenu.menu.findItem(R.id.home_dest).setChecked(true)
-                navController.navigate(R.id.listFragment, null,options3)
-            }
-            "2"->{
-                bottomMenu.menu.findItem(R.id.perfil_dest).setChecked(true)
-                navController.navigate(R.id.perfilFragment, null,options3)
-            }
-            "3"->{
-                bottomMenu.menu.findItem(R.id.carrito_dest).setChecked(true)
-                navController.navigate(R.id.carritoFragment, null,options3)
-            }
-            else -> {
-            }
-        }
 
-         */
+
+
+
+
+        // Navegamos entre nuestros fragments según el itemId seleccionado estableciendo las animaciones para la transición previamente definidas (options, options2, options3)
         bottomMenu.setOnItemSelectedListener() { item ->
             when (item.itemId) {
                 R.id.home_dest -> {
@@ -102,6 +93,11 @@ class MenuPrincipal : AppCompatActivity() {
                 Toast.makeText(applicationContext, R.string.search_not_available, Toast.LENGTH_SHORT).show()
                 true
             }
+            R.id.loginOff ->{
+                setVaues()
+                goToLogged()
+                true
+            }
             else -> {
                 true
             }
@@ -112,6 +108,21 @@ class MenuPrincipal : AppCompatActivity() {
         menuInflater.inflate(R.menu.toolbar_menu, menu)
         return super.onCreateOptionsMenu(menu)
     }
+
+    fun setVaues(){
+        preferences =  getSharedPreferences(LoginFragment.PREFS_NAME, Context.MODE_PRIVATE)
+        preferences.edit()
+            .putBoolean(LoginFragment.IS_LOGGED, false)
+            .apply()
+    }
+
+    fun goToLogged(){
+        //cambiar de actividad sin poder regresar a esta con back button
+        val i = Intent(this, MainActivity::class.java)
+        i.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+        startActivity(i)
+    }
+
 
 
 
