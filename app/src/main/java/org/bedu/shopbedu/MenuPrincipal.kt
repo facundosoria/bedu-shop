@@ -51,10 +51,6 @@ class MenuPrincipal : AppCompatActivity() {
         val bottomMenu = findViewById<BottomNavigationView>(R.id.bottomMenu)
 
 
-
-
-
-
         // Navegamos entre nuestros fragments según el itemId seleccionado estableciendo las animaciones para la transición previamente definidas (options, options2, options3)
         bottomMenu.setOnItemSelectedListener() { item ->
             when (item.itemId) {
@@ -115,6 +111,7 @@ class MenuPrincipal : AppCompatActivity() {
             .putBoolean(LoginFragment.IS_LOGGED, false)
             .apply()
     }
+
 
     fun goToLogged(){
         //cambiar de actividad sin poder regresar a esta con back button

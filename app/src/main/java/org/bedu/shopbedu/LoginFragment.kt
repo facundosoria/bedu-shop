@@ -30,13 +30,16 @@ import org.json.JSONArray
 class LoginFragment : Fragment() {
 
     private val Url = "https://reqres.in/api/login/"
-    private  val Url2 = "https://reqres.in/api/users/"
+
+    private  val Url2 = "https://reqres.in/api/users?per_page=20"
 
     companion object {
         val JSON = "JSON"
+        val ID = "ID"
         val PREFS_NAME = "org.bedu.login"
         val IS_LOGGED = "is_logged"
     }
+
      lateinit var preferences: SharedPreferences
 
 
@@ -72,7 +75,7 @@ class LoginFragment : Fragment() {
             if (inputEmail.editText?.text.toString().isNotEmpty() && inputPassword.editText?.text.toString().isNotEmpty()) {
                 Thread {
                     if (LoginCheck(inputEmail.editText?.text.toString(), inputPassword.editText?.text.toString())) {
-                        goToLogged()
+                        goToMenuPrincipal()
                     }else Snackbar.make(view.findViewById(R.id.loginLayout),R.string.wrongUser,Snackbar.LENGTH_LONG)
                         .setAction(R.string.understood,View.OnClickListener {
                             // executed when DISMISS is clicked
@@ -98,11 +101,11 @@ class LoginFragment : Fragment() {
     override fun onStart() {
         super.onStart()
         if (isLogged()) {
-            goToLogged()
+            goToMenuPrincipal()
         }
     }
 
-    fun goToLogged(){
+    fun goToMenuPrincipal(){
         findNavController().navigate(R.id.MenuPrincipal, null)
     }
 
@@ -134,8 +137,7 @@ class LoginFragment : Fragment() {
                 preferences.edit()
                     .putBoolean(IS_LOGGED, false)
                     .apply()
-
-            } else if (json.getString("token") == "QpwL5tke4Pnpja7X4") {
+            } else {
                 getUserId(Email)
             }
         } catch (e: Error){
@@ -144,31 +146,26 @@ class LoginFragment : Fragment() {
         return isLogged()
     }
 
+
     fun getUserId(Email: String){
         val client = OkHttpClient()
-
         val request = Request.Builder()
             .url(Url2)
             .build()
+        val response = client.newCall(request).execute()
+        val body = response.body?.string()
 
-        try {
-            val response = client.newCall(request).execute()
-            val body = response.body?.string()
+        Log.d("Response: ", body.toString())
 
-            Log.d("Response: ", body.toString())
-            val json = JSONObject(body)
-
-            for (i in 0 until json.getJSONArray("data").length()){
-                if (json.getJSONArray("data").getJSONObject(i).getString("email") == Email) {
-                    preferences.edit()
-                        .putString(JSON,json.getJSONArray("data").getJSONObject(i).toString())
-                        .putBoolean(IS_LOGGED,true)
-                        .apply()
-                }
+        val json = JSONObject(body)
+        for (i in 0 until json.getJSONArray("data").length()){
+            if (json.getJSONArray("data").getJSONObject(i).getString("email") == Email) {
+                preferences.edit()
+                    .putString(JSON,json.getJSONArray("data").getJSONObject(i).toString())
+                    .putInt("ID", i)
+                    .putBoolean(IS_LOGGED,true)
+                    .apply()
             }
-        } catch (e: Error){
-            Log.e("Error",e.toString())
         }
-
     }
 }

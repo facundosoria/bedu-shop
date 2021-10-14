@@ -36,7 +36,6 @@ class RecyclerAdapterElementos(
         holder.view.setOnClickListener{ itemClickListener.onItemClick(elementos) }
     }
 
-
     class ViewHolder(val view : View) : RecyclerView.ViewHolder(view) {
         private val icon = view.findViewById(R.id.icon_elemento) as ImageView
         private val text = view.findViewById(R.id.text_elemento) as TextView

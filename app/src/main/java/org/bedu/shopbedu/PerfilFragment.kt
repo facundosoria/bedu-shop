@@ -3,19 +3,16 @@ package org.bedu.shopbedu
 import android.content.Context
 import android.content.SharedPreferences
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.fragment.app.Fragment
-import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.google.android.material.textfield.TextInputLayout
 import com.squareup.picasso.Picasso
-import kotlinx.android.synthetic.main.list_fragment.*
 import kotlinx.android.synthetic.main.perfil_fragment.*
 import org.json.JSONObject
 
@@ -54,6 +51,7 @@ class PerfilFragment: Fragment(), RecyclerAdapterElementos.OnElementosClickListe
         ),this)
     }
 
+
     override fun onItemClick(elementos: Elemento) {
         Toast.makeText(context, elementos.text, Toast.LENGTH_LONG).show()
     }
@@ -61,19 +59,12 @@ class PerfilFragment: Fragment(), RecyclerAdapterElementos.OnElementosClickListe
     fun setJsonData(){
         preferences =  requireActivity().getSharedPreferences(LoginFragment.PREFS_NAME, Context.MODE_PRIVATE)
         val body = preferences.getString(LoginFragment.JSON,"")
-
         val json = JSONObject(body)
 
-        Picasso.get().load(json.getString("avatar")).into(perfil_img)
+        val imagenpapu = json.getString("avatar").replace("\\","/") //ES un forro y lo tuvimos que poner asi porque nos cada ves que encontraba un / agregaba \
+
+        Picasso.get().load(imagenpapu).into(perfil_img)
         usuario.text = json.getString("first_name") + " " + json.getString("last_name")
         email.text = json.getString("email")
-
-
-
-
     }
-
-
-
-
 }

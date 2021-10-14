@@ -19,8 +19,6 @@ class RecyclerAdapter(
     private val clickListener: (Product) -> Unit) : RecyclerView.Adapter<RecyclerAdapter.ViewHolder>() {
 
 
-
-
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         val layoutInflater = LayoutInflater.from(parent.context)
         return ViewHolder(layoutInflater.inflate(R.layout.item_product, parent, false))
