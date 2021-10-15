@@ -58,8 +58,8 @@ class RecyclerAdapter(
         fun bind(product: Product, context: Context) {
             productName?.text = product.title
             price?.text = "$ " + product.price.toString()
-            ratingVal?.text = (0..1000).random().toString()
-            starRating?.rating = (0..25).random().toFloat() / 5
+            ratingVal?.text = 0.toString() //(0..1000).random().toString()
+            starRating?.rating = 0.toFloat() //(0..25).random().toFloat() / 5
             Picasso.get().load(product.image).into(image)
         }
     }

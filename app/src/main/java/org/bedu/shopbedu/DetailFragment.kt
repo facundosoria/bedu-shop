@@ -1,6 +1,7 @@
 package org.bedu.shopbedu
 
 import android.os.Bundle
+import android.util.Log
 import android.util.TypedValue
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
@@ -12,6 +13,8 @@ import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
 import androidx.transition.TransitionInflater
 import com.squareup.picasso.Picasso
+import io.realm.Realm
+import io.realm.RealmConfiguration
 import java.math.RoundingMode
 import java.text.DecimalFormat
 
@@ -25,7 +28,11 @@ class DetailFragment : Fragment() {
     private lateinit var useCondition : TextView
     private lateinit var quotaPrice : TextView
     private lateinit var ratingVal:TextView
+
+
+    private lateinit var realm: Realm
     private lateinit var btnCart : Button
+
     //Instanciamos y recibimos el producto utilizando safeargs.
     private val args: DetailFragmentArgs by navArgs()
     override fun onCreateView(
@@ -47,13 +54,15 @@ class DetailFragment : Fragment() {
         ratingVal = view.findViewById(R.id.rtb_Detail)
         btnCart = view.findViewById(R.id.btn_agregar)
 
+        realm = Realm.getDefaultInstance()
+
         //Modifico el tamaño de fuente del Boton
         btnCart.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15F)
 
         // Aquí deberemos establecer la funcionalidad de agregar a carrito 🛒, de momento sólo mostrará un Toast.
         btnCart.setOnClickListener {
-            findNavController().navigate(R.id.action_detailFragment_to_carritoFragment)
-            Toast.makeText(view.context,R.string.addProduct,Toast.LENGTH_LONG).show()
+            addCarrito(args.product)
+            //findNavController().navigate(R.id.action_detailFragment_to_carritoFragment)
         }
         return view
     }
@@ -63,18 +72,18 @@ class DetailFragment : Fragment() {
         //Formato para truncado a dos números decimales
         val df = DecimalFormat("####.##")
         df.roundingMode = RoundingMode.CEILING
-
         //Asignamos valores a elementos del Layout
-        useCondition?.text="Nuevo"
-        productName?.text = product.title
-        rbRate?.rating = (1..25).random().toFloat() / 5
-        ratingVal?.text = (0..1000).random().toString()
+        useCondition.text= product.category //antes estaba como nuevo
+        productName.text = product.title
+        rbRate.rating = 0.toFloat()
+        ratingVal.text = 0.toString()
         Picasso.get().load(product.image).into(imgProduct)
         productPrice.text = "$ " +product.price.toString()
-        quotaPrice?.text = "$ " + (df.format(product.price / 6)).toString()
+        quotaPrice.text = "$ " + (df.format(product.price / 6)).toString()
         productDescription?.text = product.description
         view?.transitionName = product.title
     }
+
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         showProduct(args.product)
@@ -86,5 +95,36 @@ class DetailFragment : Fragment() {
         sharedElementEnterTransition = TransitionInflater.from(context).inflateTransition(android.R.transition.move)
 
         }
+
+
+    fun addCarrito(product: Product){
+        realm.beginTransaction()
+        var flag = true
+        val carritoList = realm.where(Carrito::class.java).findAll()
+        val carrito = Carrito()
+
+        carritoList.forEach{
+            if(product.id == it.id){
+                it.stock = it.stock?.plus(1)
+                flag = false
+            }
+        }
+
+        if(flag){
+            carrito.id = product.id
+            carrito.title = product.title
+            carrito.price = product.price
+            carrito.image = product.image
+            carrito.stock = 1
+            realm.copyToRealmOrUpdate(carrito)
+        }
+        realm.commitTransaction()
+
+
+
+
+
+        Toast.makeText(context,R.string.addProduct,Toast.LENGTH_LONG).show()
     }
+}
 

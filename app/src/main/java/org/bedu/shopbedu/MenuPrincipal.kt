@@ -59,11 +59,11 @@ class MenuPrincipal : AppCompatActivity() {
                     true
                 }
                 R.id.perfil_dest -> {
-                    navController.navigate(R.id.perfilFragment,null, options2)
+                    navController.navigate(R.id.perfilFragment,null, options3)
                     true
                 }
                 R.id.carrito_dest -> {
-                    navController.navigate(R.id.carritoFragment,null, options)
+                    navController.navigate(R.id.carritoFragment,null, options3)
                     true
                 }
                 else -> {

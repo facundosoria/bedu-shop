@@ -107,8 +107,4 @@ class ListFragment : Fragment() {
         val products: MutableList<Product> = gson.fromJson(jsonFileString, listProducts)
         return products
     }
-
-
-
-
 }

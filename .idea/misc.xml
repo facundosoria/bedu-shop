@@ -17,10 +17,13 @@
         <entry key="..\:/Kotlin/Proyecto/bedu-shop/app/src/main/res/layout/fragment_detail.xml" value="0.17831813576494426" />
         <entry key="..\:/Kotlin/Proyecto/bedu-shop/app/src/main/res/layout/fragment_list.xml" value="0.17831813576494426" />
         <entry key="..\:/Kotlin/Proyecto/bedu-shop/app/src/main/res/layout/item_contact.xml" value="0.36666666666666664" />
+        <entry key="..\:/Kotlin/Proyecto/bedu_shop/app/src/main/res/drawable/bottom_nav_selector.xml" value="0.22916666666666666" />
         <entry key="..\:/Kotlin/Proyecto/bedu_shop/app/src/main/res/drawable/car.xml" value="0.3472222222222222" />
         <entry key="..\:/Kotlin/Proyecto/bedu_shop/app/src/main/res/drawable/card.xml" value="0.3472222222222222" />
         <entry key="..\:/Kotlin/Proyecto/bedu_shop/app/src/main/res/drawable/email_envelope.xml" value="0.3472222222222222" />
         <entry key="..\:/Kotlin/Proyecto/bedu_shop/app/src/main/res/drawable/eye_closed.xml" value="0.3472222222222222" />
+        <entry key="..\:/Kotlin/Proyecto/bedu_shop/app/src/main/res/drawable/eye_open.xml" value="0.22916666666666666" />
+        <entry key="..\:/Kotlin/Proyecto/bedu_shop/app/src/main/res/drawable/help_menu_icon.xml" value="0.22916666666666666" />
         <entry key="..\:/Kotlin/Proyecto/bedu_shop/app/src/main/res/drawable/ic_launcher_background.xml" value="0.35648148148148145" />
         <entry key="..\:/Kotlin/Proyecto/bedu_shop/app/src/main/res/drawable/location.xml" value="0.35648148148148145" />
         <entry key="..\:/Kotlin/Proyecto/bedu_shop/app/src/main/res/drawable/login_off.xml" value="0.23854166666666668" />
@@ -37,6 +40,7 @@
         <entry key="..\:/Kotlin/Proyecto/bedu_shop/app/src/main/res/layout/detail_fragment.xml" value="0.2015625" />
         <entry key="..\:/Kotlin/Proyecto/bedu_shop/app/src/main/res/layout/fragment_blank.xml" value="0.20520833333333333" />
         <entry key="..\:/Kotlin/Proyecto/bedu_shop/app/src/main/res/layout/fragment_list.xml" value="0.20520833333333333" />
+        <entry key="..\:/Kotlin/Proyecto/bedu_shop/app/src/main/res/layout/item_carrito.xml" value="0.75" />
         <entry key="..\:/Kotlin/Proyecto/bedu_shop/app/src/main/res/layout/item_contact.xml" value="0.3421875" />
         <entry key="..\:/Kotlin/Proyecto/bedu_shop/app/src/main/res/layout/item_elemento.xml" value="0.36666666666666664" />
         <entry key="..\:/Kotlin/Proyecto/bedu_shop/app/src/main/res/layout/item_product.xml" value="0.2015625" />

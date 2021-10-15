@@ -53,6 +53,7 @@ class PerfilFragment: Fragment(), RecyclerAdapterElementos.OnElementosClickListe
 
 
     override fun onItemClick(elementos: Elemento) {
+
         Toast.makeText(context, elementos.text, Toast.LENGTH_LONG).show()
     }
 

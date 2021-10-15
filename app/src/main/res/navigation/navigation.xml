@@ -18,7 +18,11 @@
         android:id="@+id/carritoFragment"
         android:name="org.bedu.shopbedu.CarritoFragment"
         android:label="carrito"
-        tools:layout="@layout/carrito_fragment" />
+        tools:layout="@layout/carrito_fragment" >
+        <action
+            android:id="@+id/action_carritoFragment_to_carritoFragment"
+            app:destination="@id/carritoFragment" />
+    </fragment>
     <fragment
         android:id="@+id/perfilFragment"
         android:name="org.bedu.shopbedu.PerfilFragment"
