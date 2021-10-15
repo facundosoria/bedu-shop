@@ -1,6 +1,5 @@
 package org.bedu.shopbedu
 
-
 import android.os.Bundle
 import android.util.TypedValue
 import androidx.fragment.app.Fragment
@@ -8,6 +7,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.*
+import androidx.core.app.ActivityOptionsCompat
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
 import androidx.transition.TransitionInflater
@@ -33,8 +33,6 @@ class DetailFragment : Fragment() {
         savedInstanceState: Bundle?
     ): View? {
         //Inflamos el fragmento
-
-
 
         val view = inflater.inflate(R.layout.detail_fragment, container, false)
 
@@ -75,6 +73,7 @@ class DetailFragment : Fragment() {
         productPrice.text = "$ " +product.price.toString()
         quotaPrice?.text = "$ " + (df.format(product.price / 6)).toString()
         productDescription?.text = product.description
+        view?.transitionName = product.title
     }
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -85,6 +84,7 @@ class DetailFragment : Fragment() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         sharedElementEnterTransition = TransitionInflater.from(context).inflateTransition(android.R.transition.move)
+
+        }
     }
 
-}

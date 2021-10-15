@@ -7,6 +7,7 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.navigation.fragment.FragmentNavigator
 import androidx.navigation.fragment.FragmentNavigatorExtras
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -23,7 +24,7 @@ import okhttp3.*
 class ListFragment : Fragment() {
 
     private lateinit var mAdapter : RecyclerAdapter
-    private lateinit var listener : (Product) -> Unit
+    private lateinit var listener : (Product,FragmentNavigator.Extras) -> Unit
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -38,8 +39,8 @@ class ListFragment : Fragment() {
         //Setting the listener that will be executed any time a product is clicked
         //then navigates to Detail Fragment passing the product information by safeArgs
         listener = {
-            val extras = FragmentNavigatorExtras(imgProduct to imgProduct.transitionName)
-            val direction = ListFragmentDirections.actionListFragmentToDetailFragment(it)
+            product,extras ->
+            val direction = ListFragmentDirections.actionListFragmentToDetailFragment(product)
             findNavController().navigate(direction,extras)
         }
         setUpRecyclerView()
@@ -106,6 +107,8 @@ class ListFragment : Fragment() {
         val products: MutableList<Product> = gson.fromJson(jsonFileString, listProducts)
         return products
     }
+
+
 
 
 }

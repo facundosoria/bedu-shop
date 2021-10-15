@@ -8,15 +8,18 @@ import android.widget.ImageView
 import android.widget.RatingBar
 import android.widget.TextView
 import androidx.core.view.ViewCompat
+import androidx.navigation.fragment.FragmentNavigator
+import androidx.navigation.fragment.FragmentNavigatorExtras
 import androidx.recyclerview.widget.RecyclerView
 import com.squareup.picasso.Picasso
+import kotlinx.android.synthetic.main.item_product.*
 
 
 //Declaración con constructor
 class RecyclerAdapter(
     private val context:Context,
     private val products: MutableList<Product>,
-    private val clickListener: (Product) -> Unit) : RecyclerView.Adapter<RecyclerAdapter.ViewHolder>() {
+    private val clickListener: (Product, FragmentNavigator.Extras) -> Unit) : RecyclerView.Adapter<RecyclerAdapter.ViewHolder>() {
 
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
@@ -29,7 +32,9 @@ class RecyclerAdapter(
         val product = products.get(position)
         ViewCompat.setTransitionName(holder.view, product.id.toString())
         holder.bind(product, context)
-        holder.view.setOnClickListener { clickListener(product) }
+        holder.setTransitionName(product)
+        val extras = FragmentNavigatorExtras(holder.view to holder.view.transitionName)
+        holder.view.setOnClickListener { clickListener(product,extras) }
     }
 
     override fun getItemCount(): Int {
@@ -45,7 +50,10 @@ class RecyclerAdapter(
         val image = view.findViewById(R.id.imgProduct) as? ImageView
         val starRating = view.findViewById(R.id.ratingBar_detalle) as? RatingBar
         val ratingVal = view.findViewById(R.id.rtVal) as? TextView
-
+        fun setTransitionName(product: Product){
+            //productName?.transitionName = productName.toString()
+            view.transitionName = product.title
+        }
 
         fun bind(product: Product, context: Context) {
             productName?.text = product.title
@@ -53,9 +61,6 @@ class RecyclerAdapter(
             ratingVal?.text = (0..1000).random().toString()
             starRating?.rating = (0..25).random().toFloat() / 5
             Picasso.get().load(product.image).into(image)
-            if (image != null) {
-                ViewCompat.setTransitionName(image,"header_transition")
-            }
         }
     }
 }
