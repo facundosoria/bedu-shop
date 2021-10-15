@@ -20,8 +20,7 @@ class Product (
         parcel.readString()!!,
         parcel.readFloat(),
         parcel.readFloat(),
-    ) {
-    }
+    )
 
     override fun writeToParcel(parcel: Parcel, flags: Int) {
         parcel.writeInt(id)

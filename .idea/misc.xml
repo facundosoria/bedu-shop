@@ -17,9 +17,15 @@
         <entry key="..\:/Kotlin/Proyecto/bedu-shop/app/src/main/res/layout/fragment_detail.xml" value="0.17831813576494426" />
         <entry key="..\:/Kotlin/Proyecto/bedu-shop/app/src/main/res/layout/fragment_list.xml" value="0.17831813576494426" />
         <entry key="..\:/Kotlin/Proyecto/bedu-shop/app/src/main/res/layout/item_contact.xml" value="0.36666666666666664" />
+        <entry key="..\:/Kotlin/Proyecto/bedu_shop/app/src/main/res/drawable/car.xml" value="0.3472222222222222" />
+        <entry key="..\:/Kotlin/Proyecto/bedu_shop/app/src/main/res/drawable/card.xml" value="0.3472222222222222" />
+        <entry key="..\:/Kotlin/Proyecto/bedu_shop/app/src/main/res/drawable/email_envelope.xml" value="0.3472222222222222" />
+        <entry key="..\:/Kotlin/Proyecto/bedu_shop/app/src/main/res/drawable/eye_closed.xml" value="0.3472222222222222" />
         <entry key="..\:/Kotlin/Proyecto/bedu_shop/app/src/main/res/drawable/ic_launcher_background.xml" value="0.35648148148148145" />
         <entry key="..\:/Kotlin/Proyecto/bedu_shop/app/src/main/res/drawable/location.xml" value="0.35648148148148145" />
+        <entry key="..\:/Kotlin/Proyecto/bedu_shop/app/src/main/res/drawable/login_off.xml" value="0.23854166666666668" />
         <entry key="..\:/Kotlin/Proyecto/bedu_shop/app/src/main/res/drawable/magnifying_glass.xml" value="0.35648148148148145" />
+        <entry key="..\:/Kotlin/Proyecto/bedu_shop/app/src/main/res/drawable/padlock.xml" value="0.3472222222222222" />
         <entry key="..\:/Kotlin/Proyecto/bedu_shop/app/src/main/res/drawable/person.xml" value="0.35648148148148145" />
         <entry key="..\:/Kotlin/Proyecto/bedu_shop/app/src/main/res/layout/activity_detail.xml" value="0.2015625" />
         <entry key="..\:/Kotlin/Proyecto/bedu_shop/app/src/main/res/layout/activity_main.xml" value="0.20520833333333333" />
@@ -32,13 +38,17 @@
         <entry key="..\:/Kotlin/Proyecto/bedu_shop/app/src/main/res/layout/fragment_blank.xml" value="0.20520833333333333" />
         <entry key="..\:/Kotlin/Proyecto/bedu_shop/app/src/main/res/layout/fragment_list.xml" value="0.20520833333333333" />
         <entry key="..\:/Kotlin/Proyecto/bedu_shop/app/src/main/res/layout/item_contact.xml" value="0.3421875" />
+        <entry key="..\:/Kotlin/Proyecto/bedu_shop/app/src/main/res/layout/item_elemento.xml" value="0.36666666666666664" />
         <entry key="..\:/Kotlin/Proyecto/bedu_shop/app/src/main/res/layout/item_product.xml" value="0.2015625" />
+        <entry key="..\:/Kotlin/Proyecto/bedu_shop/app/src/main/res/layout/list_elemento_fragment.xml" value="0.36666666666666664" />
         <entry key="..\:/Kotlin/Proyecto/bedu_shop/app/src/main/res/layout/list_fragment.xml" value="0.36666666666666664" />
         <entry key="..\:/Kotlin/Proyecto/bedu_shop/app/src/main/res/layout/login_fragment.xml" value="0.33" />
         <entry key="..\:/Kotlin/Proyecto/bedu_shop/app/src/main/res/layout/menu_principal_activity.xml" value="0.20520833333333333" />
         <entry key="..\:/Kotlin/Proyecto/bedu_shop/app/src/main/res/layout/perfil.xml" value="0.20520833333333333" />
         <entry key="..\:/Kotlin/Proyecto/bedu_shop/app/src/main/res/layout/perfil_fragment.xml" value="0.20520833333333333" />
         <entry key="..\:/Kotlin/Proyecto/bedu_shop/app/src/main/res/layout/register_fragment.xml" value="0.36666666666666664" />
+        <entry key="..\:/Kotlin/Proyecto/bedu_shop/app/src/main/res/menu/bottom_nav_menu.xml" value="0.22239583333333332" />
+        <entry key="..\:/Kotlin/Proyecto/bedu_shop/app/src/main/res/menu/toolbar_menu.xml" value="0.22239583333333332" />
         <entry key="..\:/Kotlin/juaco/bedu-shop/app/src/main/res/layout/activity_detail.xml" value="0.20520833333333333" />
         <entry key="..\:/Kotlin/juaco/bedu-shop/app/src/main/res/layout/activity_registro.xml" value="0.20520833333333333" />
         <entry key="..\:/Kotlin/juaco/bedu-shop/app/src/main/res/layout/fragment_detail.xml" value="0.20520833333333333" />
@@ -84,7 +94,10 @@
         <entry key="..\:/Users/rodrigo/Desktop/bedu_shop/app/src/main/res/layout/activity_detail.xml" value="0.20520833333333333" />
         <entry key="..\:/Users/rodrigo/Desktop/bedu_shop/app/src/main/res/layout/activity_main.xml" value="0.27309782608695654" />
         <entry key="..\:/Users/rodrigo/Desktop/bedu_shop/app/src/main/res/layout/detail_fragment.xml" value="0.25" />
+        <entry key="..\:/Users/rodrigo/Desktop/bedu_shop/app/src/main/res/layout/list_fragment.xml" value="0.20520833333333333" />
+        <entry key="..\:/Users/rodrigo/Desktop/bedu_shop/app/src/main/res/layout/login_fragment.xml" value="0.20520833333333333" />
         <entry key="..\:/Users/rodrigo/Desktop/bedu_shop/app/src/main/res/layout/menu_principal_activity.xml" value="0.20520833333333333" />
+        <entry key="..\:/Users/rodrigo/Desktop/bedu_shop/app/src/main/res/layout/register_fragment.xml" value="0.20520833333333333" />
         <entry key="..\:/Users/rodrigo/Desktop/bedu_shop/app/src/main/res/menu/bottom_nav_menu.xml" value="0.20520833333333333" />
         <entry key="..\:/Users/rodrigo/Desktop/bedu_shop/app/src/main/res/menu/toolbar_menu.xml" value="0.20520833333333333" />
       </map>
