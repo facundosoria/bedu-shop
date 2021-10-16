@@ -36,11 +36,12 @@
         >
         <argument
             android:name="product"
-            app:argType="org.bedu.shopbedu.Product" />
+            app:argType="org.bedu.shopbedu.MyProductItem" />
         <action
             android:id="@+id/action_detailFragment_to_carritoFragment"
             app:destination="@id/carritoFragment" />
     </fragment>
 
 </navigation>
+
 

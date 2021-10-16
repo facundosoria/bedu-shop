@@ -16,6 +16,7 @@ class RecyclerAdapterCarrito(
     private val context: Context,
     private val carrito: MutableList<Carrito>,
     private val itemClickListener : OnCarritoClickListener,
+
     ): RecyclerView.Adapter<RecyclerAdapterCarrito.ViewHolder>() {
 
 
@@ -48,7 +49,6 @@ class RecyclerAdapterCarrito(
         private val stock = view.findViewById(R.id.stock_carrito) as TextView
         private val next = view.findViewById(R.id.textnext) as ImageView
         private val before = view.findViewById(R.id.textbefore) as ImageView
-
 
 
        fun bind(carrito: Carrito, context: Context) {

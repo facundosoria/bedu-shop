@@ -11,7 +11,7 @@ open class Carrito : RealmObject() {
 
     var title: String? = null
 
-    var price: Float? = null
+    var price: Double? = null
 
     var stock: Int? = null
 }

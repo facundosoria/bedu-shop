@@ -3,7 +3,6 @@ package org.bedu.shopbedu
 import android.content.Context
 import android.content.SharedPreferences
 import android.os.Bundle
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -30,12 +29,6 @@ class PerfilFragment: Fragment(), RecyclerAdapterElementos.OnElementosClickListe
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         setUpRecyclerView()
-
-
-
-        val perfil_img = view.findViewById(R.id.perfil_img) as ImageView
-        val usuario = view.findViewById(R.id.usuario) as TextView
-        val email = view.findViewById(R.id.email) as TextView
         setJsonData()
     }
 
@@ -53,7 +46,6 @@ class PerfilFragment: Fragment(), RecyclerAdapterElementos.OnElementosClickListe
 
 
     override fun onItemClick(elementos: Elemento) {
-
         Toast.makeText(context, elementos.text, Toast.LENGTH_LONG).show()
     }
 

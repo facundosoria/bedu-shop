@@ -55,10 +55,13 @@ class MenuPrincipal : AppCompatActivity() {
         bottomMenu.setOnItemSelectedListener() { item ->
             when (item.itemId) {
                 R.id.home_dest -> {
+
                     navController.navigate(R.id.listFragment, null,options3)
                     true
                 }
                 R.id.perfil_dest -> {
+
+
                     navController.navigate(R.id.perfilFragment,null, options3)
                     true
                 }

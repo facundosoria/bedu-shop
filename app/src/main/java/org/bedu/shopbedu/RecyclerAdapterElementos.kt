@@ -10,8 +10,8 @@ import androidx.recyclerview.widget.RecyclerView
 
 class RecyclerAdapterElementos(
     private val context:Context,
-    private val elementos : List<Elemento>,
-    private val itemClickListener : OnElementosClickListener
+    private val elementos: List<Elemento>,
+    private val itemClickListener: OnElementosClickListener,
 
     ) : RecyclerView.Adapter<RecyclerAdapterElementos.ViewHolder>(){
 

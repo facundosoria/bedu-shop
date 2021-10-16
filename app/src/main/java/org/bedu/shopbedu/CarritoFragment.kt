@@ -46,7 +46,6 @@ class CarritoFragment: Fragment() ,RecyclerAdapterCarrito.OnCarritoClickListener
     }
 
     override fun onNextClick(carrito: Carrito) {
-
         realm.beginTransaction()
         val carritoList = realm.where(Carrito::class.java).findAll()
         carritoList.forEach{
@@ -56,7 +55,6 @@ class CarritoFragment: Fragment() ,RecyclerAdapterCarrito.OnCarritoClickListener
         }
         realm.commitTransaction()
         setUpRecyclerView()
-
     }
 
     override fun onBeforeClick(carrito: Carrito) {

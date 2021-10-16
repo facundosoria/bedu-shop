@@ -50,6 +50,6 @@
         app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
         app:layout_constraintBottom_toBottomOf="parent"
         tools:layout_editor_absoluteX="-34dp"
-        tools:listitem="@layout/item_elemento" />
+        />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

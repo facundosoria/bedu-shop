@@ -15,5 +15,6 @@
         android:id="@+id/carrito_dest"
         android:icon="@drawable/shopping_cart_menu_icon"
         android:title="@string/shoppingCart"/>
+
 </menu>
 

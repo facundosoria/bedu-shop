@@ -9,8 +9,10 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.*
 import androidx.core.app.ActivityOptionsCompat
+import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
+import androidx.navigation.navOptions
 import androidx.transition.TransitionInflater
 import com.squareup.picasso.Picasso
 import io.realm.Realm
@@ -28,13 +30,17 @@ class DetailFragment : Fragment() {
     private lateinit var useCondition : TextView
     private lateinit var quotaPrice : TextView
     private lateinit var ratingVal:TextView
-
-
     private lateinit var realm: Realm
     private lateinit var btnCart : Button
 
     //Instanciamos y recibimos el producto utilizando safeargs.
     private val args: DetailFragmentArgs by navArgs()
+
+    val options3 = navOptions {
+        anim {
+            enter = R.anim.slide_in_bot
+        }
+    }
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
@@ -62,21 +68,22 @@ class DetailFragment : Fragment() {
         // Aquí deberemos establecer la funcionalidad de agregar a carrito 🛒, de momento sólo mostrará un Toast.
         btnCart.setOnClickListener {
             addCarrito(args.product)
-            //findNavController().navigate(R.id.action_detailFragment_to_carritoFragment)
+
+//            findNavController().navigate(R.id.action_detailFragment_to_carritoFragment)
         }
         return view
     }
 
     // Define como mostrar el producto en el fragment_detail.xm !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-    fun showProduct(product: Product){
+    fun showProduct(product: MyProductItem){
         //Formato para truncado a dos números decimales
         val df = DecimalFormat("####.##")
         df.roundingMode = RoundingMode.CEILING
         //Asignamos valores a elementos del Layout
         useCondition.text= product.category //antes estaba como nuevo
         productName.text = product.title
-        rbRate.rating = 0.toFloat()
-        ratingVal.text = 0.toString()
+        rbRate.rating = product.rating!!.rate.toFloat()
+        ratingVal.text = product.rating.count.toString()
         Picasso.get().load(product.image).into(imgProduct)
         productPrice.text = "$ " +product.price.toString()
         quotaPrice.text = "$ " + (df.format(product.price / 6)).toString()
@@ -97,7 +104,7 @@ class DetailFragment : Fragment() {
         }
 
 
-    fun addCarrito(product: Product){
+    fun addCarrito(product: MyProductItem){
         realm.beginTransaction()
         var flag = true
         val carritoList = realm.where(Carrito::class.java).findAll()
@@ -119,10 +126,6 @@ class DetailFragment : Fragment() {
             realm.copyToRealmOrUpdate(carrito)
         }
         realm.commitTransaction()
-
-
-
-
 
         Toast.makeText(context,R.string.addProduct,Toast.LENGTH_LONG).show()
     }

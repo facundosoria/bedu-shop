@@ -42,7 +42,6 @@ class LoginFragment : Fragment() {
 
      lateinit var preferences: SharedPreferences
 
-
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
