@@ -7,10 +7,12 @@ import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.navigation.fragment.FragmentNavigator
+import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.RecyclerView
 import com.squareup.picasso.Picasso
 import java.math.RoundingMode
 import java.text.DecimalFormat
+import kotlin.properties.Delegates
 
 class RecyclerAdapterCarrito(
     private val context: Context,
@@ -39,7 +41,6 @@ class RecyclerAdapterCarrito(
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         val carrito = carrito[position]
         holder.bind(carrito, context)
-
     }
 
     inner class ViewHolder(val view: View) : RecyclerView.ViewHolder(view) {
@@ -51,7 +52,7 @@ class RecyclerAdapterCarrito(
         private val before = view.findViewById(R.id.textbefore) as ImageView
 
 
-       fun bind(carrito: Carrito, context: Context) {
+        fun bind(carrito: Carrito, context: Context) {
             val df = DecimalFormat("####.##")
             df.roundingMode = RoundingMode.CEILING
 

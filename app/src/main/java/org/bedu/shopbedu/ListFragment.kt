@@ -1,64 +1,100 @@
 package org.bedu.shopbedu
 
-import android.content.Context
+
+
 import android.os.Bundle
+import android.util.Log
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.core.app.ActivityOptionsCompat
-import androidx.core.view.ViewCompat
-import androidx.navigation.fragment.NavHostFragment.findNavController
+import android.widget.Button
+import android.widget.ImageView
+import android.widget.ProgressBar
+import android.widget.TextView
+import androidx.navigation.fragment.FragmentNavigatorExtras
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.RecyclerView
-import com.google.gson.Gson
-import java.io.IOException
-import com.google.gson.reflect.TypeToken
-import kotlinx.android.synthetic.main.detail_fragment.*
-import kotlinx.android.synthetic.main.item_product.*
+import com.google.android.material.bottomnavigation.BottomNavigationView
 import kotlinx.android.synthetic.main.list_fragment.*
 import okhttp3.*
+import retrofit2.Call
+import retrofit2.Callback
+import retrofit2.Response
+import retrofit2.Retrofit
+import retrofit2.converter.gson.GsonConverterFactory
+import java.util.concurrent.TimeUnit
 
-class ListFragment : Fragment() , RecyclerAdapterProduct.OnProductClickListener {
+
+class ListFragment : Fragment() {
+
+    private var productlist: MutableList<MyProductItem> = mutableListOf()
+//MyProductItem(1,"","","","https://fakestoreapi.com/img/81fPKd-2AYL._AC_SL1500_.jpg",1.1,
+//        Rating(1,1.5)
+//    )
+    private lateinit var recycler : RecyclerView
+
+    private lateinit var adapter : RecyclerAdapterProduct
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
     ): View? {
         return inflater.inflate(R.layout.list_fragment, container, false)
     }
 
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
 
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        getDatos()
         super.onViewCreated(view, savedInstanceState)
         setUpRecyclerView()
     }
 
     private fun setUpRecyclerView(){
-        val recycler = view?.findViewById(R.id.recyclerProducts) as RecyclerView
-        recycler.adapter = RecyclerAdapterProduct(requireActivity(),getProducts(),this)
-    }
+        recycler = view?.findViewById(R.id.recyclerProducts) as RecyclerView
+     //   val asd = view?.findViewById(R.id.progressBarListProduct) as ProgressBar
+        adapter = RecyclerAdapterProduct( productlist )
 
-    private fun getJsonDataFromAsset(context: Context, fileName: String = "products.json"): String? {
-        val jsonString: String
-        try {
-            jsonString = context.assets.open(fileName).bufferedReader().use { it.readText() }
-        } catch (ioException: IOException) {
-            ioException.printStackTrace()
-            return null
+        adapter.itemClickListener = object : RecyclerAdapterProduct.OnProductClickListener {
+            override fun onProductClick(product: MyProductItem, imageView: ImageView) {
+                val extras = FragmentNavigatorExtras(
+                    imageView to "imgProduct"
+                )
+                val direction =  ListFragmentDirections.actionListFragmentToDetailFragment(product = product)
+                findNavController().navigate(direction, extras)
+            }
         }
-        return jsonString
+        recycler.adapter = adapter
     }
 
-    private fun getProducts(): MutableList<MyProductItem> {
-        val jsonFileString = getJsonDataFromAsset(requireContext(), "products.json")
-        val gson = Gson()
-        val listProducts = object : TypeToken<List<MyProductItem>>() {}.type
-        val products: MutableList<MyProductItem> = gson.fromJson(jsonFileString, listProducts)
-        return products
+    private fun getRetrofit() : ApiInterface{
+        val client = OkHttpClient.Builder()
+            .readTimeout(2,TimeUnit.SECONDS)
+            .build()
+
+        return Retrofit.Builder()
+            .baseUrl("https://fakestoreapi.com/")
+            .addConverterFactory(GsonConverterFactory.create())
+            .client(client)
+            .build()
+            .create(ApiInterface::class.java)
     }
 
-    override fun onProductClick(product: MyProductItem) {
-
-        val direction = ListFragmentDirections.actionListFragmentToDetailFragment(product)
-        findNavController().navigate(direction)
+    private fun getDatos(){
+        val progressbar = view?.findViewById(R.id.progressBarListProduct) as? ProgressBar
+        val call = getRetrofit().getProducts()
+        call.enqueue(object : Callback<MutableList<MyProductItem>> {
+            override fun onResponse(call: Call<MutableList<MyProductItem>>, response: Response<MutableList<MyProductItem>>) {
+                response.body()?.let {
+                    if (response.isSuccessful){
+                            adapter.setValue(response.body()!!)
+                            Log.d("onResponse: ", response.toString())
+                        }
+                }
+                progressbar?.visibility =  View.INVISIBLE
+            }
+            override fun onFailure(call: Call<MutableList<MyProductItem>>, t: Throwable) {
+                Log.d("onFailure: ", t.toString())
+                getDatos()
+            }
+        })
     }
 }

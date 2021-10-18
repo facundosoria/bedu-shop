@@ -19,4 +19,7 @@
         <item name="android:textColorHint">@color/white</item>
         <item name="boxStrokeColor">@color/white</item>
     </style>
+    <style name="CircularImage" parent="">
+        <item name="cornerSize">50%</item>
+    </style>
 </resources>

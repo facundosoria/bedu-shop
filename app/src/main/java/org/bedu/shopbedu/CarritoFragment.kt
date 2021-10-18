@@ -2,21 +2,24 @@ package org.bedu.shopbedu
 
 
 import android.os.Bundle
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Button
+import android.widget.TextView
+import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
-import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import io.realm.Realm
 import io.realm.RealmResults
-import kotlinx.android.synthetic.main.list_fragment.*
+
 
 class CarritoFragment: Fragment() ,RecyclerAdapterCarrito.OnCarritoClickListener {
 
     private lateinit var realm: Realm
+    private lateinit var recycler : RecyclerView
+    private lateinit var adapter : RecyclerAdapterCarrito
 
     //Mostramos El fragment
     override fun onCreateView(
@@ -25,18 +28,35 @@ class CarritoFragment: Fragment() ,RecyclerAdapterCarrito.OnCarritoClickListener
         savedInstanceState: Bundle?
     ): View {
         // Inflate the layout for this fragment
-        realm = Realm.getDefaultInstance()
+
         return inflater.inflate(R.layout.carrito_fragment, container, false)
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        realm = Realm.getDefaultInstance()
         super.onViewCreated(view, savedInstanceState)
+        val btnLogin = view.findViewById(R.id.pay_carrito) as Button
+        val carrito_isenpty = view.findViewById(R.id.carrito_isenpty) as TextView
         setUpRecyclerView()
+        if(getCarrito().isEmpty()){
+            btnLogin.visibility =  View.INVISIBLE
+            carrito_isenpty.visibility = View.VISIBLE
+
+        }else {
+            btnLogin.visibility =  View.VISIBLE
+            carrito_isenpty.visibility = View.INVISIBLE
+        }
+
+
+        btnLogin.setOnClickListener {
+            findNavController().navigate(R.id.action_carritoFragment_to_payFragment)
+        }
     }
 
     private fun setUpRecyclerView(){
-        val recycler = view?.findViewById(R.id.recyclerCarrito) as RecyclerView
-        recycler.adapter = RecyclerAdapterCarrito(requireActivity(),getCarrito(),this)
+        recycler = view?.findViewById(R.id.recyclerCarrito) as RecyclerView
+        adapter = RecyclerAdapterCarrito(requireActivity(),getCarrito(),this)
+        recycler.adapter = adapter
     }
 
     private fun getCarrito():  MutableList<Carrito> {
@@ -54,15 +74,20 @@ class CarritoFragment: Fragment() ,RecyclerAdapterCarrito.OnCarritoClickListener
             }
         }
         realm.commitTransaction()
-        setUpRecyclerView()
+        adapter.notifyDataSetChanged()
     }
 
     override fun onBeforeClick(carrito: Carrito) {
         realm.beginTransaction()
         if (carrito.stock == 1){
+            val carritoList = realm.where(Carrito::class.java).findAll()
+            for (i in 0..(carritoList.size-1)){
+                if(carrito.id == carritoList[i]!!.id){
+                    adapter.notifyItemRemoved(i)
+                }
+            }
             carrito.deleteFromRealm()
             realm.commitTransaction()
-            setUpRecyclerView()
         }else{
             val carritoList = realm.where(Carrito::class.java).findAll()
             carritoList.forEach{
@@ -71,7 +96,7 @@ class CarritoFragment: Fragment() ,RecyclerAdapterCarrito.OnCarritoClickListener
                 }
             }
             realm.commitTransaction()
-            setUpRecyclerView()
+            adapter.notifyDataSetChanged()
         }
     }
 }

@@ -22,12 +22,19 @@
         <action
             android:id="@+id/action_carritoFragment_to_carritoFragment"
             app:destination="@id/carritoFragment" />
+        <action
+            android:id="@+id/action_carritoFragment_to_payFragment"
+            app:destination="@id/payFragment" />
     </fragment>
     <fragment
         android:id="@+id/perfilFragment"
         android:name="org.bedu.shopbedu.PerfilFragment"
         android:label="perfil"
-        tools:layout="@layout/perfil_fragment" />
+        tools:layout="@layout/perfil_fragment" >
+        <action
+            android:id="@+id/action_perfilFragment_to_dialogFragment"
+            app:destination="@id/dialogFragment" />
+    </fragment>
     <fragment
         android:id="@+id/detailFragment"
         android:name="org.bedu.shopbedu.DetailFragment"
@@ -40,6 +47,27 @@
         <action
             android:id="@+id/action_detailFragment_to_carritoFragment"
             app:destination="@id/carritoFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/dialogFragment"
+        android:name="org.bedu.shopbedu.DialogFragment"
+        android:label="DialogFragment" />
+    <fragment
+        android:id="@+id/payFragment"
+        android:name="org.bedu.shopbedu.PayFragment"
+        android:label="PayFragment" >
+        <action
+            android:id="@+id/action_payFragment_to_succesfulpayFragment"
+            app:destination="@id/succesfulpayFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/succesfulpayFragment"
+        android:name="org.bedu.shopbedu.SuccesfulpayFragment"
+        android:label="SuccesfulpayFragment" >
+
+        <action
+            android:id="@+id/action_succesfulpayFragment_to_listFragment"
+            app:destination="@id/listFragment" />
     </fragment>
 
 </navigation>

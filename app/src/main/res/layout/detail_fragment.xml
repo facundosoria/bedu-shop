@@ -13,9 +13,6 @@
     >
 
     <androidx.constraintlayout.widget.ConstraintLayout
-        xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:app="http://schemas.android.com/apk/res-auto"
-        xmlns:tools="http://schemas.android.com/tools"
         android:id="@+id/detailView"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -24,18 +21,20 @@
         android:visibility="visible"
         android:scrollbars="vertical"
         tools:visibility="visible">
-    <TextView
-        android:id="@+id/nombre_producto"
-        android:paddingStart="5dp"
-        android:paddingEnd="5dp"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
-        android:text="Producto"
-        android:textSize="32sp"
-        android:textStyle="bold"
-        app:layout_constraintStart_toStartOf="@+id/guideline4"
-        app:layout_constraintTop_toBottomOf="@+id/condicion_Uso" />
+
+        <TextView
+            android:id="@+id/product_name"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:paddingStart="5dp"
+            android:paddingEnd="5dp"
+            android:text="Producto"
+            android:textSize="32sp"
+            android:textStyle="bold"
+            android:transitionName="product_name"
+            app:layout_constraintStart_toStartOf="@+id/guideline4"
+            app:layout_constraintTop_toBottomOf="@+id/condicion_Uso" />
 
     <RatingBar
         android:id="@+id/ratingBar_detalle"
@@ -44,20 +43,19 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="10dp"
         app:layout_constraintStart_toStartOf="@+id/guideline4"
-        app:layout_constraintTop_toBottomOf="@+id/nombre_producto"
+        app:layout_constraintTop_toBottomOf="@+id/product_name"
         tools:ignore="MissingConstraints" />
 
-    <ImageView
-        android:id="@+id/imgProduct"
-        android:layout_width="372dp"
-        android:layout_height="218dp"
-        android:layout_marginTop="10dp"
-        android:layout_marginEnd="20dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="@+id/guideline4"
-        app:layout_constraintTop_toBottomOf="@+id/ratingBar_detalle"
-        android:transitionName="header_transition"
-        />
+        <ImageView
+            android:id="@+id/imgProduct"
+            android:layout_width="372dp"
+            android:layout_height="218dp"
+            android:layout_marginTop="10dp"
+            android:layout_marginEnd="20dp"
+            android:transitionName="imgProduct"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="@+id/guideline4"
+            app:layout_constraintTop_toBottomOf="@+id/ratingBar_detalle" />
 
     <TextView
         android:id="@+id/product_price"
@@ -110,7 +108,7 @@
         android:layout_marginTop="10dp"
         android:text="TextView"
         app:layout_constraintStart_toEndOf="@+id/ratingBar_detalle"
-        app:layout_constraintTop_toBottomOf="@+id/nombre_producto" />
+        app:layout_constraintTop_toBottomOf="@+id/product_name" />
 
     <TextView
         android:id="@+id/cuotas"

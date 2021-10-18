@@ -32,6 +32,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
+            android:transitionName="imgProduct"
             app:layout_constraintGuide_percent="0.47" />
 
         <androidx.constraintlayout.widget.Guideline

@@ -23,7 +23,6 @@ import java.io.IOException
 
 class MenuPrincipal : AppCompatActivity() {
 
-
     lateinit var preferences: SharedPreferences
 
     val options = navOptions {
@@ -51,17 +50,16 @@ class MenuPrincipal : AppCompatActivity() {
         val bottomMenu = findViewById<BottomNavigationView>(R.id.bottomMenu)
 
 
+
+
         // Navegamos entre nuestros fragments según el itemId seleccionado estableciendo las animaciones para la transición previamente definidas (options, options2, options3)
         bottomMenu.setOnItemSelectedListener() { item ->
             when (item.itemId) {
                 R.id.home_dest -> {
-
-                    navController.navigate(R.id.listFragment, null,options3)
+                    navController.navigate(R.id.listFragment, null)
                     true
                 }
                 R.id.perfil_dest -> {
-
-
                     navController.navigate(R.id.perfilFragment,null, options3)
                     true
                 }
@@ -75,7 +73,6 @@ class MenuPrincipal : AppCompatActivity() {
             }
         }
     }
-
 
     // Permite realizar diferentes acciones según que item del Menu sea elegido.
     // Uri Documentation → https://developer.android.com/reference/android/net/Uri
@@ -115,23 +112,10 @@ class MenuPrincipal : AppCompatActivity() {
             .apply()
     }
 
-
     fun goToLogged(){
         //cambiar de actividad sin poder regresar a esta con back button
         val i = Intent(this, MainActivity::class.java)
         i.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
         startActivity(i)
     }
-
-
-
-
 }
-
-
-
-
-
-
-
-

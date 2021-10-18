@@ -14,6 +14,7 @@ import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
 import androidx.navigation.navOptions
 import androidx.transition.TransitionInflater
+import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.squareup.picasso.Picasso
 import io.realm.Realm
 import io.realm.RealmConfiguration
@@ -21,6 +22,15 @@ import java.math.RoundingMode
 import java.text.DecimalFormat
 
 class DetailFragment : Fragment() {
+    private val args: DetailFragmentArgs by navArgs()
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+        val animation = TransitionInflater.from(requireContext()).inflateTransition(R.transition.transition_shared)
+        sharedElementEnterTransition = animation
+        sharedElementReturnTransition = animation  //andaria si no tendriamos que recargar la pantalla!!
+    }
 
     private lateinit var productName: TextView
     private lateinit var productDescription: TextView
@@ -34,23 +44,14 @@ class DetailFragment : Fragment() {
     private lateinit var btnCart : Button
 
     //Instanciamos y recibimos el producto utilizando safeargs.
-    private val args: DetailFragmentArgs by navArgs()
 
-    val options3 = navOptions {
-        anim {
-            enter = R.anim.slide_in_bot
-        }
-    }
-    override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View? {
+
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         //Inflamos el fragmento
-
+        val bottomNav = requireActivity().findViewById(R.id.bottomMenu) as  BottomNavigationView
         val view = inflater.inflate(R.layout.detail_fragment, container, false)
-
         //Obtenemos los diferentes elementos desde el layout
-        productName = view.findViewById(R.id.nombre_producto)
+        productName = view.findViewById(R.id.product_name)
         productDescription = view.findViewById(R.id.product_description)
         rbRate = view.findViewById(R.id.ratingBar_detalle)
         imgProduct = view.findViewById(R.id.imgProduct)
@@ -66,12 +67,18 @@ class DetailFragment : Fragment() {
         btnCart.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15F)
 
         // Aquí deberemos establecer la funcionalidad de agregar a carrito 🛒, de momento sólo mostrará un Toast.
+
         btnCart.setOnClickListener {
             addCarrito(args.product)
-
-//            findNavController().navigate(R.id.action_detailFragment_to_carritoFragment)
+            bottomNav.selectedItemId = R.id.carrito_dest;
+            findNavController().navigate(R.id.carritoFragment)
         }
         return view
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        showProduct(args.product)
     }
 
     // Define como mostrar el producto en el fragment_detail.xm !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
@@ -90,18 +97,6 @@ class DetailFragment : Fragment() {
         productDescription?.text = product.description
         view?.transitionName = product.title
     }
-
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        super.onViewCreated(view, savedInstanceState)
-        showProduct(args.product)
-    }
-
-
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        sharedElementEnterTransition = TransitionInflater.from(context).inflateTransition(android.R.transition.move)
-
-        }
 
 
     fun addCarrito(product: MyProductItem){
@@ -126,7 +121,6 @@ class DetailFragment : Fragment() {
             realm.copyToRealmOrUpdate(carrito)
         }
         realm.commitTransaction()
-
         Toast.makeText(context,R.string.addProduct,Toast.LENGTH_LONG).show()
     }
 }

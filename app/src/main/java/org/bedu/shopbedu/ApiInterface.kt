@@ -1,10 +1,10 @@
 package org.bedu.shopbedu
 
-//import retrofit2.Response
-//import retrofit2.http.GET
-//import retrofit2.http.Url
-//
-//interface ApiInterface {
-//    @GET()
-//    fun getProducts():Response<MyProductItem>
-//}
+import retrofit2.Call
+import retrofit2.http.GET
+
+
+interface ApiInterface {
+    @GET("products/")
+    fun getProducts():Call <MutableList<MyProductItem>>
+}
