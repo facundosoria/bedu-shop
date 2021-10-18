@@ -16,6 +16,5 @@ class MyApp: Application()  {
             .build()
 
         Realm.setDefaultConfiguration(configuration)
-
     }
 }

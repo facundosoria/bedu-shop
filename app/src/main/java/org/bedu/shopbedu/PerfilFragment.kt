@@ -47,7 +47,7 @@ class PerfilFragment: Fragment(), RecyclerAdapterElementos.OnElementosClickListe
         when (elementos.text){
             "Mis direcciones"->{
                 val fragment = DialogFragment()
-                fragment.show(childFragmentManager , fragment.getTag() )
+                fragment.show(childFragmentManager , fragment.tag)
 
             }
             "Metodo de pago"->{
