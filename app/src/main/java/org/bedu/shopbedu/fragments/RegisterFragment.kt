@@ -1,4 +1,4 @@
-package org.bedu.shopbedu
+package org.bedu.shopbedu.fragments
 
 import android.content.Context
 import android.content.SharedPreferences
@@ -13,11 +13,9 @@ import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import com.google.android.gms.common.SignInButton
 import com.google.android.material.textfield.TextInputLayout
-import kotlinx.android.synthetic.main.register_fragment.view.*
-import okhttp3.FormBody
 import okhttp3.OkHttpClient
 import okhttp3.Request
-import okhttp3.RequestBody
+import org.bedu.shopbedu.R
 import org.json.JSONObject
 
 const val USER_EMAIL = "org.bedu.activities.USER_EMAIL"

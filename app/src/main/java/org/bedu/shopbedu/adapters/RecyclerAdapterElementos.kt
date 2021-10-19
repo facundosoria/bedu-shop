@@ -1,4 +1,4 @@
-package org.bedu.shopbedu
+package org.bedu.shopbedu.adapters
 
 import android.content.Context
 import android.view.LayoutInflater
@@ -7,11 +7,13 @@ import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
+import org.bedu.shopbedu.R
+import org.bedu.shopbedu.models.Elemento
 
 class RecyclerAdapterElementos(
     private val context:Context,
-    private val elementos : List<Elemento>,
-    private val itemClickListener : OnElementosClickListener
+    private val elementos: List<Elemento>,
+    private val itemClickListener: OnElementosClickListener,
 
     ) : RecyclerView.Adapter<RecyclerAdapterElementos.ViewHolder>(){
 

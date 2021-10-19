@@ -13,7 +13,7 @@
         tools:layout="@layout/menu_principal_activity"/>
     <fragment
         android:id="@+id/register"
-        android:name="org.bedu.shopbedu.RegisterFragment"
+        android:name="org.bedu.shopbedu.fragments.RegisterFragment"
         android:label="Registro"
         tools:layout="@layout/register_fragment">
         <action
@@ -24,7 +24,7 @@
     </fragment>
     <fragment
         android:id="@+id/loginFragment"
-        android:name="org.bedu.shopbedu.LoginFragment"
+        android:name="org.bedu.shopbedu.fragments.LoginFragment"
         android:label="loginFragment"
         tools:layout="@layout/login_fragment"
         >

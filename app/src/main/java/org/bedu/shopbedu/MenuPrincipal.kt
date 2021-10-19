@@ -6,23 +6,17 @@ import android.content.SharedPreferences
 import android.net.Uri
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
-import android.util.Log
 import android.view.Menu
 import android.view.MenuItem
 import android.widget.Toast
-import androidx.navigation.findNavController
 import androidx.navigation.fragment.NavHostFragment
-import androidx.navigation.fragment.findNavController
 import androidx.navigation.navOptions
 
 import com.google.android.material.bottomnavigation.BottomNavigationView
-import okhttp3.*
-import org.json.JSONObject
-import java.io.IOException
+import org.bedu.shopbedu.fragments.LoginFragment
 
 
 class MenuPrincipal : AppCompatActivity() {
-
 
     lateinit var preferences: SharedPreferences
 
@@ -51,19 +45,21 @@ class MenuPrincipal : AppCompatActivity() {
         val bottomMenu = findViewById<BottomNavigationView>(R.id.bottomMenu)
 
 
+
+
         // Navegamos entre nuestros fragments según el itemId seleccionado estableciendo las animaciones para la transición previamente definidas (options, options2, options3)
         bottomMenu.setOnItemSelectedListener() { item ->
             when (item.itemId) {
                 R.id.home_dest -> {
-                    navController.navigate(R.id.listFragment, null,options3)
+                    navController.navigate(R.id.listFragment, null)
                     true
                 }
                 R.id.perfil_dest -> {
-                    navController.navigate(R.id.perfilFragment,null, options2)
+                    navController.navigate(R.id.perfilFragment,null, options3)
                     true
                 }
                 R.id.carrito_dest -> {
-                    navController.navigate(R.id.carritoFragment,null, options)
+                    navController.navigate(R.id.carritoFragment,null, options3)
                     true
                 }
                 else -> {
@@ -72,7 +68,6 @@ class MenuPrincipal : AppCompatActivity() {
             }
         }
     }
-
 
     // Permite realizar diferentes acciones según que item del Menu sea elegido.
     // Uri Documentation → https://developer.android.com/reference/android/net/Uri
@@ -112,23 +107,10 @@ class MenuPrincipal : AppCompatActivity() {
             .apply()
     }
 
-
     fun goToLogged(){
         //cambiar de actividad sin poder regresar a esta con back button
         val i = Intent(this, MainActivity::class.java)
         i.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
         startActivity(i)
     }
-
-
-
-
 }
-
-
-
-
-
-
-
-

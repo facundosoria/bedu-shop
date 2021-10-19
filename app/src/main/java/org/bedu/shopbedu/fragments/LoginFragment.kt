@@ -1,4 +1,4 @@
-package org.bedu.shopbedu
+package org.bedu.shopbedu.fragments
 
 
 import android.content.Context
@@ -15,16 +15,12 @@ import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import com.google.android.material.snackbar.Snackbar
 import com.google.android.material.textfield.TextInputLayout
-import kotlinx.android.synthetic.main.perfil_fragment.*
 import okhttp3.FormBody
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.RequestBody
+import org.bedu.shopbedu.R
 import org.json.JSONObject
-import org.json.JSONArray
-
-
-
 
 
 class LoginFragment : Fragment() {
@@ -41,7 +37,6 @@ class LoginFragment : Fragment() {
     }
 
      lateinit var preferences: SharedPreferences
-
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -76,7 +71,8 @@ class LoginFragment : Fragment() {
                 Thread {
                     if (LoginCheck(inputEmail.editText?.text.toString(), inputPassword.editText?.text.toString())) {
                         goToMenuPrincipal()
-                    }else Snackbar.make(view.findViewById(R.id.loginLayout),R.string.wrongUser,Snackbar.LENGTH_LONG)
+                    }else Snackbar.make(view.findViewById(R.id.loginLayout),
+                        R.string.wrongUser,Snackbar.LENGTH_LONG)
                         .setAction(R.string.understood,View.OnClickListener {
                             // executed when DISMISS is clicked
                             System.out.println("Snackbar Set Action - OnClick.")
@@ -84,7 +80,7 @@ class LoginFragment : Fragment() {
                         .setActionTextColor(Color.parseColor("#F03C15"))
                         .show()
                 }.start()
-            } else Snackbar.make(view.findViewById(R.id.loginLayout),R.string.missingInput,Snackbar.LENGTH_LONG)
+            } else Snackbar.make(view.findViewById(R.id.loginLayout), R.string.missingInput,Snackbar.LENGTH_LONG)
                 .setAction(R.string.understood,View.OnClickListener {
                     // executed when DISMISS is clicked
                     System.out.println("Snackbar Set Action - OnClick.")

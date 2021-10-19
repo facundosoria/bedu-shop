@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "328669594983",
+    "project_id": "bedu-app-g2",
+    "storage_bucket": "bedu-app-g2.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:328669594983:android:b1283f3e85efdd2c821bc2",
+        "android_client_info": {
+          "package_name": "org.bedu.shopbedu"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "328669594983-uo02m15p8j2lpv3efpk9fvl41iqd84eo.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB94NuKpTY5rSRiaETesjWv_ATOlIuHO4U"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "328669594983-uo02m15p8j2lpv3efpk9fvl41iqd84eo.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

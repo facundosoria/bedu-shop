@@ -1,19 +1,18 @@
-package org.bedu.shopbedu
+package org.bedu.shopbedu.fragments
 
 import android.content.Context
 import android.content.SharedPreferences
 import android.os.Bundle
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.ImageView
-import android.widget.TextView
-import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.RecyclerView
 import com.squareup.picasso.Picasso
 import kotlinx.android.synthetic.main.perfil_fragment.*
+import org.bedu.shopbedu.R
+import org.bedu.shopbedu.adapters.RecyclerAdapterElementos
+import org.bedu.shopbedu.models.Elemento
 import org.json.JSONObject
 
 class PerfilFragment: Fragment(), RecyclerAdapterElementos.OnElementosClickListener {
@@ -30,12 +29,6 @@ class PerfilFragment: Fragment(), RecyclerAdapterElementos.OnElementosClickListe
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         setUpRecyclerView()
-
-
-
-        val perfil_img = view.findViewById(R.id.perfil_img) as ImageView
-        val usuario = view.findViewById(R.id.usuario) as TextView
-        val email = view.findViewById(R.id.email) as TextView
         setJsonData()
     }
 
@@ -53,7 +46,28 @@ class PerfilFragment: Fragment(), RecyclerAdapterElementos.OnElementosClickListe
 
 
     override fun onItemClick(elementos: Elemento) {
-        Toast.makeText(context, elementos.text, Toast.LENGTH_LONG).show()
+        when (elementos.text){
+            "Mis direcciones"->{
+                val fragment = DialogFragment()
+                fragment.show(childFragmentManager , fragment.tag)
+
+            }
+            "Metodo de pago"->{
+
+            }
+            "Pedidos"->{
+
+            }
+            "Notificaciones"->{
+
+            }
+            "Cambiar Contraseña"->{
+
+            }
+
+        }
+
+
     }
 
     fun setJsonData(){
