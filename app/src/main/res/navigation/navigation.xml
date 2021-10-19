@@ -6,7 +6,7 @@
     app:startDestination="@id/listFragment">
     <fragment
         android:id="@+id/listFragment"
-        android:name="org.bedu.shopbedu.ListFragment"
+        android:name="org.bedu.shopbedu.fragments.ListFragment"
         android:label="fragment_list"
         tools:layout="@layout/list_fragment"
         >
@@ -16,7 +16,7 @@
     </fragment>
     <fragment
         android:id="@+id/carritoFragment"
-        android:name="org.bedu.shopbedu.CarritoFragment"
+        android:name="org.bedu.shopbedu.fragments.CarritoFragment"
         android:label="carrito"
         tools:layout="@layout/carrito_fragment" >
         <action
@@ -28,7 +28,7 @@
     </fragment>
     <fragment
         android:id="@+id/perfilFragment"
-        android:name="org.bedu.shopbedu.PerfilFragment"
+        android:name="org.bedu.shopbedu.fragments.PerfilFragment"
         android:label="perfil"
         tools:layout="@layout/perfil_fragment" >
         <action
@@ -37,7 +37,7 @@
     </fragment>
     <fragment
         android:id="@+id/detailFragment"
-        android:name="org.bedu.shopbedu.DetailFragment"
+        android:name="org.bedu.shopbedu.fragments.DetailFragment"
         android:label="DetailFragment"
         tools:layout="@layout/detail_fragment"
         >
@@ -50,11 +50,11 @@
     </fragment>
     <fragment
         android:id="@+id/dialogFragment"
-        android:name="org.bedu.shopbedu.DialogFragment"
+        android:name="org.bedu.shopbedu.fragments.DialogFragment"
         android:label="DialogFragment" />
     <fragment
         android:id="@+id/payFragment"
-        android:name="org.bedu.shopbedu.PayFragment"
+        android:name="org.bedu.shopbedu.fragments.PayFragment"
         android:label="PayFragment" >
         <action
             android:id="@+id/action_payFragment_to_succesfulpayFragment"
@@ -62,7 +62,7 @@
     </fragment>
     <fragment
         android:id="@+id/succesfulpayFragment"
-        android:name="org.bedu.shopbedu.SuccesfulpayFragment"
+        android:name="org.bedu.shopbedu.fragments.SuccesfulpayFragment"
         android:label="SuccesfulpayFragment" >
 
         <action

@@ -1,5 +1,6 @@
-package org.bedu.shopbedu
+package org.bedu.shopbedu.interfaces
 
+import org.bedu.shopbedu.MyProductItem
 import retrofit2.Call
 import retrofit2.http.GET
 

@@ -1,4 +1,4 @@
-package org.bedu.shopbedu
+package org.bedu.shopbedu.fragments
 
 import android.content.Context
 import android.content.SharedPreferences
@@ -6,11 +6,13 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.RecyclerView
 import com.squareup.picasso.Picasso
 import kotlinx.android.synthetic.main.perfil_fragment.*
+import org.bedu.shopbedu.R
+import org.bedu.shopbedu.adapters.RecyclerAdapterElementos
+import org.bedu.shopbedu.models.Elemento
 import org.json.JSONObject
 
 class PerfilFragment: Fragment(), RecyclerAdapterElementos.OnElementosClickListener {

@@ -1,4 +1,4 @@
-package org.bedu.shopbedu
+package org.bedu.shopbedu.models
 
 import android.os.Parcel
 import android.os.Parcelable

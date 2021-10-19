@@ -2,6 +2,7 @@ package org.bedu.shopbedu
 
 import android.os.Parcel
 import android.os.Parcelable
+import org.bedu.shopbedu.models.Rating
 
 data class MyProductItem(
     val id: Int,

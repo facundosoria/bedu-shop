@@ -6,19 +6,14 @@ import android.content.SharedPreferences
 import android.net.Uri
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
-import android.util.Log
 import android.view.Menu
 import android.view.MenuItem
 import android.widget.Toast
-import androidx.navigation.findNavController
 import androidx.navigation.fragment.NavHostFragment
-import androidx.navigation.fragment.findNavController
 import androidx.navigation.navOptions
 
 import com.google.android.material.bottomnavigation.BottomNavigationView
-import okhttp3.*
-import org.json.JSONObject
-import java.io.IOException
+import org.bedu.shopbedu.fragments.LoginFragment
 
 
 class MenuPrincipal : AppCompatActivity() {

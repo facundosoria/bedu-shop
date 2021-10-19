@@ -15,7 +15,7 @@
 
 
         <TextView
-            android:id="@+id/carrito_isenpty"
+            android:id="@+id/carritoIsEmpty"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Carrito Vacio 🛒"

@@ -1,4 +1,4 @@
-package org.bedu.shopbedu
+package org.bedu.shopbedu.fragments
 
 import android.annotation.SuppressLint
 import android.app.NotificationChannel
@@ -7,7 +7,6 @@ import android.content.Context
 import android.os.Build
 import android.os.Bundle
 import android.support.annotation.RequiresApi
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -16,11 +15,17 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
+import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
+import androidx.navigation.NavDeepLinkBuilder
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.RecyclerView
 import io.realm.Realm
 import kotlinx.android.synthetic.main.pay_fragment.*
+import org.bedu.shopbedu.R
+import org.bedu.shopbedu.adapters.RecyclerAdapterElementos
+import org.bedu.shopbedu.models.Carrito
+import org.bedu.shopbedu.models.Elemento
 import java.math.RoundingMode
 import java.text.DecimalFormat
 
@@ -63,8 +68,7 @@ class PayFragment : Fragment(), RecyclerAdapterElementos.OnElementosClickListene
         btn_pay_pay.setOnClickListener {
             findNavController().navigate(R.id.action_payFragment_to_succesfulpayFragment)
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-                simpleNotification()
-                Log.d("Click on button", "This is ${R.id.btn_pay_pay}")
+                actionNotification()
             }
         }
     }
@@ -136,14 +140,24 @@ class PayFragment : Fragment(), RecyclerAdapterElementos.OnElementosClickListene
         }
 
         @SuppressLint("ResourceAsColor")
-        private fun simpleNotification() {
+        private fun actionNotification() {
+
+            val pendingIntent = NavDeepLinkBuilder(requireContext())
+                .setComponentName(requireActivity()::class.java)
+                .setGraph(R.navigation.navigation)
+                .setDestination(R.id.succesfulpayFragment)
+                .createPendingIntent()
 
             val builder = NotificationCompat.Builder(requireContext(), CHANNEL_OTHERS)
                 .setSmallIcon(R.drawable.shopping_bag) //seteamos el ícono de la push notification (aún no implementado)
-                //.setColor(R.color.mandarina) //definimos el color del ícono y el título de la notificación
+                .setColor(ContextCompat.getColor(requireContext(), R.color.naranja))
                 .setContentTitle(getString(R.string.notification_action_title)) //seteamos el título de la notificación
-                .setStyle(NotificationCompat.BigTextStyle().bigText(getString(R.string.notification_action_body_first) + "\n" + getString(R.string.notification_action_body_second)))
+                .setStyle(NotificationCompat.BigTextStyle().bigText(getString(R.string.notification_action_body_first) + "\n" + getString(
+                    R.string.notification_action_body_second
+                )))
                 .setPriority(NotificationCompat.PRIORITY_DEFAULT) // Asignamos una prioridad por defecto
+                .setContentIntent(pendingIntent)
+                .setAutoCancel(true)
 
             //lanzamos la notificación
             with(NotificationManagerCompat.from(requireContext())) {

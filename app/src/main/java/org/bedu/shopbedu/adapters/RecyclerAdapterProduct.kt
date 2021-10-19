@@ -1,22 +1,17 @@
-package org.bedu.shopbedu
+package org.bedu.shopbedu.adapters
 
-import android.content.Context
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.view.animation.AnimationUtils
 import android.widget.ImageView
-import android.widget.LinearLayout
 import android.widget.RatingBar
 import android.widget.TextView
 import androidx.cardview.widget.CardView
-import androidx.core.view.ViewCompat
-import androidx.navigation.fragment.FragmentNavigator
-import androidx.navigation.fragment.FragmentNavigatorExtras
 import androidx.recyclerview.widget.RecyclerView
 import com.squareup.picasso.Picasso
-import java.math.RoundingMode
-import java.text.DecimalFormat
+import org.bedu.shopbedu.R
+import org.bedu.shopbedu.MyProductItem
 
 class RecyclerAdapterProduct(
     var product: MutableList<MyProductItem>,
@@ -48,7 +43,9 @@ class RecyclerAdapterProduct(
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-        holder.cardView.animation = AnimationUtils.loadAnimation(holder.cardView.context, R.anim.slide_product)
+        holder.cardView.animation = AnimationUtils.loadAnimation(holder.cardView.context,
+            R.anim.slide_product
+        )
         val product = product[position]
         holder.bind(product)
     }

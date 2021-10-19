@@ -1,4 +1,4 @@
-package org.bedu.shopbedu
+package org.bedu.shopbedu.adapters
 
 import android.content.Context
 import android.view.LayoutInflater
@@ -6,13 +6,12 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
-import androidx.navigation.fragment.FragmentNavigator
-import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.RecyclerView
 import com.squareup.picasso.Picasso
+import org.bedu.shopbedu.R
+import org.bedu.shopbedu.models.Carrito
 import java.math.RoundingMode
 import java.text.DecimalFormat
-import kotlin.properties.Delegates
 
 class RecyclerAdapterCarrito(
     private val context: Context,

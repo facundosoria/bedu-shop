@@ -1,25 +1,25 @@
-package org.bedu.shopbedu
+package org.bedu.shopbedu.fragments
 
 import android.os.Bundle
-import android.util.Log
 import android.util.TypedValue
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.*
-import androidx.core.app.ActivityOptionsCompat
-import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
-import androidx.navigation.navOptions
 import androidx.transition.TransitionInflater
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.squareup.picasso.Picasso
 import io.realm.Realm
-import io.realm.RealmConfiguration
+import org.bedu.shopbedu.R
+import org.bedu.shopbedu.models.Carrito
+import org.bedu.shopbedu.MyProductItem
 import java.math.RoundingMode
 import java.text.DecimalFormat
+import java.text.SimpleDateFormat
+import java.util.*
 
 class DetailFragment : Fragment() {
     private val args: DetailFragmentArgs by navArgs()
@@ -42,6 +42,7 @@ class DetailFragment : Fragment() {
     private lateinit var ratingVal:TextView
     private lateinit var realm: Realm
     private lateinit var btnCart : Button
+    private lateinit var productoEntrega: TextView
 
     //Instanciamos y recibimos el producto utilizando safeargs.
 
@@ -60,13 +61,13 @@ class DetailFragment : Fragment() {
         quotaPrice = view.findViewById(R.id.valor_cuota)
         ratingVal = view.findViewById(R.id.rtb_Detail)
         btnCart = view.findViewById(R.id.btn_agregar)
+        productoEntrega = view.findViewById(R.id.producto_entrega)
 
         realm = Realm.getDefaultInstance()
 
         //Modifico el tamaño de fuente del Boton
         btnCart.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15F)
 
-        // Aquí deberemos establecer la funcionalidad de agregar a carrito 🛒, de momento sólo mostrará un Toast.
 
         btnCart.setOnClickListener {
             addCarrito(args.product)
@@ -83,6 +84,12 @@ class DetailFragment : Fragment() {
 
     // Define como mostrar el producto en el fragment_detail.xm !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
     fun showProduct(product: MyProductItem){
+        //Display deliver date
+        val calendar = Calendar.getInstance()
+        calendar.add(Calendar.DAY_OF_YEAR, 1)
+        val tomorrow = calendar.time
+
+        val dateFormat = SimpleDateFormat("dd-MM-yyyy")
         //Formato para truncado a dos números decimales
         val df = DecimalFormat("####.##")
         df.roundingMode = RoundingMode.CEILING
@@ -96,6 +103,7 @@ class DetailFragment : Fragment() {
         quotaPrice.text = "$ " + (df.format(product.price / 6)).toString()
         productDescription?.text = product.description
         view?.transitionName = product.title
+        productoEntrega.text = "Entrega Mañana: ${(dateFormat.format(tomorrow))}"
     }
 
 
@@ -121,7 +129,7 @@ class DetailFragment : Fragment() {
             realm.copyToRealmOrUpdate(carrito)
         }
         realm.commitTransaction()
-        Toast.makeText(context,R.string.addProduct,Toast.LENGTH_LONG).show()
+        Toast.makeText(context, R.string.addProduct,Toast.LENGTH_LONG).show()
     }
 }
 

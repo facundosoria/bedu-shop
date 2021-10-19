@@ -1,4 +1,4 @@
-package org.bedu.shopbedu
+package org.bedu.shopbedu.fragments
 
 
 
@@ -8,16 +8,16 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Button
 import android.widget.ImageView
 import android.widget.ProgressBar
-import android.widget.TextView
 import androidx.navigation.fragment.FragmentNavigatorExtras
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.RecyclerView
-import com.google.android.material.bottomnavigation.BottomNavigationView
-import kotlinx.android.synthetic.main.list_fragment.*
 import okhttp3.*
+import org.bedu.shopbedu.interfaces.ApiInterface
+import org.bedu.shopbedu.R
+import org.bedu.shopbedu.adapters.RecyclerAdapterProduct
+import org.bedu.shopbedu.MyProductItem
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
@@ -65,7 +65,7 @@ class ListFragment : Fragment() {
         recycler.adapter = adapter
     }
 
-    private fun getRetrofit() : ApiInterface{
+    private fun getRetrofit() : ApiInterface {
         val client = OkHttpClient.Builder()
             .readTimeout(2,TimeUnit.SECONDS)
             .build()

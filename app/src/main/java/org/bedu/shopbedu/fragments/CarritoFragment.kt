@@ -1,4 +1,4 @@
-package org.bedu.shopbedu
+package org.bedu.shopbedu.fragments
 
 
 import android.os.Bundle
@@ -7,15 +7,17 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
 import android.widget.TextView
-import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.RecyclerView
 import io.realm.Realm
 import io.realm.RealmResults
+import org.bedu.shopbedu.R
+import org.bedu.shopbedu.adapters.RecyclerAdapterCarrito
+import org.bedu.shopbedu.models.Carrito
 
 
-class CarritoFragment: Fragment() ,RecyclerAdapterCarrito.OnCarritoClickListener {
+class CarritoFragment: Fragment() , RecyclerAdapterCarrito.OnCarritoClickListener {
 
     private lateinit var realm: Realm
     private lateinit var recycler : RecyclerView
@@ -36,15 +38,15 @@ class CarritoFragment: Fragment() ,RecyclerAdapterCarrito.OnCarritoClickListener
         realm = Realm.getDefaultInstance()
         super.onViewCreated(view, savedInstanceState)
         val btnLogin = view.findViewById(R.id.pay_carrito) as Button
-        val carrito_isenpty = view.findViewById(R.id.carrito_isenpty) as TextView
+        val carritoIsEmpty = view.findViewById(R.id.carritoIsEmpty) as TextView
         setUpRecyclerView()
         if(getCarrito().isEmpty()){
             btnLogin.visibility =  View.INVISIBLE
-            carrito_isenpty.visibility = View.VISIBLE
+            carritoIsEmpty.visibility = View.VISIBLE
 
         }else {
             btnLogin.visibility =  View.VISIBLE
-            carrito_isenpty.visibility = View.INVISIBLE
+            carritoIsEmpty.visibility = View.INVISIBLE
         }
 
 
