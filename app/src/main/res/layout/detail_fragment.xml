@@ -9,7 +9,6 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fillViewport="true"
-    android:paddingBottom="55dp"
     >
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -56,7 +55,8 @@
             android:transitionName="imgProduct"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="@+id/guideline4"
-            app:layout_constraintTop_toBottomOf="@+id/ratingBar_detalle" />
+            app:layout_constraintTop_toBottomOf="@+id/ratingBar_detalle"
+            android:contentDescription="@string/productimage" />
 
         <TextView
             android:id="@+id/product_price"
@@ -137,7 +137,9 @@
         android:layout_marginTop="10dp"
         app:layout_constraintStart_toStartOf="@+id/guideline4"
         app:layout_constraintTop_toBottomOf="@+id/cuotas"
-        app:srcCompat="@drawable/location" />
+        app:srcCompat="@drawable/location"
+        android:contentDescription="@string/locationicon"
+        />
 
     <TextView
         android:id="@+id/product_entrega"
@@ -157,7 +159,9 @@
         android:layout_marginTop="5dp"
         app:layout_constraintStart_toStartOf="@+id/guideline4"
         app:layout_constraintTop_toBottomOf="@+id/imageView2"
-        app:srcCompat="@drawable/car" />
+        app:srcCompat="@drawable/car"
+        android:contentDescription="@string/caricon"
+        />
 
     <TextView
         android:id="@+id/producto_entrega"

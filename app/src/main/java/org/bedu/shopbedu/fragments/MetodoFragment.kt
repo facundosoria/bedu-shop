@@ -1,0 +1,60 @@
+package org.bedu.shopbedu.fragments
+
+import android.os.Bundle
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import androidx.fragment.app.Fragment
+import androidx.navigation.fragment.findNavController
+import androidx.recyclerview.widget.RecyclerView
+import org.bedu.shopbedu.R
+import org.bedu.shopbedu.adapters.RecyclerAdapterCard
+import org.bedu.shopbedu.adapters.RecyclerAdapterMetod
+import org.bedu.shopbedu.models.Card
+import org.bedu.shopbedu.models.Metod
+
+class MetodoFragment : Fragment(),  RecyclerAdapterCard.OnCardClickListener  , RecyclerAdapterMetod.OnMetodClickListener{
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
+
+        return inflater.inflate(R.layout.metododepago_fragment, container, false)
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        setUpRecyclerView()
+        setUpRecyclerView2()
+    }
+
+
+    private fun setUpRecyclerView(){
+        val recycler = view?.findViewById(R.id.recyclerCard) as RecyclerView
+        //HARD CODING PAPU
+        recycler.adapter =  RecyclerAdapterCard(requireActivity(),listOf(
+            Card(R.color.common_google_signin_btn_text_dark, R.color.white),
+            Card(R.color.white, R.color.black),
+            Card(R.color.black, R.color.white),
+        ),this)
+    }
+
+    private fun setUpRecyclerView2(){
+        val recycler = view?.findViewById(R.id.recyclerMetodo) as RecyclerView
+        //HARD CODING PAPU
+        recycler.adapter =  RecyclerAdapterMetod(requireActivity(),listOf(
+            Metod(R.drawable.rapipago)
+        ),this)
+    }
+
+    override fun onItemClick(cards: Card) {
+        findNavController().navigate(R.id.action_metodoFragment_to_payFragment)
+    }
+
+    override fun onItemClick(metodos: Metod) {
+    //    findNavController().navigate(R.id.action_metodoFragment_to_payFragment)
+    }
+
+
+}

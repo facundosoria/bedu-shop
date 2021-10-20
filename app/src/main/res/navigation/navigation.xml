@@ -23,8 +23,8 @@
             android:id="@+id/action_carritoFragment_to_carritoFragment"
             app:destination="@id/carritoFragment" />
         <action
-            android:id="@+id/action_carritoFragment_to_payFragment"
-            app:destination="@id/payFragment" />
+            android:id="@+id/action_carritoFragment_to_metodoFragment"
+            app:destination="@id/metodoFragment" />
     </fragment>
     <fragment
         android:id="@+id/perfilFragment"
@@ -34,6 +34,9 @@
         <action
             android:id="@+id/action_perfilFragment_to_dialogFragment"
             app:destination="@id/dialogFragment" />
+        <action
+            android:id="@+id/action_perfilFragment_to_metodoFragment"
+            app:destination="@id/metodoFragment" />
     </fragment>
     <fragment
         android:id="@+id/detailFragment"
@@ -68,6 +71,14 @@
         <action
             android:id="@+id/action_succesfulpayFragment_to_listFragment"
             app:destination="@id/listFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/metodoFragment"
+        android:name="org.bedu.shopbedu.fragments.MetodoFragment"
+        android:label="MetodoFragment" >
+        <action
+            android:id="@+id/action_metodoFragment_to_payFragment"
+            app:destination="@id/payFragment" />
     </fragment>
 
 </navigation>

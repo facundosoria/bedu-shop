@@ -67,7 +67,6 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="84dp"
                 android:clickable="true"
-                android:drawableStart="@drawable/location"
                 android:drawablePadding="7dp"
                 android:focusable="true"
                 android:text="@string/update"

@@ -22,6 +22,7 @@ import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.RecyclerView
 import io.realm.Realm
 import kotlinx.android.synthetic.main.pay_fragment.*
+import kotlinx.android.synthetic.main.register_fragment.*
 import org.bedu.shopbedu.R
 import org.bedu.shopbedu.adapters.RecyclerAdapterElementos
 import org.bedu.shopbedu.models.Carrito

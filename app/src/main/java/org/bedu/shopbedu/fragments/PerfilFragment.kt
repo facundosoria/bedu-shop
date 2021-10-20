@@ -7,6 +7,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
+import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.RecyclerView
 import com.squareup.picasso.Picasso
 import kotlinx.android.synthetic.main.perfil_fragment.*
@@ -55,8 +56,9 @@ class PerfilFragment: Fragment(), RecyclerAdapterElementos.OnElementosClickListe
             getText(R.string.payMethod).toString()->{
 
             }
-            getText(R.string.orders).toString()->{
 
+            getText(R.string.orders).toString()->{
+                findNavController().navigate(R.id.action_perfilFragment_to_metodoFragment)
             }
             getText(R.string.notifications).toString()->{
 
