@@ -100,14 +100,15 @@ class PayFragment : Fragment(), RecyclerAdapterElementos.OnElementosClickListene
         private fun setValues() {
             val df = DecimalFormat("####.##")
             df.roundingMode = RoundingMode.CEILING
-            val total_pirce = getTotalPirce()
-            val send_pirce = 30.0
-            products.text = "$ " + (df.format(total_pirce).toString())
-            send.text =   "$ " + send_pirce.toString()
-            if (total_pirce != null) {
-                total.text =  "$ " + (df.format(total_pirce + send_pirce)).toString()
+            val total_price = getTotalPirce()
+            val send_price = 30.0
+            products.text = getText(R.string.moneySign).toString() + (df.format(total_price).toString())
+            send.text = getText(R.string.moneySign).toString() + send_price.toString()
+            if (total_price != null) {
+                total.text = getText(R.string.moneySign).toString() + (df.format(total_price + send_price)).toString()
             }
         }
+
 
 
         override fun onItemClick(elementos: Elemento) {

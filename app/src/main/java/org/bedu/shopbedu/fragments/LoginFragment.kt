@@ -3,7 +3,6 @@ package org.bedu.shopbedu.fragments
 
 import android.content.Context
 import android.content.SharedPreferences
-
 import android.graphics.Color
 import android.os.Bundle
 import android.util.Log
@@ -28,6 +27,8 @@ class LoginFragment : Fragment() {
     private val Url = "https://reqres.in/api/login/"
 
     private  val Url2 = "https://reqres.in/api/users?per_page=20"
+
+
 
     companion object {
         val JSON = "JSON"
@@ -56,6 +57,11 @@ class LoginFragment : Fragment() {
         val inputEmail = view.findViewById(R.id.inputEmail) as TextInputLayout
         val inputPassword = view.findViewById(R.id.inputPassword) as TextInputLayout
         val shoppingBag = view.findViewById<ImageView>(R.id.img_shoppingBag)
+
+        val btEsp= view.findViewById(R.id.button) as Button
+        val btIng= view.findViewById(R.id.button2) as Button
+
+
 
         preferences =  requireActivity().getSharedPreferences( PREFS_NAME, Context.MODE_PRIVATE) // lo google y salio con requireActivity() porque? no lo sabremos nunca
         // Necesitaba un contexto porque el fragment no tiene contexto el activity si
@@ -89,9 +95,8 @@ class LoginFragment : Fragment() {
                 .show()
         }
 
-        shoppingBag.setOnClickListener {
-            Toast.makeText(context, "Cambar Tema", Toast.LENGTH_LONG).show()
-        }
+
+
     }
 
     override fun onStart() {
@@ -164,4 +169,6 @@ class LoginFragment : Fragment() {
             }
         }
     }
+
+
 }

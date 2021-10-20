@@ -30,7 +30,6 @@ class RegisterFragment : Fragment() {
     private lateinit var buttonGoogle: SignInButton
     lateinit var preferences: SharedPreferences
 
-    val aviso_faltaInput = "Por favor ingrese datos válidos"
     val duration = Toast.LENGTH_LONG
 
     override fun onCreateView(
@@ -54,7 +53,7 @@ class RegisterFragment : Fragment() {
         buttonRegistro.setOnClickListener {
             if(textNombre.editText?.text.toString().isNotEmpty() && textCorreo.editText?.text.toString().isNotEmpty() && textTelefono.editText?.text.toString().isNotEmpty() &&  textConstraseña.editText?.text.toString().isNotEmpty()) {
                 findNavController().navigate(R.id.action_register_to_loginFragment)
-            } else Toast.makeText(context, aviso_faltaInput, duration).show()
+            } else Toast.makeText(context, R.string.wrongInput, duration).show()
         }
 
         buttonGoogle.setOnClickListener {

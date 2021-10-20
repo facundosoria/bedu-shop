@@ -14,11 +14,14 @@
         android:layout_marginTop="36dp"
         android:clickable="true"
         android:focusable="true"
-        android:text="Agregar Direccion"
+        android:text="@string/addAddress"
+        android:textColor="@color/teal_700"
+        android:textSize="16sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.468"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toTopOf="parent"
+        tools:ignore="TouchTargetSizeCheck" />
 
     <androidx.cardview.widget.CardView
         android:id="@+id/card_dialog"
@@ -41,10 +44,9 @@
                 android:id="@+id/text_dialog_card"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:text="Ubicacion actual"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintHorizontal_bias="0.094"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="20dp"
+                android:text="@string/actualLocation"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
@@ -52,12 +54,11 @@
                 android:id="@+id/addressLine"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
                 android:layout_marginTop="68dp"
-                tools:text="addressLine"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintHorizontal_bias="0.051"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/text_dialog_card" />
+                app:layout_constraintTop_toBottomOf="@+id/text_dialog_card"
+                tools:text="@string/addressLine" />
 
 
             <TextView
@@ -65,16 +66,20 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="84dp"
-                android:layout_marginEnd="116dp"
                 android:clickable="true"
                 android:drawablePadding="7dp"
                 android:focusable="true"
-                android:text="Actualizar"
+                android:text="@string/update"
+                android:textColor="@color/teal_700"
+                android:textColorHint="@color/teal_700"
+                android:textSize="16sp"
+                app:drawableTint="@color/teal_700"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/addressLine"
                 app:layout_constraintVertical_bias="0.0"
-                app:drawableStartCompat="@drawable/location" />
+                tools:ignore="TouchTargetSizeCheck" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -85,11 +90,13 @@
         android:id="@+id/yourAddresses"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:text="@string/savedAddresses"
+        android:textSize="16sp"
+        android:textStyle="bold"
         app:layout_constraintBottom_toTopOf="@+id/addressList"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="@+id/guideline12"
-        android:text="Tus Direcciones 📍">
+        app:layout_constraintTop_toTopOf="@+id/guideline12">
 
     </TextView>
 
@@ -99,7 +106,7 @@
         android:layout_height="258dp"
         android:layout_weight="1"
         android:smoothScrollbar="true"
-        android:text="Avenida Siempre Viva 123"
+        android:text="@string/defaultAddress"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"

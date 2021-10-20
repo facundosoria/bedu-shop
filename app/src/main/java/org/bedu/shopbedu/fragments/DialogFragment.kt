@@ -62,7 +62,7 @@ class DialogFragment : BottomSheetDialogFragment() {
 
         addDirection.setOnClickListener {
             if(currentAddressLine.text.isNullOrEmpty()){
-                Toast.makeText(requireContext(),"Primero actualiza tu ubicación", Toast.LENGTH_SHORT).show()
+                Toast.makeText(requireContext(),R.string.updateLocation, Toast.LENGTH_SHORT).show()
             }else{
                 itemsAdapter.add(currentAddressLine.text.toString())
             }
@@ -106,7 +106,7 @@ class DialogFragment : BottomSheetDialogFragment() {
                         currentAddressLine.text = addresses[0].getAddressLine(0)
                         Log.d("Current Address Line", addresses[0].getAddressLine(0))
                     }else{
-                        Toast.makeText(requireContext(),"Debes setear una latitud y longitud en tu GPS", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(requireContext(),R.string.setLocation, Toast.LENGTH_SHORT).show()
                     }
 
                 }

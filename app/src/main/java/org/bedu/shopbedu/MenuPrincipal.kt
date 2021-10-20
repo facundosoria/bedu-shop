@@ -118,7 +118,7 @@ class MenuPrincipal : AppCompatActivity() {
                 true
             }
             R.id.loginOff ->{
-                setVaues()
+                setValues()
                 goToLogged()
                 true
             }
@@ -133,7 +133,7 @@ class MenuPrincipal : AppCompatActivity() {
         return super.onCreateOptionsMenu(menu)
     }
 
-    fun setVaues(){
+    fun setValues(){
         preferences =  getSharedPreferences(LoginFragment.PREFS_NAME, Context.MODE_PRIVATE)
         preferences.edit()
             .putBoolean(LoginFragment.IS_LOGGED, false)

@@ -1,26 +1,101 @@
 <resources>
-    <string name="asd">Entrega Mañana:</string>
-    <string name="app_name">Bedu Shop</string>
-    <string name="Bedu_Shop">Bedu Shop</string>
-    <string name="welcome">Bienvenido</string>
-    <string name="email"> Correo Electrónico</string>
-    <string name="password"> Contraseña</string>
-    <string name="login"> Iniciar Sesión</string>
-    <string name="register"> Regístrate aquí</string>
-    <string name="phoneNumber"> Teléfono</string>
-    <string name="personName"> Nombre</string>
-    <string name="missingInput">Te falta llenar algún campo</string>
-    <string name="wrongUser">Usuario no encontrado</string>
-    <string name="understood">ENTENDIDO</string>
-    <string name="missingPassword">Por favor ingrese una contraseña válida</string>
+    <!-- TODO: strings for Bottom Menu -->
     <string name="home">Home</string>
     <string name="profile">Perfil</string>
     <string name="shoppingCart">Carrito</string>
-    <string name="addProduct">El producto ha sido añadido a su 🛒</string>
+
+    <!-- TODO: strings for Bar Menu -->
     <string name="search_not_available">La búsqueda Esta deshabilitada</string>
+
+    <!-- TODO: strings for login_fragment.xml -->
+    <string name="app_name">Bedu Shop</string>
+    <string name="Bedu_Shop">Bedu Shop</string>
+    <string name="email"> Correo Electrónico</string>
+    <string name="password"> Contraseña</string>
+    <string name="login"> Iniciar Sesión</string>
+    <string name="register"> Regístrate aquí</string> <!-- Tambien se emplea en register_fragment.xml-->
+
+    <!-- TODO: strings for register_fragment.xml -->
+    <string name="line"> ___________ </string>
+    <string name="O">O</string>
+    <string name="phoneNumber"> Teléfono</string>
+    <string name="personName"> Nombre</string>
+    <string name="missingPassword">Por favor ingrese una contraseña válida</string>
+    <string name="welcome">Bienvenido</string>
+
+    <!-- TODO: strings for pay_fragment.xml -->
+    <string name="payData">Datos de Pago</string>
+    <string name="orderSummary">Resumen</string>
+    <string name="subtotal">Subtotal</string>
+    <string name="shipping">Envío</string>
+    <string name="shippingPrice">$ 30</string>
+    <string name="total">Total</string>
+
+    <!-- TODO: strings for carrito_fragment.xml -->
+    <string name="emptyCart">Carrito Vacio 🛒</string>
+    <string name="pay">Pagar</string> <!-- Tambien se emplea en pay_fragment.xml-->
+
+    <!-- TODO: strings for detail_fragment.xml -->
+    <string name="product">Producto</string> <!-- Tambien se emplea en item_carrito.xml, item_product.xml-->
+    <string name="defaultPrice">$1.000</string> <!-- Tambien se emplea en item_carrito.xml, item_product.xml, pay fragment.xml-->
+    <string name="conditionNew">Nueva</string>
+    <string name="defaultText">Text</string> <!-- Tambien se emplea en item_elemento.xml, perfil_fragment.xml-->
+    <string name="quotation">En 6 cuotas sin interés de  </string>
+    <string name="delivery">Disponible en tu Domicilio</string>
+    <string name="deliveryDate">Entrega Mañana</string>
+    <string name="addToCart">Agregar al Carrito</string>
+    <string name="description">Descripción</string>
+    <string name="defaultDescription">Descripción del Producto</string>
+
+    <!-- TODO: strings for dialog_fragment.xml -->
+    <string name="addAddress">Agregar Dirección</string>
+    <string name="actualLocation">Ubicación Actual</string>
+    <string name="addressLine">Address Line</string>
+    <string name="update">Actualizar</string>
+    <string name="savedAddresses">Tus Direcciones 📍</string>
+    <string name="defaultAddress">Avenida Siempre Viva 123</string>
+
+    <!-- TODO: strings for item_carrito.xml -->
+    <string name="defaultProductUnits">0</string>
+    <string name="amount">Cantidad</string>
+
+    <!-- TODO: strings for item_product.xml -->
+    <string name="defaultRtValues">RatingVal</string>
+
+    <!-- TODO: strings for successfulpay_fragment.xml -->
+    <string name="thanks">Gracias Por tu compra!</string>
+    <string name="deliverySoon">Recibiras tu paquete pronto</string>
+    <string name="goToMainMenu">IR AL MENU PRINCIPAL</string>
+
+    <!-- TODO: strings for LoginFragment.kt -->
+    <string name="missingInput">Te falta llenar algún campo</string>
+    <string name="wrongUser">Usuario no encontrado</string>
+    <string name="understood">ENTENDIDO</string>
+
+    <!-- TODO: strings for RegisterFragment.kt -->
+    <string name="wrongInput">Por favor ingrese datos válidos</string>
+
+    <!-- TODO: strings for DetailFragment.kt (falta implementar) -->
+    <string name="moneySign">$ </string>
+    <string name="deliveryTomorrow">"Entrega Mañana:  "</string>
+
+    <!-- TODO: strings for PerfilFragment.kt -->
+    <string name="myAdresses">Mis direcciones</string>
+    <string name="payMethod">Método de pago</string>
+    <string name="orders">Pedidos</string>
+    <string name="notifications">Notificaciones</string>
+    <string name="changePassword">Cambiar Contraseña</string>
+    <string name="logOut">Cerrar Sesión</string>
+
+    <!-- TODO: strings for DetailFragment.kt -->
+    <string name="addProduct">El producto ha sido añadido a su 🛒</string>
+
+    <!-- TODO: strings for DialogFragment.kt -->
+    <string name="updateLocation">Primero actualiza tu ubicación</string>
+    <string name="setLocation">Debes setear una latitud y longitud en tu GPS</string>
+
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
-
     <string name="notification_action_title">Bedu shop</string>
     <string name="notification_action_body_first">Compra realizada</string>
     <string name="notification_action_body_second">Tu pedido llegará en una semana</string>

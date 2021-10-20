@@ -37,32 +37,36 @@ class PerfilFragment: Fragment(), RecyclerAdapterElementos.OnElementosClickListe
         val recycler = view?.findViewById(R.id.recyclerElementos) as RecyclerView
         //HARD CODING PAPU
         recycler.adapter = RecyclerAdapterElementos(requireActivity(),listOf(
-            Elemento(R.drawable.location, "Mis direcciones"),
-            Elemento(R.drawable.card, "Metodo de pago"),
-            Elemento(R.drawable.timer, "Pedidos"),
-            Elemento(R.drawable.notifications, "Notificaciones"),
-            Elemento(R.drawable.padlock_black, "Cambiar Contraseña"),
-        ),this)
+            Elemento(R.drawable.location, getText(R.string.myAdresses).toString()),
+            Elemento(R.drawable.card, getText(R.string.payMethod).toString()),
+            Elemento(R.drawable.timer, getText(R.string.orders).toString()),
+            Elemento(R.drawable.notifications, getText(R.string.notifications).toString()),
+            Elemento(R.drawable.padlock_black, getText(R.string.changePassword).toString()),
+            Elemento(R.drawable.logout, getText(R.string.logOut).toString()),
+            ),this)
     }
 
 
     override fun onItemClick(elementos: Elemento) {
         when (elementos.text){
-            "Mis direcciones"->{
+            getText(R.string.myAdresses).toString()->{
                 val fragment = DialogFragment()
                 fragment.show(childFragmentManager , fragment.tag)
+            }
+            getText(R.string.payMethod).toString()->{
 
             }
-            "Metodo de pago"->{
+
+            getText(R.string.orders).toString()->{
                 findNavController().navigate(R.id.action_perfilFragment_to_metodoFragment)
             }
-            "Pedidos"->{
+            getText(R.string.notifications).toString()->{
 
             }
-            "Notificaciones"->{
+            getText(R.string.changePassword).toString()->{
 
             }
-            "Cambiar Contraseña"->{
+            getText(R.string.logOut).toString()->{
 
             }
 
