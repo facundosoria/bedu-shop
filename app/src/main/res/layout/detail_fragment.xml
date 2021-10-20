@@ -24,15 +24,16 @@
 
         <TextView
             android:id="@+id/product_name"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_width="387dp"
+            android:layout_height="43dp"
             android:layout_marginTop="10dp"
             android:paddingStart="5dp"
             android:paddingEnd="5dp"
-            android:text="Producto"
+            android:text="@string/product"
             android:textSize="32sp"
             android:textStyle="bold"
             android:transitionName="product_name"
+            app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="@+id/guideline4"
             app:layout_constraintTop_toBottomOf="@+id/condicion_Uso" />
 
@@ -57,17 +58,17 @@
             app:layout_constraintStart_toStartOf="@+id/guideline4"
             app:layout_constraintTop_toBottomOf="@+id/ratingBar_detalle" />
 
-    <TextView
-        android:id="@+id/product_price"
-        android:layout_width="200dp"
-        android:layout_height="41dp"
-        android:layout_marginTop="20dp"
-        android:text="$1,000"
-        android:textColor="#000"
-        android:textSize="24sp"
-        android:textStyle="bold"
-        app:layout_constraintStart_toStartOf="@id/guideline4"
-        app:layout_constraintTop_toBottomOf="@id/imgProduct" />
+        <TextView
+            android:id="@+id/product_price"
+            android:layout_width="200dp"
+            android:layout_height="41dp"
+            android:layout_marginTop="20dp"
+            android:text="@string/defaultPrice"
+            android:textColor="@color/black"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            app:layout_constraintStart_toStartOf="@id/guideline4"
+            app:layout_constraintTop_toBottomOf="@id/imgProduct" />
 
     <androidx.constraintlayout.widget.Guideline
         android:id="@+id/guideline4"
@@ -96,7 +97,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="5dp"
-        android:text="Nuevo"
+        android:text="@string/conditionNew"
         app:layout_constraintStart_toStartOf="@+id/guideline4"
         app:layout_constraintTop_toTopOf="parent" />
 
@@ -106,7 +107,7 @@
         android:layout_height="16dp"
         android:layout_marginStart="10dp"
         android:layout_marginTop="10dp"
-        android:text="TextView"
+        android:text="@string/defaultText"
         app:layout_constraintStart_toEndOf="@+id/ratingBar_detalle"
         app:layout_constraintTop_toBottomOf="@+id/product_name" />
 
@@ -115,18 +116,19 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="15dp"
-        android:text="En 6 cuotas sin interés de  "
+        android:text="@string/quotation"
         app:layout_constraintStart_toStartOf="@+id/guideline4"
         app:layout_constraintTop_toBottomOf="@+id/product_price" />
 
-    <TextView
-        android:id="@+id/valor_cuota"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="5dp"
-        android:text="xxxx"
-        app:layout_constraintStart_toEndOf="@+id/cuotas"
-        app:layout_constraintTop_toTopOf="@+id/cuotas" />
+        <TextView
+            android:id="@+id/valor_cuota"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="5dp"
+            android:text="@string/defaultPrice"
+            android:textColor="@color/green"
+            app:layout_constraintStart_toEndOf="@+id/cuotas"
+            app:layout_constraintTop_toTopOf="@+id/cuotas" />
 
     <ImageView
         android:id="@+id/imageView2"
@@ -143,7 +145,7 @@
         android:layout_height="30dp"
         android:layout_marginStart="10dp"
         android:layout_marginTop="12dp"
-        android:text="Disponible en tu Domicilio"
+        android:text="@string/delivery"
         android:textAlignment="gravity"
         app:layout_constraintStart_toEndOf="@+id/imageView2"
         app:layout_constraintTop_toBottomOf="@+id/cuotas" />
@@ -163,7 +165,7 @@
         android:layout_height="30dp"
         android:layout_marginStart="10dp"
         android:layout_marginTop="5dp"
-        android:text="Entrega Mañana"
+        android:text="@string/deliveryDate"
         android:textAlignment="gravity"
         app:layout_constraintStart_toEndOf="@+id/imageView3"
         app:layout_constraintTop_toBottomOf="@+id/product_entrega" />
@@ -173,28 +175,31 @@
         android:layout_width="223dp"
         android:layout_height="wrap_content"
         android:layout_marginTop="10dp"
-        android:text="Agregar al Carrito"
+        android:text="@string/addToCart"
+        android:shadowColor="@color/naranja"
+        android:backgroundTint="@color/naranja"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.5"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/producto_entrega" />
 
-    <TextView
-        android:id="@+id/descripcion"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
-        android:text="Descripción"
-        app:layout_constraintStart_toStartOf="@+id/guideline4"
-        app:layout_constraintTop_toBottomOf="@+id/btn_agregar" />
+        <TextView
+            android:id="@+id/descripcion"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="@string/description"
+            android:textSize="16sp"
+            android:textStyle="bold|italic"
+            app:layout_constraintStart_toStartOf="@+id/guideline4"
+            app:layout_constraintTop_toBottomOf="@+id/btn_agregar" />
 
     <TextView
         android:id="@+id/product_description"
         android:layout_width="300dp"
         android:layout_height="wrap_content"
         android:layout_marginTop="15dp"
-
-        android:text="product_description"
+        android:text="@string/defaultDescription"
         app:layout_constraintStart_toStartOf="@+id/guideline4"
         app:layout_constraintTop_toBottomOf="@+id/descripcion" />
 

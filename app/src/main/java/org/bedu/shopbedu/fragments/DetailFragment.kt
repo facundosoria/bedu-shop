@@ -99,11 +99,11 @@ class DetailFragment : Fragment() {
         rbRate.rating = product.rating!!.rate.toFloat()
         ratingVal.text = product.rating.count.toString()
         Picasso.get().load(product.image).into(imgProduct)
-        productPrice.text = "$ " +product.price.toString()
-        quotaPrice.text = "$ " + (df.format(product.price / 6)).toString()
+        productPrice.text = getText(R.string.moneySign).toString() + product.price.toString()
+        quotaPrice.text = getText(R.string.moneySign).toString() + (df.format(product.price / 6)).toString()
         productDescription?.text = product.description
         view?.transitionName = product.title
-        productoEntrega.text = "Entrega Mañana: ${(dateFormat.format(tomorrow))}"
+        productoEntrega.text = getText(R.string.deliveryTomorrow).toString() + "${(dateFormat.format(tomorrow))}"
     }
 
 
