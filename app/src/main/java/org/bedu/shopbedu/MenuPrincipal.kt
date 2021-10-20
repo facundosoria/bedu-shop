@@ -8,11 +8,17 @@ import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
+import android.view.View
+import android.view.animation.AccelerateDecelerateInterpolator
 import android.widget.Toast
+import androidx.core.view.forEach
+import androidx.lifecycle.lifecycleScope
+import androidx.navigation.findNavController
 import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.navOptions
 
 import com.google.android.material.bottomnavigation.BottomNavigationView
+import kotlinx.android.synthetic.main.menu_principal_activity.*
 import org.bedu.shopbedu.fragments.LoginFragment
 
 
@@ -67,7 +73,34 @@ class MenuPrincipal : AppCompatActivity() {
                 }
             }
         }
+        lifecycleScope.launchWhenResumed {
+            navController.addOnDestinationChangedListener { _, destination, _ ->
+                when (destination.id) {
+                    R.id.listFragment,R.id.perfilFragment,R.id.carritoFragment -> {
+                        bottomMenu.animate().apply {
+                            translationY(0f)
+                            duration = 700
+                            interpolator = AccelerateDecelerateInterpolator()
+                            start()
+                        }
+                        bottomMenu.menu.forEach { it.isEnabled = true }
+                    }
+                    else -> {
+                       bottomMenu.menu.forEach { it.isEnabled = false }
+                        bottomMenu.animate().apply {
+                            translationY(170f)
+                            duration = 700
+                            interpolator = AccelerateDecelerateInterpolator()
+                            start()
+                        }
+
+                    }
+                }
+            }
+        }
+
     }
+
 
     // Permite realizar diferentes acciones según que item del Menu sea elegido.
     // Uri Documentation → https://developer.android.com/reference/android/net/Uri

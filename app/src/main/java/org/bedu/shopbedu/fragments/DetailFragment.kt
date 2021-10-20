@@ -103,7 +103,7 @@ class DetailFragment : Fragment() {
         quotaPrice.text = "$ " + (df.format(product.price / 6)).toString()
         productDescription?.text = product.description
         view?.transitionName = product.title
-        productoEntrega.text = "Entrega Mañana: ${(dateFormat.format(tomorrow))}"
+        productoEntrega.text =  "${(dateFormat.format(tomorrow))}"
     }
 
 

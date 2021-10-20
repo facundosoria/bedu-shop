@@ -1,15 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Base application theme. -->
+
     <style name="AppTheme" parent="Theme.MaterialComponents.Light.DarkActionBar">
-        <!-- Customize your theme here. -->
+
         <item name="colorPrimary">@color/grisTopo</item>
         <item name="colorSecondary">@color/naranja</item>
         <item name="colorAccent">@color/mandarina</item>
     </style>
+
+
+
+
     <style name="Bedu.RegisterTextInputLayout" parent="Bedu.TextInputLayout">
         <item name="android:layout_marginTop">40dp</item>
     </style>
+
+
     <style name="Bedu.TextInputLayout" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox">
         <item name="android:layout_width">320dp</item>
         <item name="android:layout_height">wrap_content</item>

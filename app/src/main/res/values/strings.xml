@@ -1,4 +1,5 @@
 <resources>
+    <string name="asd">Entrega Mañana:</string>
     <string name="app_name">Bedu Shop</string>
     <string name="Bedu_Shop">Bedu Shop</string>
     <string name="welcome">Bienvenido</string>
@@ -23,5 +24,20 @@
     <string name="notification_action_title">Bedu shop</string>
     <string name="notification_action_body_first">Compra realizada</string>
     <string name="notification_action_body_second">Tu pedido llegará en una semana</string>
+    <string name="carrito_vacio">Carrito Vacio 🛒</string>
+    <string name="pagar">Pagar</string>
+    <string name="producto">Producto</string>
+    <string name="productimage">ProductImage</string>
+    <string name="_1_000">$1,000</string>
+    <string name="nuevo">Nuevo</string>
+    <string name="en_6_cuotas_sin_inter_s_de">En 6 cuotas sin interés de</string>
+    <string name="xxxx">xxxx</string>
+    <string name="locationicon">LocationIcon</string>
+    <string name="disponible_en_tu_domicilio">Disponible en tu Domicilio</string>
+    <string name="caricon">CarIcon</string>
+    <string name="entrega_ma_ana">Entrega Mañana</string>
+    <string name="agregar_al_carrito">Agregar al Carrito</string>
+    <string name="descripci_n">Descripción</string>
+    <string name="product_description">product_description</string>
 
 </resources>

@@ -51,7 +51,7 @@ class CarritoFragment: Fragment() , RecyclerAdapterCarrito.OnCarritoClickListene
 
 
         btnLogin.setOnClickListener {
-            findNavController().navigate(R.id.action_carritoFragment_to_payFragment)
+            findNavController().navigate(R.id.action_carritoFragment_to_metodoFragment)
         }
     }
 
