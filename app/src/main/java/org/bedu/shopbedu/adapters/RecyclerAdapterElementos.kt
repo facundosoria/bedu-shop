@@ -43,7 +43,6 @@ class RecyclerAdapterElementos(
         private val text = view.findViewById(R.id.text_elemento) as TextView
 
         fun bind(elementos: Elemento, context: Context) {
-
             icon.setImageResource(elementos.icon)
             text.text = elementos.text
         }

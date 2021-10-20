@@ -22,6 +22,7 @@ import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.RecyclerView
 import io.realm.Realm
 import kotlinx.android.synthetic.main.pay_fragment.*
+import kotlinx.android.synthetic.main.register_fragment.*
 import org.bedu.shopbedu.R
 import org.bedu.shopbedu.adapters.RecyclerAdapterElementos
 import org.bedu.shopbedu.models.Carrito
@@ -102,9 +103,9 @@ class PayFragment : Fragment(), RecyclerAdapterElementos.OnElementosClickListene
             val total_pirce = getTotalPirce()
             val send_pirce = 30.0
             products.text = "$ " + (df.format(total_pirce).toString())
-            send.text = "$ " + send_pirce.toString()
+            send.text =   "$ " + send_pirce.toString()
             if (total_pirce != null) {
-                total.text = "$ " + (df.format(total_pirce + send_pirce)).toString()
+                total.text =  "$ " + (df.format(total_pirce + send_pirce)).toString()
             }
         }
 
