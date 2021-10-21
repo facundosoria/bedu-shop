@@ -24,7 +24,6 @@ class RecyclerAdapterCarrito(
     interface OnCarritoClickListener{
         fun onNextClick(carrito: Carrito)
         fun onBeforeClick(carrito: Carrito)
-        fun onDeleteClick(carrito: Carrito)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
@@ -50,8 +49,6 @@ class RecyclerAdapterCarrito(
         private val stock = view.findViewById(R.id.stock_carrito) as TextView
         private val next = view.findViewById(R.id.textnext) as ImageView
         private val before = view.findViewById(R.id.textbefore) as ImageView
-        private val delete = view.findViewById(R.id. delete) as ImageView
-
 
 
         fun bind(carrito: Carrito, context: Context) {
@@ -61,7 +58,6 @@ class RecyclerAdapterCarrito(
             price.text = "$ " + (df.format(carrito.price?.times(carrito.stock!!))).toString()
             next.setOnClickListener { itemClickListener.onNextClick(carrito) }
             before.setOnClickListener { itemClickListener.onBeforeClick(carrito) }
-            delete.setOnClickListener {  itemClickListener.onDeleteClick(carrito) }
             Picasso.get().load(carrito.image).into(image)
             text.text = carrito.title
             stock.text = carrito.stock.toString()

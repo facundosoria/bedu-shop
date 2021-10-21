@@ -26,6 +26,16 @@ class MenuPrincipal : AppCompatActivity() {
 
     lateinit var preferences: SharedPreferences
 
+    val options = navOptions {
+        anim {
+            enter = R.anim.slide_in_right
+        }
+    }
+    val options2 = navOptions {
+        anim {
+            enter = R.anim.slide_out_left
+        }
+    }
     val options3 = navOptions {
         anim {
             enter = R.anim.slide_in_bot
