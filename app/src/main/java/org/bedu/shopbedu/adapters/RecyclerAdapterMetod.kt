@@ -11,6 +11,7 @@ import androidx.cardview.widget.CardView
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.recyclerview.widget.RecyclerView
 import org.bedu.shopbedu.R
+import org.bedu.shopbedu.models.Card
 import org.bedu.shopbedu.models.Metod
 
 
