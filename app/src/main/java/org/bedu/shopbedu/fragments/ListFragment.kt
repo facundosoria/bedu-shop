@@ -28,19 +28,15 @@ import java.util.concurrent.TimeUnit
 
 class ListFragment : Fragment() {
 
+    //Es necesario crear una lista vacia para poder mostrar algo y no vacio en el recyclerview entonces empieza vacio hasta que lo llenemos con datos
     private var productlist: MutableList<MyProductItem> = mutableListOf()
-//MyProductItem(1,"","","","https://fakestoreapi.com/img/81fPKd-2AYL._AC_SL1500_.jpg",1.1,
-//        Rating(1,1.5)
-//    )
     private lateinit var recycler : RecyclerView
-
     private lateinit var adapter : RecyclerAdapterProduct
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
     ): View? {
         return inflater.inflate(R.layout.list_fragment, container, false)
     }
-
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         getDatos()
@@ -50,15 +46,13 @@ class ListFragment : Fragment() {
 
     private fun setUpRecyclerView(){
         recycler = view?.findViewById(R.id.recyclerProducts) as RecyclerView
-     //   val asd = view?.findViewById(R.id.progressBarListProduct) as ProgressBar
         adapter = RecyclerAdapterProduct( productlist )
-
         adapter.itemClickListener = object : RecyclerAdapterProduct.OnProductClickListener {
             override fun onProductClick(product: MyProductItem, imageView: ImageView) {
                 val extras = FragmentNavigatorExtras(
                     imageView to "imgProduct"
                 )
-                val direction =  ListFragmentDirections.actionListFragmentToDetailFragment(product = product)
+                val direction =  ListFragmentDirections.actionListFragmentToDetailFragment(product)
                 findNavController().navigate(direction, extras)
             }
         }
@@ -78,6 +72,8 @@ class ListFragment : Fragment() {
             .create(ApiInterface::class.java)
     }
 
+
+    //Llamada a la api para obtener la lista de producto y ponerlos en nuestro productlist
     private fun getDatos(){
         val progressbar = view?.findViewById(R.id.progressBarListProduct) as? ProgressBar
         val call = getRetrofit().getProducts()

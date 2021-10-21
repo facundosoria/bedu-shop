@@ -65,4 +65,11 @@
     <string name="notification_action_title">Bedu Shop</string>
     <string name="notification_action_body_first">Compra Feita</string>
     <string name="notification_action_body_second">Seu pedido chegará em uma semana</string>
+    <string name="cuota2">"A ser pago em 2 pagamentos sem juros de   "</string>
+    <string name="cuota3">"A ser pago em 3 pagamentos sem juros de   "</string>
+    <string name="cuota4">"A ser pago em 4 pagamentos sem juros de   "</string>
+    <string name="cuota5">"A ser pago em 5 pagamentos sem juros de   "</string>
+    <string name="cuota6">"A ser pago em 6 pagamentos sem juros de   "</string>
+    <string name="cuota1">"A ser pago em 1 pagamento de   "</string>
+    <string name="mustSelect">Você deve seleccionar uma quantidade de parcelas</string>
 </resources>

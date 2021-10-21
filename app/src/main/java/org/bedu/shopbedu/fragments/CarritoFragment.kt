@@ -22,6 +22,10 @@ class CarritoFragment: Fragment() , RecyclerAdapterCarrito.OnCarritoClickListene
     private lateinit var realm: Realm
     private lateinit var recycler : RecyclerView
     private lateinit var adapter : RecyclerAdapterCarrito
+    private lateinit var btnLogin : Button
+    private lateinit var carritoIsEmpty : TextView
+
+
 
     //Mostramos El fragment
     override fun onCreateView(
@@ -30,25 +34,18 @@ class CarritoFragment: Fragment() , RecyclerAdapterCarrito.OnCarritoClickListene
         savedInstanceState: Bundle?
     ): View {
         // Inflate the layout for this fragment
-
         return inflater.inflate(R.layout.carrito_fragment, container, false)
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         realm = Realm.getDefaultInstance()
         super.onViewCreated(view, savedInstanceState)
-        val btnLogin = view.findViewById(R.id.pay_carrito) as Button
-        val carritoIsEmpty = view.findViewById(R.id.carritoIsEmpty) as TextView
+        btnLogin = view.findViewById(R.id.pay_carrito)
+        carritoIsEmpty = view.findViewById(R.id.carritoIsEmpty)
+        //Muestra el Recycler
         setUpRecyclerView()
-        if(getCarrito().isEmpty()){
-            btnLogin.visibility =  View.INVISIBLE
-            carritoIsEmpty.visibility = View.VISIBLE
-
-        }else {
-            btnLogin.visibility =  View.VISIBLE
-            carritoIsEmpty.visibility = View.INVISIBLE
-        }
-
+        //verifica si esta vacio el carrito para mostrar un mensaje
+        carritoIsEmpty()
 
         btnLogin.setOnClickListener {
             findNavController().navigate(R.id.action_carritoFragment_to_metodoFragment)
@@ -61,12 +58,26 @@ class CarritoFragment: Fragment() , RecyclerAdapterCarrito.OnCarritoClickListene
         recycler.adapter = adapter
     }
 
+
+    //Obtenemos la lista que esta localmente guardado
     private fun getCarrito():  MutableList<Carrito> {
         val realm =  Realm.getDefaultInstance()
         val results:RealmResults<Carrito> = realm.where(Carrito::class.java).findAll()
         return results
     }
 
+    //comprobamos si la lista local esta vacia
+    private fun carritoIsEmpty(){
+        if(getCarrito().isEmpty()){
+            btnLogin.visibility =  View.INVISIBLE
+            carritoIsEmpty.visibility = View.VISIBLE
+        }else {
+            btnLogin.visibility =  View.VISIBLE
+            carritoIsEmpty.visibility = View.INVISIBLE
+        }
+    }
+
+    //click sobre icono Next
     override fun onNextClick(carrito: Carrito) {
         realm.beginTransaction()
         val carritoList = realm.where(Carrito::class.java).findAll()
@@ -79,6 +90,7 @@ class CarritoFragment: Fragment() , RecyclerAdapterCarrito.OnCarritoClickListene
         adapter.notifyDataSetChanged()
     }
 
+    //click sobre icono Before
     override fun onBeforeClick(carrito: Carrito) {
         realm.beginTransaction()
         if (carrito.stock == 1){
@@ -90,6 +102,7 @@ class CarritoFragment: Fragment() , RecyclerAdapterCarrito.OnCarritoClickListene
             }
             carrito.deleteFromRealm()
             realm.commitTransaction()
+            carritoIsEmpty()
         }else{
             val carritoList = realm.where(Carrito::class.java).findAll()
             carritoList.forEach{
@@ -100,5 +113,19 @@ class CarritoFragment: Fragment() , RecyclerAdapterCarrito.OnCarritoClickListene
             realm.commitTransaction()
             adapter.notifyDataSetChanged()
         }
+    }
+
+    //click sobre icono Delete
+    override fun onDeleteClick(carrito: Carrito) {
+        realm.beginTransaction()
+        val carritoList = realm.where(Carrito::class.java).findAll()
+        for (i in 0..(carritoList.size-1)){
+            if(carrito.id == carritoList[i]!!.id){
+                adapter.notifyItemRemoved(i)
+            }
+        }
+        carrito.deleteFromRealm()
+        realm.commitTransaction()
+        carritoIsEmpty()
     }
 }

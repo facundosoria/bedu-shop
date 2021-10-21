@@ -65,6 +65,7 @@ class RegisterFragment : Fragment() {
         }
     }
 
+    //Cuando ingresamos con el boton de google ingresmaos con un usuario random entre 1 y 12
     fun getUserId(){
         val client = OkHttpClient()
         val random = (1..12).random()
@@ -73,15 +74,10 @@ class RegisterFragment : Fragment() {
         val request = Request.Builder()
             .url(Url2)
             .build()
+
         val response = client.newCall(request).execute()
         val body = response.body?.string()
-
-
         val json = JSONObject(body)
-
-
-        Log.d("avatar: ", json.getJSONObject("data").getString("avatar").toString())
-
 
         preferences.edit()
             .putString(LoginFragment.JSON,json.getJSONObject("data").toString())

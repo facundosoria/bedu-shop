@@ -6,17 +6,31 @@
     android:layout_height="match_parent"
     android:layout_gravity="bottom">
 
+    <ImageButton
+        android:id="@+id/closeButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:backgroundTint="@color/white"
+        android:src="@drawable/ic_baseline_close_24"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.044"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+    </ImageButton>
 
     <TextView
         android:id="@+id/addDirection"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="36dp"
+        android:layout_marginTop="20dp"
         android:clickable="true"
         android:focusable="true"
         android:text="@string/addAddress"
         android:textColor="@color/teal_700"
         android:textSize="16sp"
+        android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.468"
         app:layout_constraintStart_toStartOf="parent"
@@ -25,9 +39,9 @@
 
     <androidx.cardview.widget.CardView
         android:id="@+id/card_dialog"
-        android:layout_width="300dp"
-        android:layout_height="250dp"
-        android:layout_marginTop="88dp"
+        android:layout_width="280dp"
+        android:layout_height="225dp"
+        android:layout_marginTop="20dp"
         app:cardCornerRadius="10dp"
         app:cardElevation="8dp"
         app:layout_constraintEnd_toEndOf="parent"
@@ -54,7 +68,7 @@
                 android:id="@+id/addressLine"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="20dp"
+                android:layout_marginStart="15dp"
                 android:layout_marginTop="68dp"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/text_dialog_card"
@@ -65,20 +79,19 @@
                 android:id="@+id/updateBtn"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="84dp"
+                android:layout_marginTop="184dp"
                 android:clickable="true"
-                android:drawablePadding="7dp"
+                android:drawableStart="@drawable/location"
                 android:focusable="true"
                 android:text="@string/update"
                 android:textColor="@color/teal_700"
                 android:textColorHint="@color/teal_700"
                 android:textSize="16sp"
+
                 app:drawableTint="@color/teal_700"
-                app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/addressLine"
-                app:layout_constraintVertical_bias="0.0"
+                app:layout_constraintTop_toTopOf="parent"
                 tools:ignore="TouchTargetSizeCheck" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
@@ -90,13 +103,13 @@
         android:id="@+id/yourAddresses"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginTop="15dp"
         android:text="@string/savedAddresses"
         android:textSize="16sp"
         android:textStyle="bold"
-        app:layout_constraintBottom_toTopOf="@+id/addressList"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="@+id/guideline12">
+        app:layout_constraintTop_toBottomOf="@+id/card_dialog">
 
     </TextView>
 
@@ -104,23 +117,16 @@
         android:id="@+id/addressList"
         android:layout_width="294dp"
         android:layout_height="258dp"
+        android:layout_marginTop="20dp"
         android:layout_weight="1"
         android:smoothScrollbar="true"
         android:text="@string/defaultAddress"
-        app:layout_constraintBottom_toBottomOf="parent"
+
+        android:textSize="2dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/yourAddresses"
-        app:layout_constraintVertical_bias="1.0"
-        tools:listitem="@android:layout/simple_list_item_1"
-        android:textSize="2dp"/>
-
-    <androidx.constraintlayout.widget.Guideline
-        android:id="@+id/guideline12"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        app:layout_constraintGuide_begin="415dp" />
+        tools:listitem="@android:layout/simple_list_item_1" />
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -51,11 +51,8 @@ class RecyclerAdapterCard(
         private val textvence = view.findViewById(R.id.vencimiento) as TextView
         private val textfecha = view.findViewById(R.id.fecha) as TextView
 
-
-
         fun bind(cards :Card, context: Context) {
             backGraund.setBackgroundColor(cards.backGraund)
-
             textColorCard.setTextColor(cards.textColorCard)
             textbanco.setTextColor(cards.textColorCard)
             textvence.setTextColor(cards.textColorCard)
