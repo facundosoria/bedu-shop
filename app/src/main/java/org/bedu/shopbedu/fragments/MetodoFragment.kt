@@ -44,7 +44,13 @@ class MetodoFragment : Fragment(),  RecyclerAdapterCard.OnCardClickListener  , R
         val recycler = view?.findViewById(R.id.recyclerMetodo) as RecyclerView
         //HARD CODING PAPU
         recycler.adapter =  RecyclerAdapterMetod(requireActivity(),listOf(
-            Metod(R.drawable.rapipago)
+            Metod(R.drawable.rapipago),
+            Metod(R.drawable.mercadopago),
+            Metod(R.drawable.pf),
+            Metod(R.drawable.ce),
+            Metod(R.drawable.provincianet),
+            Metod(R.drawable.banelco),
+            Metod(R.drawable.link),
         ),this)
     }
 
@@ -53,7 +59,7 @@ class MetodoFragment : Fragment(),  RecyclerAdapterCard.OnCardClickListener  , R
     }
 
     override fun onItemClick(metodos: Metod) {
-    //    findNavController().navigate(R.id.action_metodoFragment_to_payFragment)
+        findNavController().navigate(R.id.action_metodoFragment_to_payFragment)
     }
 
 

@@ -62,6 +62,21 @@
         <entry key="..\:/Kotlin/Proyecto/bedu_shop/app/src/main/res/layout/successfulpay_fragment.xml" value="0.17916666666666667" />
         <entry key="..\:/Kotlin/Proyecto/bedu_shop/app/src/main/res/menu/bottom_nav_menu.xml" value="0.22239583333333332" />
         <entry key="..\:/Kotlin/Proyecto/bedu_shop/app/src/main/res/menu/toolbar_menu.xml" value="0.22239583333333332" />
+        <entry key="..\:/Kotlin/Proyecto_viejo/bedu_shop/app/src/main/res/drawable/bottom_nav_selector.xml" value="0.21770833333333334" />
+        <entry key="..\:/Kotlin/Proyecto_viejo/bedu_shop/app/src/main/res/drawable/magnifying_glass.xml" value="0.22135416666666666" />
+        <entry key="..\:/Kotlin/Proyecto_viejo/bedu_shop/app/src/main/res/drawable/notifications.xml" value="0.22135416666666666" />
+        <entry key="..\:/Kotlin/Proyecto_viejo/bedu_shop/app/src/main/res/layout/dialog_fragment.xml" value="0.20520833333333333" />
+        <entry key="..\:/Kotlin/Proyecto_viejo/bedu_shop/app/src/main/res/layout/item_card.xml" value="0.2015625" />
+        <entry key="..\:/Kotlin/Proyecto_viejo/bedu_shop/app/src/main/res/layout/item_elemento.xml" value="0.20520833333333333" />
+        <entry key="..\:/Kotlin/Proyecto_viejo/bedu_shop/app/src/main/res/layout/item_metodo.xml" value="1.0" />
+        <entry key="..\:/Kotlin/Proyecto_viejo/bedu_shop/app/src/main/res/layout/item_product.xml" value="0.2015625" />
+        <entry key="..\:/Kotlin/Proyecto_viejo/bedu_shop/app/src/main/res/layout/list_fragment.xml" value="0.2015625" />
+        <entry key="..\:/Kotlin/Proyecto_viejo/bedu_shop/app/src/main/res/layout/login_fragment.xml" value="0.2015625" />
+        <entry key="..\:/Kotlin/Proyecto_viejo/bedu_shop/app/src/main/res/layout/menu_principal_activity.xml" value="0.2015625" />
+        <entry key="..\:/Kotlin/Proyecto_viejo/bedu_shop/app/src/main/res/layout/metododepago_fragment.xml" value="0.22" />
+        <entry key="..\:/Kotlin/Proyecto_viejo/bedu_shop/app/src/main/res/layout/pay_fragment.xml" value="0.33" />
+        <entry key="..\:/Kotlin/Proyecto_viejo/bedu_shop/app/src/main/res/layout/perfil_fragment.xml" value="0.2015625" />
+        <entry key="..\:/Kotlin/Proyecto_viejo/bedu_shop/app/src/main/res/layout/successfulpay_fragment.xml" value="0.20520833333333333" />
         <entry key="..\:/Kotlin/juaco/bedu-shop/app/src/main/res/layout/activity_detail.xml" value="0.20520833333333333" />
         <entry key="..\:/Kotlin/juaco/bedu-shop/app/src/main/res/layout/activity_registro.xml" value="0.20520833333333333" />
         <entry key="..\:/Kotlin/juaco/bedu-shop/app/src/main/res/layout/fragment_detail.xml" value="0.20520833333333333" />
@@ -150,9 +165,8 @@
         <entry key="..\:/Users/rodrigo/Desktop/bedu_shop/app/src/main/res/layout/activity_detail.xml" value="0.20520833333333333" />
         <entry key="..\:/Users/rodrigo/Desktop/bedu_shop/app/src/main/res/layout/activity_main.xml" value="0.27309782608695654" />
         <entry key="..\:/Users/rodrigo/Desktop/bedu_shop/app/src/main/res/layout/detail_fragment.xml" value="0.25" />
-        <entry key="..\:/Users/rodrigo/Desktop/bedu_shop/app/src/main/res/layout/dialog_fragment.xml" value="0.24320652173913043" />
         <entry key="..\:/Users/rodrigo/Desktop/bedu_shop/app/src/main/res/layout/list_fragment.xml" value="0.20520833333333333" />
-        <entry key="..\:/Users/rodrigo/Desktop/bedu_shop/app/src/main/res/layout/login_fragment.xml" value="0.2015625" />
+        <entry key="..\:/Users/rodrigo/Desktop/bedu_shop/app/src/main/res/layout/login_fragment.xml" value="0.20520833333333333" />
         <entry key="..\:/Users/rodrigo/Desktop/bedu_shop/app/src/main/res/layout/menu_principal_activity.xml" value="0.20520833333333333" />
         <entry key="..\:/Users/rodrigo/Desktop/bedu_shop/app/src/main/res/layout/register_fragment.xml" value="0.20520833333333333" />
         <entry key="..\:/Users/rodrigo/Desktop/bedu_shop/app/src/main/res/menu/bottom_nav_menu.xml" value="0.20520833333333333" />

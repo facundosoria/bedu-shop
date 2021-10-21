@@ -6,8 +6,6 @@
     android:layout_height="match_parent">
 
 
-
-
     <TextView
         android:id="@+id/textView11"
         android:layout_width="wrap_content"
@@ -23,7 +21,7 @@
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerCard"
         android:layout_width="wrap_content"
-        android:layout_height="300dp"
+        android:layout_height="200dp"
         android:layout_marginTop="8dp"
         android:layoutAnimation="@anim/fragment_animation"
         android:scrollbars="vertical"
@@ -48,17 +46,16 @@
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerMetodo"
-        android:layout_width="300dp"
+        android:layout_width="340dp"
         android:layout_height="300dp"
+        android:layout_marginTop="12dp"
         android:layoutAnimation="@anim/fragment_animation"
-        android:scrollbars="vertical"
-        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-        app:layout_constraintBottom_toBottomOf="parent"
+        app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.495"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/recyclerCard"
-        app:layout_constraintVertical_bias="0.412"
+        app:layout_constraintTop_toBottomOf="@+id/textView12"
+        app:spanCount="3"
         tools:listitem="@layout/item_metodo" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

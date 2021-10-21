@@ -25,7 +25,6 @@ import org.json.JSONObject
 class LoginFragment : Fragment() {
 
     private val Url = "https://reqres.in/api/login/"
-
     private  val Url2 = "https://reqres.in/api/users?per_page=20"
 
 
@@ -56,11 +55,6 @@ class LoginFragment : Fragment() {
         val btnLogin = view.findViewById(R.id.btnLogin) as Button
         val inputEmail = view.findViewById(R.id.inputEmail) as TextInputLayout
         val inputPassword = view.findViewById(R.id.inputPassword) as TextInputLayout
-        val shoppingBag = view.findViewById<ImageView>(R.id.img_shoppingBag)
-
-        val btEsp= view.findViewById(R.id.button) as Button
-        val btIng= view.findViewById(R.id.button2) as Button
-
 
 
         preferences =  requireActivity().getSharedPreferences( PREFS_NAME, Context.MODE_PRIVATE) // lo google y salio con requireActivity() porque? no lo sabremos nunca
@@ -110,9 +104,6 @@ class LoginFragment : Fragment() {
             }
 
         }
-
-
-
     }
 
     override fun onStart() {

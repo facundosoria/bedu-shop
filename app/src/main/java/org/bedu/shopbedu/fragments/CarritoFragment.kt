@@ -23,6 +23,11 @@ class CarritoFragment: Fragment() , RecyclerAdapterCarrito.OnCarritoClickListene
     private lateinit var recycler : RecyclerView
     private lateinit var adapter : RecyclerAdapterCarrito
 
+    private lateinit var btnLogin : TextView
+    private lateinit var carritoIsEmpty : TextView
+
+
+
     //Mostramos El fragment
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -37,18 +42,10 @@ class CarritoFragment: Fragment() , RecyclerAdapterCarrito.OnCarritoClickListene
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         realm = Realm.getDefaultInstance()
         super.onViewCreated(view, savedInstanceState)
-        val btnLogin = view.findViewById(R.id.pay_carrito) as Button
-        val carritoIsEmpty = view.findViewById(R.id.carritoIsEmpty) as TextView
+        btnLogin = view.findViewById(R.id.pay_carrito) as Button
+        carritoIsEmpty = view.findViewById(R.id.carritoIsEmpty) as TextView
         setUpRecyclerView()
-        if(getCarrito().isEmpty()){
-            btnLogin.visibility =  View.INVISIBLE
-            carritoIsEmpty.visibility = View.VISIBLE
-
-        }else {
-            btnLogin.visibility =  View.VISIBLE
-            carritoIsEmpty.visibility = View.INVISIBLE
-        }
-
+        carritoIsEmpty()
 
         btnLogin.setOnClickListener {
             findNavController().navigate(R.id.action_carritoFragment_to_metodoFragment)
@@ -90,16 +87,39 @@ class CarritoFragment: Fragment() , RecyclerAdapterCarrito.OnCarritoClickListene
             }
             carrito.deleteFromRealm()
             realm.commitTransaction()
+            carritoIsEmpty()
         }else{
             val carritoList = realm.where(Carrito::class.java).findAll()
             carritoList.forEach{
                 if(carrito.id == it.id){
                     it.stock = it.stock?.minus(1)
-
                 }
             }
             realm.commitTransaction()
             adapter.notifyDataSetChanged()
+        }
+    }
+
+    override fun onDeleteClick(carrito: Carrito) {
+        realm.beginTransaction()
+        val carritoList = realm.where(Carrito::class.java).findAll()
+        for (i in 0..(carritoList.size-1)){
+            if(carrito.id == carritoList[i]!!.id){
+                adapter.notifyItemRemoved(i)
+            }
+        }
+        carrito.deleteFromRealm()
+        realm.commitTransaction()
+        carritoIsEmpty()
+    }
+
+    fun carritoIsEmpty(){
+        if(getCarrito().isEmpty()){
+            btnLogin.visibility =  View.INVISIBLE
+            carritoIsEmpty.visibility = View.VISIBLE
+        }else {
+            btnLogin.visibility =  View.VISIBLE
+            carritoIsEmpty.visibility = View.INVISIBLE
         }
     }
 }
