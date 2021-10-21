@@ -95,6 +95,7 @@ class CarritoFragment: Fragment() , RecyclerAdapterCarrito.OnCarritoClickListene
             carritoList.forEach{
                 if(carrito.id == it.id){
                     it.stock = it.stock?.minus(1)
+
                 }
             }
             realm.commitTransaction()

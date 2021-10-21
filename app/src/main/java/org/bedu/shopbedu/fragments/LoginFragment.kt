@@ -72,27 +72,43 @@ class LoginFragment : Fragment() {
             findNavController().navigate(R.id.action_loginFragment_to_register)
         }
 
+
         btnLogin.setOnClickListener {
-            if (inputEmail.editText?.text.toString().isNotEmpty() && inputPassword.editText?.text.toString().isNotEmpty()) {
-                Thread {
-                    if (LoginCheck(inputEmail.editText?.text.toString(), inputPassword.editText?.text.toString())) {
-                        goToMenuPrincipal()
-                    }else Snackbar.make(view.findViewById(R.id.loginLayout),
-                        R.string.wrongUser,Snackbar.LENGTH_LONG)
+            //if (inputEmail.editText?.text.toString().isNotEmpty() && inputPassword.editText?.text.toString().isNotEmpty()) {
+            when(LoginChecker.validateLoginInput(inputEmail.editText?.text.toString(),inputPassword.editText?.text.toString())){
+                "EMPTY_FIELDS" -> Snackbar.make(view.findViewById(R.id.loginLayout), R.string.missingInput,Snackbar.LENGTH_LONG)
                         .setAction(R.string.understood,View.OnClickListener {
-                            // executed when DISMISS is clicked
-                            System.out.println("Snackbar Set Action - OnClick.")
-                        })
-                        .setActionTextColor(Color.parseColor("#F03C15"))
-                        .show()
-                }.start()
-            } else Snackbar.make(view.findViewById(R.id.loginLayout), R.string.missingInput,Snackbar.LENGTH_LONG)
-                .setAction(R.string.understood,View.OnClickListener {
-                    // executed when DISMISS is clicked
-                    System.out.println("Snackbar Set Action - OnClick.")
-                })
-                .setActionTextColor(Color.parseColor("#F03C15"))
-                .show()
+                        // executed when DISMISS is clicked
+                        System.out.println("Snackbar Set Action - OnClick.")
+                    })
+                    .setActionTextColor(Color.parseColor("#F03C15"))
+                    .show()
+                "PASSWORD_LESS_THAN_8_OR_MORE_THAN_16" -> Snackbar.make(view.findViewById(R.id.loginLayout), "La contraseña debe tener entre 8 y 16 caracteres",Snackbar.LENGTH_LONG)
+                    .setAction(R.string.understood,View.OnClickListener {
+                        // executed when DISMISS is clicked
+                        System.out.println("Snackbar Set Action - OnClick.")
+                    })
+                    .setActionTextColor(Color.parseColor("#F03C15"))
+                    .show()
+                "SUCCESS_LOGIN" ->
+                {
+                    Thread {
+                        if (LoginCheck(inputEmail.editText?.text.toString(),inputPassword.editText?.text.toString())) {
+                            goToMenuPrincipal()
+                        }else Snackbar.make(view.findViewById(R.id.loginLayout),
+                            R.string.wrongUser,Snackbar.LENGTH_LONG)
+                            .setAction(R.string.understood,View.OnClickListener {
+                                // executed when DISMISS is clicked
+                                System.out.println("Snackbar Set Action - OnClick.")
+                            })
+                            .setActionTextColor(Color.parseColor("#F03C15"))
+                            .show()
+                    }.start()
+                } else -> {
+
+                }
+            }
+
         }
 
 
