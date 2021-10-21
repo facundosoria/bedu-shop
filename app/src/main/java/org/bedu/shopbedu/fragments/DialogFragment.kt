@@ -11,7 +11,10 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.*
+import android.widget.ArrayAdapter
+import android.widget.ListView
+import android.widget.TextView
+import android.widget.Toast
 import androidx.core.app.ActivityCompat
 import com.google.android.gms.location.FusedLocationProviderClient
 import com.google.android.gms.location.LocationServices
@@ -30,7 +33,6 @@ class DialogFragment : BottomSheetDialogFragment() {
     private lateinit var currentAddressLine: TextView
     private lateinit var addDirection: TextView
     private lateinit var listView: ListView
-    private lateinit var closeButton: ImageButton
 
 
     override fun onCreateView(
@@ -52,12 +54,8 @@ class DialogFragment : BottomSheetDialogFragment() {
         currentAddressLine = view.findViewById(R.id.addressLine)
         listView = view.findViewById(R.id.addressList)
         addDirection = view.findViewById(R.id.addDirection)
-        closeButton = view.findViewById(R.id.closeButton)
         updateButton.setOnClickListener {
             getActualLocation() // obtenemos la localización actual
-        }
-        closeButton.setOnClickListener {
-            dismiss()
         }
         val itemsAdapter = ArrayAdapter<String>(requireContext(),android.R.layout.simple_list_item_1)
         listView.adapter = itemsAdapter
