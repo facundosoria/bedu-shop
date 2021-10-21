@@ -19,9 +19,6 @@ class RecyclerAdapterProduct(
 
      lateinit var  itemClickListener : OnProductClickListener
 
-
-
-
     fun setValue(product: MutableList<MyProductItem>){
         this.product = product
         notifyDataSetChanged()
@@ -46,6 +43,7 @@ class RecyclerAdapterProduct(
         holder.cardView.animation = AnimationUtils.loadAnimation(holder.cardView.context,
             R.anim.slide_product
         )
+
         val product = product[position]
         holder.bind(product)
     }
@@ -57,7 +55,6 @@ class RecyclerAdapterProduct(
         val starRating = view.findViewById(R.id.ratingBar_detalle) as RatingBar
         val ratingVal = view.findViewById(R.id.rtVal) as TextView
         val cardView = view.findViewById(R.id.card) as CardView
-
 
         fun bind(product: MyProductItem) {
             image.transitionName = product.id.toString()
