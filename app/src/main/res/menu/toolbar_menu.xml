@@ -11,9 +11,10 @@
         android:icon="@drawable/help_menu_icon"
         app:showAsAction="always"
         android:title="TODO" />
+
     <item
         android:id="@+id/loginOff"
         android:icon="@drawable/login_off"
-        app:showAsAction="always"
-        android:title="TODO" />
+        app:showAsAction="never"
+        android:title="Cerrar Sesion"/>
 </menu>
