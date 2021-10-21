@@ -7,26 +7,31 @@ import android.content.Context
 import android.os.Build
 import android.os.Bundle
 import android.support.annotation.RequiresApi
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.*
+import android.widget.Button
+import android.widget.ImageView
+import android.widget.TextView
+import android.widget.Toast
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.navigation.NavDeepLinkBuilder
 import androidx.navigation.fragment.findNavController
+import androidx.navigation.fragment.navArgs
 import androidx.recyclerview.widget.RecyclerView
 import io.realm.Realm
 import kotlinx.android.synthetic.main.pay_fragment.*
-import kotlinx.android.synthetic.main.register_fragment.*
 import org.bedu.shopbedu.R
 import org.bedu.shopbedu.adapters.RecyclerAdapterElementos
 import org.bedu.shopbedu.models.Carrito
 import org.bedu.shopbedu.models.Elemento
 import java.math.RoundingMode
 import java.text.DecimalFormat
+import kotlin.math.log
 
 class PayFragment : Fragment(), RecyclerAdapterElementos.OnElementosClickListener {
 
@@ -37,6 +42,11 @@ class PayFragment : Fragment(), RecyclerAdapterElementos.OnElementosClickListene
     private lateinit var btnLogin: Button
     private val CHANNEL_OTHERS = "OTROS"
     private lateinit var spinnerCuota : Spinner
+
+    private lateinit var imageMetod: ImageView
+
+
+    private val args: PayFragmentArgs by navArgs()
 
 
     override fun onCreateView(
@@ -62,8 +72,8 @@ class PayFragment : Fragment(), RecyclerAdapterElementos.OnElementosClickListene
         send = view.findViewById(R.id.pay_send)
         total = view.findViewById(R.id.pay_total)
         btnLogin = view.findViewById(R.id.btn_pay_pay)
-        spinnerCuota = view.findViewById(R.id.SpinnerValorCuota)
-
+        imageMetod = view.findViewById(R.id.imageMetod)
+        setImageMetod()
         setValues()
         setUpRecyclerView()
 
@@ -74,18 +84,16 @@ class PayFragment : Fragment(), RecyclerAdapterElementos.OnElementosClickListene
             }
         }
     }
-
-
-        private fun getTotalPrice(): Double? {
-            val carritoList = realm.where(Carrito::class.java).findAll()
-            var total: Double? = 0.0
-            if (total != null) {
-                for (i in 0..carritoList.size - 1) {
-                    total += carritoList[i]?.price!!
-                }
+    private fun getTotalPirce(): Double? {
+        val carritoList = realm.where(Carrito::class.java).findAll()
+        var total: Double? = 0.0
+        if (total != null) {
+            for (i in 0..carritoList.size - 1) {
+                total += carritoList[i]?.price!!
             }
-            return total
         }
+        return total
+    }
 
         private fun setUpRecyclerView() {
             val recycler = view?.findViewById(R.id.recyclerpay) as RecyclerView
@@ -128,65 +136,71 @@ class PayFragment : Fragment(), RecyclerAdapterElementos.OnElementosClickListene
             spinnerCuota.adapter= cuotaAdapter
 
         }
-
-
-
-        override fun onItemClick(elementos: Elemento) {
-            when (elementos.text) {
-                getText(R.string.myAdresses).toString() -> {
-                    val fragment = DialogFragment()
-                    fragment.show(childFragmentManager, fragment.getTag())
-                }
-                getText(R.string.payMethod).toString() -> {
-                    Toast.makeText(context, elementos.text, Toast.LENGTH_LONG).show()
-                }
-            }
-
-        }
-
-
-        @RequiresApi(Build.VERSION_CODES.O)
-        private fun setNotificationChannel() {
-            val name = getString(R.string.notification_action_title)
-            val descriptionText = getString(R.string.notification_action_body_first)
-            val importance = NotificationManager.IMPORTANCE_DEFAULT
-
-            val channel = NotificationChannel(CHANNEL_OTHERS, name, importance).apply {
-                description = descriptionText
-            }
-
-            val notificationManager =
-                context?.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-
-            notificationManager.createNotificationChannel(channel)
-        }
-
-        @SuppressLint("ResourceAsColor")
-        private fun actionNotification() {
-
-            val pendingIntent = NavDeepLinkBuilder(requireContext())
-                .setComponentName(requireActivity()::class.java)
-                .setGraph(R.navigation.navigation)
-                .setDestination(R.id.succesfulpayFragment)
-                .createPendingIntent()
-
-            val builder = NotificationCompat.Builder(requireContext(), CHANNEL_OTHERS)
-                .setSmallIcon(R.drawable.shopping_bag) //seteamos el ícono de la push notification (aún no implementado)
-                .setColor(ContextCompat.getColor(requireContext(), R.color.naranja))
-                .setContentTitle(getString(R.string.notification_action_title)) //seteamos el título de la notificación
-                .setStyle(NotificationCompat.BigTextStyle().bigText(getString(R.string.notification_action_body_first) + "\n" + getString(
-                    R.string.notification_action_body_second
-                )))
-                .setPriority(NotificationCompat.PRIORITY_DEFAULT) // Asignamos una prioridad por defecto
-                .setContentIntent(pendingIntent)
-                .setAutoCancel(true)
-
-            //lanzamos la notificación
-            with(NotificationManagerCompat.from(requireContext())) {
-                notify(0, builder.build()) //en este caso pusimos un id genérico
-            }
-        }
-
-
-
     }
+
+
+
+    override fun onItemClick(elementos: Elemento) {
+        when (elementos.text) {
+            getText(R.string.myAdresses).toString() -> {
+                val fragment = DialogFragment()
+                fragment.show(childFragmentManager, fragment.getTag())
+            }
+            getText(R.string.payMethod).toString() -> {
+                findNavController().navigate(R.id.action_payFragment_to_metodoFragment)
+            }
+        }
+    }
+
+
+    @RequiresApi(Build.VERSION_CODES.O)
+    private fun setNotificationChannel() {
+        val name = getString(R.string.notification_action_title)
+        val descriptionText = getString(R.string.notification_action_body_first)
+        val importance = NotificationManager.IMPORTANCE_DEFAULT
+
+        val channel = NotificationChannel(CHANNEL_OTHERS, name, importance).apply {
+            description = descriptionText
+        }
+
+        val notificationManager =
+            context?.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+
+        notificationManager.createNotificationChannel(channel)
+    }
+
+    @SuppressLint("ResourceAsColor")
+    private fun actionNotification() {
+
+        val pendingIntent = NavDeepLinkBuilder(requireContext())
+            .setComponentName(requireActivity()::class.java)
+            .setGraph(R.navigation.navigation)
+            .setDestination(R.id.succesfulpayFragment)
+            .createPendingIntent()
+
+        val builder = NotificationCompat.Builder(requireContext(), CHANNEL_OTHERS)
+            .setSmallIcon(R.drawable.shopping_bag) //seteamos el ícono de la push notification (aún no implementado)
+            .setColor(ContextCompat.getColor(requireContext(), R.color.naranja))
+            .setContentTitle(getString(R.string.notification_action_title)) //seteamos el título de la notificación
+            .setStyle(NotificationCompat.BigTextStyle().bigText(getString(R.string.notification_action_body_first) + "\n" + getString(
+                R.string.notification_action_body_second
+            )))
+            .setPriority(NotificationCompat.PRIORITY_DEFAULT) // Asignamos una prioridad por defecto
+            .setContentIntent(pendingIntent)
+            .setAutoCancel(true)
+
+        //lanzamos la notificación
+        with(NotificationManagerCompat.from(requireContext())) {
+            notify(0, builder.build()) //en este caso pusimos un id genérico
+        }
+    }
+
+    fun setImageMetod(){
+        if ( args.imagen.card == null){
+            args.imagen.metod?.let { imageMetod.setImageResource(it.logoImage) }
+        }else{
+            imageMetod.setImageResource(R.drawable.mastercard)
+        }
+        Log.d("Imagen: ", args.imagen.card.toString())
+    }
+}

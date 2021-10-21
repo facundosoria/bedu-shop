@@ -25,7 +25,6 @@ import org.json.JSONObject
 class LoginFragment : Fragment() {
 
     private val Url = "https://reqres.in/api/login/"
-
     private  val Url2 = "https://reqres.in/api/users?per_page=20"
 
 
@@ -56,11 +55,6 @@ class LoginFragment : Fragment() {
         val btnLogin = view.findViewById(R.id.btnLogin) as Button
         val inputEmail = view.findViewById(R.id.inputEmail) as TextInputLayout
         val inputPassword = view.findViewById(R.id.inputPassword) as TextInputLayout
-        val shoppingBag = view.findViewById<ImageView>(R.id.img_shoppingBag)
-
-        val btEsp= view.findViewById(R.id.button) as Button
-        val btIng= view.findViewById(R.id.button2) as Button
-
 
 
         preferences =  requireActivity().getSharedPreferences( PREFS_NAME, Context.MODE_PRIVATE) // lo google y salio con requireActivity() porque? no lo sabremos nunca
@@ -72,31 +66,44 @@ class LoginFragment : Fragment() {
             findNavController().navigate(R.id.action_loginFragment_to_register)
         }
 
+
         btnLogin.setOnClickListener {
-            if (inputEmail.editText?.text.toString().isNotEmpty() && inputPassword.editText?.text.toString().isNotEmpty()) {
-                Thread {
-                    if (LoginCheck(inputEmail.editText?.text.toString(), inputPassword.editText?.text.toString())) {
-                        goToMenuPrincipal()
-                    }else Snackbar.make(view.findViewById(R.id.loginLayout),
-                        R.string.wrongUser,Snackbar.LENGTH_LONG)
+            //if (inputEmail.editText?.text.toString().isNotEmpty() && inputPassword.editText?.text.toString().isNotEmpty()) {
+            when(LoginChecker.validateLoginInput(inputEmail.editText?.text.toString(),inputPassword.editText?.text.toString())){
+                "EMPTY_FIELDS" -> Snackbar.make(view.findViewById(R.id.loginLayout), R.string.missingInput,Snackbar.LENGTH_LONG)
                         .setAction(R.string.understood,View.OnClickListener {
-                            // executed when DISMISS is clicked
-                            System.out.println("Snackbar Set Action - OnClick.")
-                        })
-                        .setActionTextColor(Color.parseColor("#F03C15"))
-                        .show()
-                }.start()
-            } else Snackbar.make(view.findViewById(R.id.loginLayout), R.string.missingInput,Snackbar.LENGTH_LONG)
-                .setAction(R.string.understood,View.OnClickListener {
-                    // executed when DISMISS is clicked
-                    System.out.println("Snackbar Set Action - OnClick.")
-                })
-                .setActionTextColor(Color.parseColor("#F03C15"))
-                .show()
+                        // executed when DISMISS is clicked
+                        System.out.println("Snackbar Set Action - OnClick.")
+                    })
+                    .setActionTextColor(Color.parseColor("#F03C15"))
+                    .show()
+                "PASSWORD_LESS_THAN_8_OR_MORE_THAN_16" -> Snackbar.make(view.findViewById(R.id.loginLayout), "La contraseña debe tener entre 8 y 16 caracteres",Snackbar.LENGTH_LONG)
+                    .setAction(R.string.understood,View.OnClickListener {
+                        // executed when DISMISS is clicked
+                        System.out.println("Snackbar Set Action - OnClick.")
+                    })
+                    .setActionTextColor(Color.parseColor("#F03C15"))
+                    .show()
+                "SUCCESS_LOGIN" ->
+                {
+                    Thread {
+                        if (LoginCheck(inputEmail.editText?.text.toString(),inputPassword.editText?.text.toString())) {
+                            goToMenuPrincipal()
+                        }else Snackbar.make(view.findViewById(R.id.loginLayout),
+                            R.string.wrongUser,Snackbar.LENGTH_LONG)
+                            .setAction(R.string.understood,View.OnClickListener {
+                                // executed when DISMISS is clicked
+                                System.out.println("Snackbar Set Action - OnClick.")
+                            })
+                            .setActionTextColor(Color.parseColor("#F03C15"))
+                            .show()
+                    }.start()
+                } else -> {
+
+                }
+            }
+
         }
-
-
-
     }
 
     override fun onStart() {

@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-
     <style name="AppTheme" parent="Theme.MaterialComponents.Light.DarkActionBar">
-
         <item name="colorPrimary">@color/grisTopo</item>
         <item name="colorSecondary">@color/naranja</item>
         <item name="colorAccent">@color/mandarina</item>

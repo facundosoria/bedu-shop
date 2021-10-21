@@ -11,6 +11,7 @@ import org.bedu.shopbedu.R
 import org.bedu.shopbedu.adapters.RecyclerAdapterCard
 import org.bedu.shopbedu.adapters.RecyclerAdapterMetod
 import org.bedu.shopbedu.models.Card
+import org.bedu.shopbedu.models.Imagen
 import org.bedu.shopbedu.models.Metod
 
 class MetodoFragment : Fragment(),  RecyclerAdapterCard.OnCardClickListener  , RecyclerAdapterMetod.OnMetodClickListener{
@@ -19,7 +20,6 @@ class MetodoFragment : Fragment(),  RecyclerAdapterCard.OnCardClickListener  , R
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-
         return inflater.inflate(R.layout.metododepago_fragment, container, false)
     }
 
@@ -28,7 +28,6 @@ class MetodoFragment : Fragment(),  RecyclerAdapterCard.OnCardClickListener  , R
         setUpRecyclerView()
         setUpRecyclerView2()
     }
-
 
     private fun setUpRecyclerView(){
         val recycler = view?.findViewById(R.id.recyclerCard) as RecyclerView
@@ -44,17 +43,28 @@ class MetodoFragment : Fragment(),  RecyclerAdapterCard.OnCardClickListener  , R
         val recycler = view?.findViewById(R.id.recyclerMetodo) as RecyclerView
         //HARD CODING PAPU
         recycler.adapter =  RecyclerAdapterMetod(requireActivity(),listOf(
-            Metod(R.drawable.rapipago)
+            Metod(R.drawable.rapipago),
+            Metod(R.drawable.mercadopago),
+            Metod(R.drawable.pf),
+            Metod(R.drawable.naranja_x),
+            Metod(R.drawable.ce),
+            Metod(R.drawable.provincianet),
+            Metod(R.drawable.banelco),
+            Metod(R.drawable.link),
         ),this)
     }
 
-    override fun onItemClick(cards: Card) {
-        findNavController().navigate(R.id.action_metodoFragment_to_payFragment)
+    override fun onItemClick(card: Card) {
+        val imagen = Imagen()
+        imagen.card = card
+        val direction = MetodoFragmentDirections.actionMetodoFragmentToPayFragment(imagen = imagen)
+        findNavController().navigate(direction)
     }
 
     override fun onItemClick(metodos: Metod) {
-    //    findNavController().navigate(R.id.action_metodoFragment_to_payFragment)
+        val imagen = Imagen()
+        imagen.metod = metodos
+        val direction = MetodoFragmentDirections.actionMetodoFragmentToPayFragment(imagen = imagen)
+        findNavController().navigate(direction)
     }
-
-
 }
