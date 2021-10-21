@@ -11,10 +11,7 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Button
-import android.widget.ImageView
-import android.widget.TextView
-import android.widget.Toast
+import android.widget.*
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
@@ -41,10 +38,10 @@ class PayFragment : Fragment(), RecyclerAdapterElementos.OnElementosClickListene
     private lateinit var total: TextView
     private lateinit var btnLogin: Button
     private val CHANNEL_OTHERS = "OTROS"
-
+    private lateinit var spinnerCuota : Spinner
     private lateinit var imageMetod: ImageView
 
-
+    //datos enviados desde metodoFragmet
     private val args: PayFragmentArgs by navArgs()
 
 
@@ -59,8 +56,6 @@ class PayFragment : Fragment(), RecyclerAdapterElementos.OnElementosClickListene
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             setNotificationChannel()
         }
-
-
         return inflater.inflate(R.layout.pay_fragment, container, false)
     }
 
@@ -72,17 +67,25 @@ class PayFragment : Fragment(), RecyclerAdapterElementos.OnElementosClickListene
         total = view.findViewById(R.id.pay_total)
         btnLogin = view.findViewById(R.id.btn_pay_pay)
         imageMetod = view.findViewById(R.id.imageMetod)
+        spinnerCuota = view.findViewById(R.id.SpinnerValorCuota)
         setImageMetod()
         setValues()
         setUpRecyclerView()
 
+        //se envia el mensaje y se borra carrito
         btn_pay_pay.setOnClickListener {
+            realm.beginTransaction()
+            val realm =  Realm.getDefaultInstance()
+            realm.deleteAll()
+            realm.commitTransaction()
             findNavController().navigate(R.id.action_payFragment_to_succesfulpayFragment)
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
                 actionNotification()
             }
         }
     }
+
+    //creamos una instancia de get para obtener los datos guardados localmente esto es para reducir codigo
     private fun getTotalPirce(): Double? {
         val carritoList = realm.where(Carrito::class.java).findAll()
         var total: Double? = 0.0
@@ -94,6 +97,7 @@ class PayFragment : Fragment(), RecyclerAdapterElementos.OnElementosClickListene
         return total
     }
 
+    //mostramos el recycler de elemetos
     private fun setUpRecyclerView() {
         val recycler = view?.findViewById(R.id.recyclerpay) as RecyclerView
         //HARD CODING PAPU
@@ -105,20 +109,43 @@ class PayFragment : Fragment(), RecyclerAdapterElementos.OnElementosClickListene
         )
     }
 
+    //damos valor a la vista
     private fun setValues() {
         val df = DecimalFormat("####.##")
         df.roundingMode = RoundingMode.CEILING
-        val total_price = getTotalPirce()
+        val get_price = getTotalPirce()
         val send_price = 30.0
-        products.text = getText(R.string.moneySign).toString() + (df.format(total_price).toString())
+        val total_price = get_price?.plus(send_price)
+
+        products.text = getText(R.string.moneySign).toString() + (df.format(get_price).toString())
         send.text = getText(R.string.moneySign).toString() + send_price.toString()
         if (total_price != null) {
-            total.text = getText(R.string.moneySign).toString() + (df.format(total_price + send_price)).toString()
+            total.text = getText(R.string.moneySign).toString() + (df.format(total_price )).toString()
         }
+
+        spinnerCuota.onItemSelectedListener = object : AdapterView.OnItemSelectedListener{
+            override fun onNothingSelected(parent: AdapterView<*>?) {
+            }
+            override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
+            }
+        }
+
+        val valorCuota = arrayOf(getText(R.string.cuota1).toString() +" $ "+ (df.format(total_price).toString()),
+            getText(R.string.cuota2).toString() +" $ "+ (df.format(total_price?.div(2)).toString()),
+            getText(R.string.cuota3).toString() +" $ "+ (df.format(total_price?.div(3)).toString()),
+            getText(R.string.cuota4).toString() +" $ "+ (df.format(total_price?.div(4)).toString()),
+            getText(R.string.cuota5).toString() +" $ "+ (df.format(total_price?.div(5)).toString()),
+            getText(R.string.cuota6).toString() +" $ "+ (df.format(total_price?.div(6)).toString()))
+
+
+        val cuotaAdapter = ArrayAdapter(requireContext(), android.R.layout.simple_list_item_1,valorCuota)
+        cuotaAdapter.setDropDownViewResource((android.R.layout.simple_spinner_dropdown_item))
+        spinnerCuota.adapter= cuotaAdapter
+
     }
 
 
-
+    //Lisener para volver a metodo de pago
     override fun onItemClick(elementos: Elemento) {
         when (elementos.text) {
             getText(R.string.myAdresses).toString() -> {

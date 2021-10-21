@@ -42,7 +42,9 @@ class CarritoFragment: Fragment() , RecyclerAdapterCarrito.OnCarritoClickListene
         super.onViewCreated(view, savedInstanceState)
         btnLogin = view.findViewById(R.id.pay_carrito)
         carritoIsEmpty = view.findViewById(R.id.carritoIsEmpty)
+        //Muestra el Recycler
         setUpRecyclerView()
+        //verifica si esta vacio el carrito para mostrar un mensaje
         carritoIsEmpty()
 
         btnLogin.setOnClickListener {

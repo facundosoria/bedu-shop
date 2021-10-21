@@ -89,6 +89,14 @@
 
     <!-- TODO: strings for DetailFragment.kt -->
     <string name="addProduct">El producto ha sido añadido a su 🛒</string>
+    <string name="cuota1">En 1 pago de  </string>
+    <string name="cuota2">En 2 pagos sin interés de  </string>
+    <string name="cuota3">En 3 pagos sin interés de  </string>
+    <string name="cuota4">En 4 pagos sin interés de  </string>
+    <string name="cuota5">En 5 pagos sin interés de  </string>
+    <string name="cuota6">En 6 pagos sin interés de  </string>
+    <string name="mustSelect">Debe seleccionar cantidad de Cuotas</string>
+
 
     <!-- TODO: strings for DialogFragment.kt -->
     <string name="updateLocation">Primero actualiza tu ubicación</string>
@@ -99,20 +107,6 @@
     <string name="notification_action_title">Bedu shop</string>
     <string name="notification_action_body_first">Compra realizada</string>
     <string name="notification_action_body_second">Tu pedido llegará en una semana</string>
-    <string name="carrito_vacio">Carrito Vacio 🛒</string>
-    <string name="pagar">Pagar</string>
-    <string name="producto">Producto</string>
-    <string name="productimage">ProductImage</string>
-    <string name="_1_000">$1,000</string>
-    <string name="nuevo">Nuevo</string>
-    <string name="en_6_cuotas_sin_inter_s_de">En 6 cuotas sin interés de</string>
-    <string name="xxxx">xxxx</string>
-    <string name="locationicon">LocationIcon</string>
-    <string name="disponible_en_tu_domicilio">Disponible en tu Domicilio</string>
-    <string name="caricon">CarIcon</string>
-    <string name="entrega_ma_ana">Entrega Mañana</string>
-    <string name="agregar_al_carrito">Agregar al Carrito</string>
-    <string name="descripci_n">Descripción</string>
-    <string name="product_description">product_description</string>
+
 
 </resources>

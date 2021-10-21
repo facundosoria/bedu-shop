@@ -27,6 +27,7 @@ class DetailFragment : Fragment() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
+        //animacion de transition desde listfragment
         val animation = TransitionInflater.from(requireContext()).inflateTransition(R.transition.transition_shared)
         sharedElementEnterTransition = animation
         sharedElementReturnTransition = animation  //andaria si no tendriamos que recargar la pantalla!!
@@ -64,10 +65,8 @@ class DetailFragment : Fragment() {
         productoEntrega = view.findViewById(R.id.producto_entrega)
 
         realm = Realm.getDefaultInstance()
-
         //Modifico el tamaño de fuente del Boton
         btnCart.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15F)
-
 
         btnCart.setOnClickListener {
             addCarrito(args.product)
@@ -107,6 +106,8 @@ class DetailFragment : Fragment() {
     }
 
 
+
+    //Sumamos un Porduct en el Mustablelist que guardamos localmente
     fun addCarrito(product: MyProductItem){
         realm.beginTransaction()
         var flag = true
@@ -119,7 +120,6 @@ class DetailFragment : Fragment() {
                 flag = false
             }
         }
-
         if(flag){
             carrito.id = product.id
             carrito.title = product.title
@@ -128,6 +128,7 @@ class DetailFragment : Fragment() {
             carrito.stock = 1
             realm.copyToRealmOrUpdate(carrito)
         }
+        //commitTranaction es necesario SIEMPRE para cerrar una transacion
         realm.commitTransaction()
         Toast.makeText(context, R.string.addProduct,Toast.LENGTH_LONG).show()
     }

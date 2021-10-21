@@ -29,6 +29,8 @@ class MetodoFragment : Fragment(),  RecyclerAdapterCard.OnCardClickListener  , R
         setUpRecyclerView2()
     }
 
+
+    //mostramos el recycler de cards
     private fun setUpRecyclerView(){
         val recycler = view?.findViewById(R.id.recyclerCard) as RecyclerView
         //HARD CODING PAPU
@@ -39,6 +41,7 @@ class MetodoFragment : Fragment(),  RecyclerAdapterCard.OnCardClickListener  , R
         ),this)
     }
 
+    //mostramos el recycler de metod
     private fun setUpRecyclerView2(){
         val recycler = view?.findViewById(R.id.recyclerMetodo) as RecyclerView
         //HARD CODING PAPU
@@ -54,6 +57,7 @@ class MetodoFragment : Fragment(),  RecyclerAdapterCard.OnCardClickListener  , R
         ),this)
     }
 
+    //click lisener  de card cuando se clickea en un card y se necesita enviar informacion
     override fun onItemClick(card: Card) {
         val imagen = Imagen()
         imagen.card = card
@@ -61,6 +65,7 @@ class MetodoFragment : Fragment(),  RecyclerAdapterCard.OnCardClickListener  , R
         findNavController().navigate(direction)
     }
 
+    //click lisener  de card cuando se clickea en un metody se necesita enviar informacion
     override fun onItemClick(metodos: Metod) {
         val imagen = Imagen()
         imagen.metod = metodos

@@ -69,8 +69,8 @@ class DialogFragment : BottomSheetDialogFragment() {
                 itemsAdapter.add(currentAddressLine.text.toString())
             }
         }
-
     }
+
 
     private fun checkGranted(permission: String): Boolean {
         return ActivityCompat.checkSelfPermission(

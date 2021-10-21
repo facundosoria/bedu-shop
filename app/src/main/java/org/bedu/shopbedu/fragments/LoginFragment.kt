@@ -24,18 +24,18 @@ import org.json.JSONObject
 
 class LoginFragment : Fragment() {
 
+    //Esta url es la que nos da bedu
     private val Url = "https://reqres.in/api/login/"
+    //Pero usamos esta porque trae todos los usuarios disponibles y no tenemos que ir entre paginas
     private  val Url2 = "https://reqres.in/api/users?per_page=20"
 
-
-
+    //guardamos en cache
     companion object {
         val JSON = "JSON"
         val ID = "ID"
         val PREFS_NAME = "org.bedu.login"
         val IS_LOGGED = "is_logged"
     }
-
      lateinit var preferences: SharedPreferences
 
     override fun onCreateView(
@@ -57,15 +57,13 @@ class LoginFragment : Fragment() {
         val inputPassword = view.findViewById(R.id.inputPassword) as TextInputLayout
 
 
+        //Instanciamos nuestra variable en la cual obtenemos nuestros datos guardados en cache
         preferences =  requireActivity().getSharedPreferences( PREFS_NAME, Context.MODE_PRIVATE) // lo google y salio con requireActivity() porque? no lo sabremos nunca
-        // Necesitaba un contexto porque el fragment no tiene contexto el activity si
 
-        //Click listener to open the register fragment by passing the action id
-        //to the navController
+        //boton para volver a login
         linkRegistro.setOnClickListener {
             findNavController().navigate(R.id.action_loginFragment_to_register)
         }
-
 
         btnLogin.setOnClickListener {
             //if (inputEmail.editText?.text.toString().isNotEmpty() && inputPassword.editText?.text.toString().isNotEmpty()) {
@@ -106,6 +104,8 @@ class LoginFragment : Fragment() {
         }
     }
 
+    //Esto se ejecuta al comienzo si el booleano esta en true ingresa automaticamente entonces si cierra la aplicacion se meantendra logeado
+    //hasta cerrar sesion
     override fun onStart() {
         super.onStart()
         if (isLogged()) {
@@ -113,9 +113,11 @@ class LoginFragment : Fragment() {
         }
     }
 
+    //Iremos a menu principal donde esta toda la funcionalidad de la aplicacion
     fun goToMenuPrincipal(){
         findNavController().navigate(R.id.MenuPrincipal, null)
     }
+
 
     fun isLogged(): Boolean{
         return preferences.getBoolean(IS_LOGGED, false)

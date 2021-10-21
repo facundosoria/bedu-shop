@@ -20,7 +20,6 @@ import org.json.JSONObject
 
 class PerfilFragment: Fragment(), RecyclerAdapterElementos.OnElementosClickListener {
 
-
     lateinit var preferences: SharedPreferences
 
 
@@ -35,6 +34,8 @@ class PerfilFragment: Fragment(), RecyclerAdapterElementos.OnElementosClickListe
         setJsonData()
     }
 
+
+    //Mostramos el recycler de elementos
     private fun setUpRecyclerView(){
         val recycler = view?.findViewById(R.id.recyclerElementos) as RecyclerView
         //HARD CODING PAPU
@@ -49,6 +50,7 @@ class PerfilFragment: Fragment(), RecyclerAdapterElementos.OnElementosClickListe
     }
 
 
+    //Dependiendo de que elemento se de click elejimos una accion
     override fun onItemClick(elementos: Elemento) {
         when (elementos.text){
             getText(R.string.myAdresses).toString()->{
@@ -76,18 +78,18 @@ class PerfilFragment: Fragment(), RecyclerAdapterElementos.OnElementosClickListe
         }
     }
 
+    //obtenemos los datos que tenemos localmente
     fun setJsonData(){
         preferences =  requireActivity().getSharedPreferences(LoginFragment.PREFS_NAME, Context.MODE_PRIVATE)
         val body = preferences.getString(LoginFragment.JSON,"")
         val json = JSONObject(body)
-
         val imagenpapu = json.getString("avatar").replace("\\","/") //ES un forro y lo tuvimos que poner asi porque nos cada ves que encontraba un / agregaba \
-
         Picasso.get().load(imagenpapu).into(perfil_img)
         usuario.text = json.getString("first_name") + " " + json.getString("last_name")
         email.text = json.getString("email")
     }
 
+    //editamos los datos locales
     fun setValues(){
         preferences =  requireActivity().getSharedPreferences(LoginFragment.PREFS_NAME, Context.MODE_PRIVATE)
         preferences.edit()
@@ -95,6 +97,7 @@ class PerfilFragment: Fragment(), RecyclerAdapterElementos.OnElementosClickListe
             .apply()
     }
 
+    //para delogear
     fun goToLogged(){
         //cambiar de actividad sin poder regresar a esta con back button
         val i = Intent(activity, MainActivity::class.java)

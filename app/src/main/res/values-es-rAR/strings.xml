@@ -65,4 +65,11 @@
     <string name="notification_action_body_first">Compra realizada</string>
     <string name="notification_action_body_second">Tu pedido llegará en una semana</string>
     <string name="amount">Cantidad</string>
+    <string name="cuota1">"En 1 pago de   "</string>
+    <string name="cuota2">"En 2 pagos sin interés de  "</string>
+    <string name="cuota3">"En 3 pagos sin interés de  "</string>
+    <string name="cuota4">"En 4pagos sin interés de  "</string>
+    <string name="cuota5">"En 5 pagos sin interés de  "</string>
+    <string name="cuota6">"En 6 pagos sin interés de  "</string>
+    <string name="mustSelect">Debe seleccionar cantidad de Cuotas</string>
 </resources>
