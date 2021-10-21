@@ -126,7 +126,7 @@ class PayFragment : Fragment(), RecyclerAdapterElementos.OnElementosClickListene
                 fragment.show(childFragmentManager, fragment.getTag())
             }
             "Metodo de pago" -> {
-                Toast.makeText(context, elementos.text, Toast.LENGTH_LONG).show()
+                findNavController().navigate(R.id.action_payFragment_to_metodoFragment)
             }
         }
 
