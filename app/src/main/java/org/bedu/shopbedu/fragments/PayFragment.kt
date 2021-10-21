@@ -174,16 +174,12 @@ class PayFragment : Fragment(), RecyclerAdapterElementos.OnElementosClickListene
         }
     }
 
-
     fun setImageMetod(){
         if ( args.imagen.card == null){
             args.imagen.metod?.let { imageMetod.setImageResource(it.logoImage) }
         }else{
             imageMetod.setImageResource(R.drawable.mastercard)
         }
-        imageMetod.visibility = View.VISIBLE
         Log.d("Imagen: ", args.imagen.card.toString())
-
     }
-
 }

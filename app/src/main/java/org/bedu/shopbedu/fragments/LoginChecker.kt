@@ -10,5 +10,4 @@ object LoginChecker {
         }
         return "SUCCESS_LOGIN"
     }
-
 }

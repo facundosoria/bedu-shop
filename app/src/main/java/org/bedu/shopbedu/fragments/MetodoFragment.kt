@@ -20,7 +20,6 @@ class MetodoFragment : Fragment(),  RecyclerAdapterCard.OnCardClickListener  , R
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-
         return inflater.inflate(R.layout.metododepago_fragment, container, false)
     }
 
@@ -29,7 +28,6 @@ class MetodoFragment : Fragment(),  RecyclerAdapterCard.OnCardClickListener  , R
         setUpRecyclerView()
         setUpRecyclerView2()
     }
-
 
     private fun setUpRecyclerView(){
         val recycler = view?.findViewById(R.id.recyclerCard) as RecyclerView

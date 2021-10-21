@@ -58,7 +58,7 @@ class ListFragment : Fragment() {
                 val extras = FragmentNavigatorExtras(
                     imageView to "imgProduct"
                 )
-                val direction =  ListFragmentDirections.actionListFragmentToDetailFragment(product = product)
+                val direction =  ListFragmentDirections.actionListFragmentToDetailFragment(product)
                 findNavController().navigate(direction, extras)
             }
         }
