@@ -50,9 +50,6 @@ class MenuPrincipal : AppCompatActivity() {
         val navController = navHostFragment.navController
         val bottomMenu = findViewById<BottomNavigationView>(R.id.bottomMenu)
 
-
-
-
         // Navegamos entre nuestros fragments según el itemId seleccionado estableciendo las animaciones para la transición previamente definidas (options, options2, options3)
         bottomMenu.setOnItemSelectedListener() { item ->
             when (item.itemId) {

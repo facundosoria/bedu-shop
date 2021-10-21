@@ -39,21 +39,17 @@
         <entry key="..\:/Kotlin/Proyecto/bedu_shop/app/src/main/res/layout/carrito_Fragment.xml" value="0.3421875" />
         <entry key="..\:/Kotlin/Proyecto/bedu_shop/app/src/main/res/layout/carrito_fragment.xml" value="0.18" />
         <entry key="..\:/Kotlin/Proyecto/bedu_shop/app/src/main/res/layout/detail_fragment.xml" value="0.2015625" />
-        <entry key="..\:/Kotlin/Proyecto/bedu_shop/app/src/main/res/layout/dialog_fragment.xml" value="0.5" />
+        <entry key="..\:/Kotlin/Proyecto/bedu_shop/app/src/main/res/layout/dialog_fragment.xml" value="0.22" />
         <entry key="..\:/Kotlin/Proyecto/bedu_shop/app/src/main/res/layout/fragment_blank.xml" value="0.20520833333333333" />
         <entry key="..\:/Kotlin/Proyecto/bedu_shop/app/src/main/res/layout/fragment_list.xml" value="0.20520833333333333" />
-        <entry key="..\:/Kotlin/Proyecto/bedu_shop/app/src/main/res/layout/item_card.xml" value="0.33" />
         <entry key="..\:/Kotlin/Proyecto/bedu_shop/app/src/main/res/layout/item_carrito.xml" value="0.75" />
         <entry key="..\:/Kotlin/Proyecto/bedu_shop/app/src/main/res/layout/item_contact.xml" value="0.3421875" />
         <entry key="..\:/Kotlin/Proyecto/bedu_shop/app/src/main/res/layout/item_elemento.xml" value="0.36666666666666664" />
-        <entry key="..\:/Kotlin/Proyecto/bedu_shop/app/src/main/res/layout/item_metodo.xml" value="0.11315789473684211" />
         <entry key="..\:/Kotlin/Proyecto/bedu_shop/app/src/main/res/layout/item_product.xml" value="0.2015625" />
         <entry key="..\:/Kotlin/Proyecto/bedu_shop/app/src/main/res/layout/list_elemento_fragment.xml" value="0.36666666666666664" />
         <entry key="..\:/Kotlin/Proyecto/bedu_shop/app/src/main/res/layout/list_fragment.xml" value="0.17929292929292928" />
         <entry key="..\:/Kotlin/Proyecto/bedu_shop/app/src/main/res/layout/login_fragment.xml" value="0.1" />
         <entry key="..\:/Kotlin/Proyecto/bedu_shop/app/src/main/res/layout/menu_principal_activity.xml" value="0.20520833333333333" />
-        <entry key="..\:/Kotlin/Proyecto/bedu_shop/app/src/main/res/layout/metodo_item.xml" value="0.11315789473684211" />
-        <entry key="..\:/Kotlin/Proyecto/bedu_shop/app/src/main/res/layout/metododepago_fragment.xml" value="0.14" />
         <entry key="..\:/Kotlin/Proyecto/bedu_shop/app/src/main/res/layout/pay_fragment.xml" value="0.25" />
         <entry key="..\:/Kotlin/Proyecto/bedu_shop/app/src/main/res/layout/payfragment.xml" value="0.22" />
         <entry key="..\:/Kotlin/Proyecto/bedu_shop/app/src/main/res/layout/perfil.xml" value="0.20520833333333333" />
@@ -113,10 +109,11 @@
         <entry key="..\:/Users/feder/AndroidStudioProjects/bedu_shop/20oct/app/src/main/res/layout/list_fragment.xml" value="0.13020833333333334" />
         <entry key="..\:/Users/feder/AndroidStudioProjects/bedu_shop/20oct/app/src/main/res/layout/login_fragment.xml" value="0.264" />
         <entry key="..\:/Users/feder/AndroidStudioProjects/bedu_shop/20oct/app/src/main/res/layout/menu_principal_activity.xml" value="0.13020833333333334" />
-        <entry key="..\:/Users/feder/AndroidStudioProjects/bedu_shop/20oct/app/src/main/res/layout/pay_fragment.xml" value="0.264" />
+        <entry key="..\:/Users/feder/AndroidStudioProjects/bedu_shop/20oct/app/src/main/res/layout/pay_fragment.xml" value="0.4" />
         <entry key="..\:/Users/feder/AndroidStudioProjects/bedu_shop/20oct/app/src/main/res/layout/perfil_fragment.xml" value="0.176" />
         <entry key="..\:/Users/feder/AndroidStudioProjects/bedu_shop/20oct/app/src/main/res/layout/register_fragment.xml" value="0.13020833333333334" />
         <entry key="..\:/Users/feder/AndroidStudioProjects/bedu_shop/20oct/app/src/main/res/layout/successfulpay_fragment.xml" value="0.13020833333333334" />
+        <entry key="..\:/Users/feder/AndroidStudioProjects/bedu_shop/20oct/app/src/main/res/menu/toolbar_menu.xml" value="0.13020833333333334" />
         <entry key="..\:/Users/feder/Downloads/bedu-shop/bedu-shop/app/src/main/res/drawable/email.xml" value="0.26979166666666665" />
         <entry key="..\:/Users/feder/Downloads/bedu-shop/bedu-shop/app/src/main/res/drawable/emailEnvelope.xml" value="0.26979166666666665" />
         <entry key="..\:/Users/feder/Downloads/bedu-shop/bedu-shop/app/src/main/res/drawable/ic_baseline_person_24.xml" value="0.26979166666666665" />

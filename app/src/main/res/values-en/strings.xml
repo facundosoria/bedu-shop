@@ -65,4 +65,11 @@
     <string name="notification_action_body_first">Purchase Made</string>
     <string name="notification_action_body_second">Your order will arrive in a Week</string>
     <string name="amount">Amount</string>
+    <string name="cuota1" translatable="false">"To be paid un 1 payment of   "</string>
+    <string name="cuota2" translatable="false">"In 2 payments without interests of   "</string>
+    <string name="cuota3" translatable="false">"In 3 payments without interests of   "</string>
+    <string name="cuota4" translatable="false">"In 4 payments without interests of   "</string>
+    <string name="cuota5" translatable="false">"In 5 payments without interests of   "</string>
+    <string name="cuota6" translatable="false">"In 6 payments without interests of   "</string>
+    <string name="mustSelect">You must select a value</string>
 </resources>
