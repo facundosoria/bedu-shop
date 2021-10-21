@@ -48,6 +48,7 @@ class MetodoFragment : Fragment(),  RecyclerAdapterCard.OnCardClickListener  , R
             Metod(R.drawable.rapipago),
             Metod(R.drawable.mercadopago),
             Metod(R.drawable.pf),
+            Metod(R.drawable.naranja_x),
             Metod(R.drawable.ce),
             Metod(R.drawable.provincianet),
             Metod(R.drawable.banelco),

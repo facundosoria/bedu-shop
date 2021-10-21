@@ -99,8 +99,8 @@ class PayFragment : Fragment(), RecyclerAdapterElementos.OnElementosClickListene
         //HARD CODING PAPU
         recycler.adapter = RecyclerAdapterElementos(
             requireActivity(), listOf(
-                Elemento(R.drawable.location, "Mis direcciones"),
-                Elemento(R.drawable.card, "Metodo de pago"),
+                Elemento(R.drawable.location,  getText(R.string.myAdresses).toString()),
+                Elemento(R.drawable.card, getText(R.string.payMethod).toString()),
             ), this
         )
     }
@@ -121,15 +121,14 @@ class PayFragment : Fragment(), RecyclerAdapterElementos.OnElementosClickListene
 
     override fun onItemClick(elementos: Elemento) {
         when (elementos.text) {
-            "Mis direcciones" -> {
+            getText(R.string.myAdresses).toString() -> {
                 val fragment = DialogFragment()
                 fragment.show(childFragmentManager, fragment.getTag())
             }
-            "Metodo de pago" -> {
+            getText(R.string.payMethod).toString() -> {
                 findNavController().navigate(R.id.action_payFragment_to_metodoFragment)
             }
         }
-
     }
 
 
