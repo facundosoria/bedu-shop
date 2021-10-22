@@ -29,5 +29,4 @@ class ResourceComparerTest{
         val result = resourceComparer.isEqual(context,R.string.app_name,"Testing")
         assertThat(result).isFalse()
     }
-
 }

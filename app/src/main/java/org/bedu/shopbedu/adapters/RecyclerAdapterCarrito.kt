@@ -57,7 +57,6 @@ class RecyclerAdapterCarrito(
         fun bind(carrito: Carrito, context: Context) {
             val df = DecimalFormat("####.##")
             df.roundingMode = RoundingMode.CEILING
-
             price.text = "$ " + (df.format(carrito.price?.times(carrito.stock!!))).toString()
             next.setOnClickListener { itemClickListener.onNextClick(carrito) }
             before.setOnClickListener { itemClickListener.onBeforeClick(carrito) }

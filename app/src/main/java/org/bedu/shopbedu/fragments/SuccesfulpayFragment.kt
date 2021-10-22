@@ -12,7 +12,6 @@ import org.bedu.shopbedu.R
 
 
 class SuccesfulpayFragment : Fragment() {
-
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         val bottomNav = requireActivity().findViewById(R.id.bottomMenu) as  BottomNavigationView
         val view = inflater.inflate(R.layout.successfulpay_fragment, container, false)
