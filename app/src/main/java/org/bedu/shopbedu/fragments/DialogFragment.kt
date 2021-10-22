@@ -42,7 +42,6 @@ class DialogFragment : BottomSheetDialogFragment() {
         mFusedLocationClient = LocationServices.getFusedLocationProviderClient(requireActivity())
 
         return inflater.inflate(R.layout.dialog_fragment, container, false)
-
     }
 
     @SuppressLint("ResourceType")

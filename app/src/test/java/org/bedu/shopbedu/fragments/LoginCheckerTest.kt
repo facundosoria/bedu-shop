@@ -12,7 +12,14 @@ class LoginCheckerTest {
             "","asdasd"
         )
         assertThat(result).contains("EMPTY_FIELDS")
+    }
 
+    @Test
+    fun `Empty Mail Empty Password returns false`() {
+        val result = LoginChecker.validateLoginInput(
+            "",""
+        )
+        assertThat(result).contains("EMPTY_FIELDS")
     }
     //Se testea si el email esta vacio
     @Test

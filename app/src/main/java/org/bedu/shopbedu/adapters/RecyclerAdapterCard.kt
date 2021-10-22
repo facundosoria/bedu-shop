@@ -52,11 +52,13 @@ class RecyclerAdapterCard(
         private val textfecha = view.findViewById(R.id.fecha) as TextView
 
         fun bind(cards :Card, context: Context) {
+
             backGraund.setBackgroundColor(cards.backGraund)
             textColorCard.setTextColor(cards.textColorCard)
             textbanco.setTextColor(cards.textColorCard)
             textvence.setTextColor(cards.textColorCard)
             textfecha.setTextColor(cards.textColorCard)
+
         }
     }
 }

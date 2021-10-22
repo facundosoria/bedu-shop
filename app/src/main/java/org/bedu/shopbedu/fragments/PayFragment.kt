@@ -28,7 +28,7 @@ import org.bedu.shopbedu.models.Carrito
 import org.bedu.shopbedu.models.Elemento
 import java.math.RoundingMode
 import java.text.DecimalFormat
-import kotlin.math.log
+
 
 class PayFragment : Fragment(), RecyclerAdapterElementos.OnElementosClickListener {
 
@@ -51,7 +51,6 @@ class PayFragment : Fragment(), RecyclerAdapterElementos.OnElementosClickListene
         savedInstanceState: Bundle?
     ): View? {
         setHasOptionsMenu(true)
-
         // We set the notification channel (On Android Oreo+ is a must)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             setNotificationChannel()
@@ -141,7 +140,6 @@ class PayFragment : Fragment(), RecyclerAdapterElementos.OnElementosClickListene
         val cuotaAdapter = ArrayAdapter(requireContext(), android.R.layout.simple_list_item_1,valorCuota)
         cuotaAdapter.setDropDownViewResource((android.R.layout.simple_spinner_dropdown_item))
         spinnerCuota.adapter= cuotaAdapter
-
     }
 
 
@@ -202,6 +200,7 @@ class PayFragment : Fragment(), RecyclerAdapterElementos.OnElementosClickListene
     }
 
     fun setImageMetod(){
+
         if ( args.imagen.card == null){
             args.imagen.metod?.let { imageMetod.setImageResource(it.logoImage) }
         }else{

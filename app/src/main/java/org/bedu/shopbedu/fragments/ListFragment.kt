@@ -72,7 +72,6 @@ class ListFragment : Fragment() {
             .create(ApiInterface::class.java)
     }
 
-
     //Llamada a la api para obtener la lista de producto y ponerlos en nuestro productlist
     private fun getDatos(){
         val progressbar = view?.findViewById(R.id.progressBarListProduct) as? ProgressBar
