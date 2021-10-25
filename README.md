@@ -4,7 +4,7 @@
 
 #### 	Herramientas utilizadas
 
-<img src="C:\Users\joaqu\Desktop\firebase.png" alt="firebase" style="zoom:25%;" /><img src="C:\Users\joaqu\Desktop\kotlinLogo.png" alt="kotlinLogo" style="zoom:25%;" /><img src="C:\Users\joaqu\Desktop\realm.png" alt="realm" style="zoom:25%;" />
+<img src="https://i.imgur.com/1Dm7RQJ.png" alt="Firebase" style="zoom:25%;" /><img src="https://i.imgur.com/DnbXl8g.png" alt="Kotlin" style="zoom:25%;" /><img src="https://i.imgur.com/cBOcB0V.png" alt="Realm" style="zoom:25%;" />
 
 ---
 
@@ -74,3 +74,4 @@ Nuestro login controla que ningún campo esté vacío, que la contraseña tenga 
 
 
 
+---
