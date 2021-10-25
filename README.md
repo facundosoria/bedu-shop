@@ -4,7 +4,7 @@
 
 #### 	Herramientas utilizadas
 
-<img src="https://i.imgur.com/1Dm7RQJ.png" alt="Firebase" style="zoom:25%;" /><img src="https://i.imgur.com/DnbXl8g.png" alt="Kotlin" style="zoom:25%;" /><img src="https://i.imgur.com/cBOcB0V.png" alt="Realm" style="zoom:25%;" />
+<img src="https://i.imgur.com/1Dm7RQJ.png" alt="Firebase" width="50%" height="50%"/> <img src="https://i.imgur.com/DnbXl8g.png" alt="Kotlin" width="50%" height="50%" /><img src="https://i.imgur.com/cBOcB0V.png" alt="Realm" width="50%" height="50%" />
 
 ---
 
