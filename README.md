@@ -80,7 +80,7 @@ Nuestro login controla que ningún campo esté vacío, que la contraseña tenga 
 
 ​	Desde el menú principal podemos navegar a una sección de perfil para ver nuestros datos donde se puede cambiar nuestra ubicación (mediante al acceso a hardware previamente concedido por el usuario). Todos los datos del perfil se almacenan en memoria caché hasta que el usuario cierre su sesión.
 
-<img src="https://lh5.googleusercontent.com/mhQIV5YG50Gt_eYZHw9Rmz43k90I1A3vFdhliCbVo1IXH8lCJgb-KoB9Pe6vCBSKF7HHvwmaq-80Q2ZgZTCosfA-GVRyaKeiiQ3tP7iIoLT8zeupHMmk90wVvv9A81bh=s1600" alt="img" style="zoom: 80%;" />
+<img src="https://lh5.googleusercontent.com/mhQIV5YG50Gt_eYZHw9Rmz43k90I1A3vFdhliCbVo1IXH8lCJgb-KoB9Pe6vCBSKF7HHvwmaq-80Q2ZgZTCosfA-GVRyaKeiiQ3tP7iIoLT8zeupHMmk90wVvv9A81bh=s1600"/>
 
 
 
@@ -88,7 +88,7 @@ Implementamos una funcionalidad en la cual la app se adapta al idioma primario q
 
 
 
-<img src="https://lh6.googleusercontent.com/TByoynTBR47sP6qmpTH8sMxM5f7amOG2qtQVDCcpFfDbcAP_7YgyldNrJEMkTC0nCwPQa3pmneaNyE1MZzg8VbRBJ9CwP-wJcOv5uZ_tCnKa4-5Sgk7ZC348lDHEkcPj=s1600" alt="img" style="zoom:80%;" />  <img src="https://lh5.googleusercontent.com/Jexf2XAZp_fiCnHNRC_uHFr8Y6bY2OYxeN5F8xeq1ATcSamNFjxiktIuWRCAkYmA8W_YJGEzjG6f9LWsxfzO6xiSEdw4ijd9Rq270OKQs5IsfhmmIPGPenNON7aAjXHs=s1600" alt="img" style="zoom:80%;" />
+<img src="https://lh6.googleusercontent.com/TByoynTBR47sP6qmpTH8sMxM5f7amOG2qtQVDCcpFfDbcAP_7YgyldNrJEMkTC0nCwPQa3pmneaNyE1MZzg8VbRBJ9CwP-wJcOv5uZ_tCnKa4-5Sgk7ZC348lDHEkcPj=s1600" alt="img" />  <img src="https://lh5.googleusercontent.com/Jexf2XAZp_fiCnHNRC_uHFr8Y6bY2OYxeN5F8xeq1ATcSamNFjxiktIuWRCAkYmA8W_YJGEzjG6f9LWsxfzO6xiSEdw4ijd9Rq270OKQs5IsfhmmIPGPenNON7aAjXHs=s1600"/>
 
 
 
