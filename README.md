@@ -86,7 +86,7 @@ Nuestro login controla que ningún campo esté vacío, que la contraseña tenga 
 
 Implementamos una funcionalidad en la cual la app se adapta al idioma primario que tenemos configurado en el dispositivo móvil, también se implementó un cambio de tema a modo nocturno.
 
-<img src="https://lh6.googleusercontent.com/TByoynTBR47sP6qmpTH8sMxM5f7amOG2qtQVDCcpFfDbcAP_7YgyldNrJEMkTC0nCwPQa3pmneaNyE1MZzg8VbRBJ9CwP-wJcOv5uZ_tCnKa4-5Sgk7ZC348lDHEkcPj=s1600"/>    <img src="https://lh5.googleusercontent.com/Jexf2XAZp_fiCnHNRC_uHFr8Y6bY2OYxeN5F8xeq1ATcSamNFjxiktIuWRCAkYmA8W_YJGEzjG6f9LWsxfzO6xiSEdw4ijd9Rq270OKQs5IsfhmmIPGPenNON7aAjXHs=s1600"/>
+<img src="https://lh6.googleusercontent.com/TByoynTBR47sP6qmpTH8sMxM5f7amOG2qtQVDCcpFfDbcAP_7YgyldNrJEMkTC0nCwPQa3pmneaNyE1MZzg8VbRBJ9CwP-wJcOv5uZ_tCnKa4-5Sgk7ZC348lDHEkcPj=s1600" />    <img src="https://lh5.googleusercontent.com/Jexf2XAZp_fiCnHNRC_uHFr8Y6bY2OYxeN5F8xeq1ATcSamNFjxiktIuWRCAkYmA8W_YJGEzjG6f9LWsxfzO6xiSEdw4ijd9Rq270OKQs5IsfhmmIPGPenNON7aAjXHs=s1600"/>
 
 
 
