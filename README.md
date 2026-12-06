@@ -1,7 +1,7 @@
 # Bedu Shop
 
 App de tienda online para Android, hecha en Kotlin. Fue el **proyecto final del bootcamp de desarrollo móvil de
-Bedu (2021)**, con el que quedé seleccionado para entrar a **Naranja X**.
+Bedu**, desarrollado entre septiembre y octubre de 2021, con el que quedé seleccionado para entrar a **Naranja X**.
 
 La dejo como estaba en ese momento: es mi primer proyecto en equipo y muestra desde dónde arranqué.
 
