@@ -31,7 +31,12 @@ Animaciones: transiciones entre pantallas, *shared element* de la lista al detal
 
 ## Equipo
 
-Proyecto hecho en equipo de 4 personas durante el bootcamp.
+Proyecto hecho en equipo de 4 personas durante el bootcamp:
+
+- Facundo Soria
+- Rodrigo Grela
+- Lau Peralta
+- joespi
 
 ## Cómo correrla
 
