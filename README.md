@@ -24,7 +24,7 @@ dos APIs públicas de prueba.
 ## Stack
 
 Kotlin · Navigation con Safe Args · Data Binding · Retrofit, OkHttp y Gson · Picasso · Realm · Firebase
-(Analytics y notificaciones) · servicios de ubicación · JUnit, Truth y Espresso.
+Analytics · notificaciones locales · servicios de ubicación · JUnit, Truth y Espresso.
 
 Animaciones: transiciones entre pantallas, *shared element* de la lista al detalle y entrada de las listas con
 `layoutAnimation`.
