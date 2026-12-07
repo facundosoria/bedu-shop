@@ -31,7 +31,9 @@ Animaciones: transiciones entre pantallas, *shared element* de la lista al detal
 
 ## Equipo
 
-Proyecto hecho en equipo de 4 personas durante el bootcamp:
+Proyecto hecho en equipo de 4 personas durante el bootcamp. Mi parte fue el login, el registro y las animaciones de la app.
+
+Equipo:
 
 - Facundo Soria
 - Rodrigo Grela
